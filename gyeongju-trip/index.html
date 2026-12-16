@@ -378,7 +378,7 @@
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all" data-label="전체">전체 (41)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
-    <button class="tab" data-filter="d1" data-label="1일차">1일차 (7)</button>
+    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5)</button>
     <button class="tab" data-filter="d2" data-label="2일차">2일차 (8)</button>
     <button class="tab" data-filter="d3" data-label="3일차">3일차 (3)</button>
     <button class="tab" data-filter="d4" data-label="4일차">4일차 (4)</button>
@@ -397,7 +397,7 @@
         <div class="plan-head"><strong>1일차 · 12/23(수)</strong><span>18:30 KTX 도착 — 기존 일정 그대로</span></div>
         <div class="plan-row"><span class="plan-time">18:30</span><div class="plan-body"><b>신경주역 도착</b> (#053)<span class="plan-note">택시 승강장에서 숙소까지 약 15분 (1.2~1.3만원)</span></div></div>
         <div class="plan-row"><span class="plan-time">19:05</span><div class="plan-body"><b>숙소 체크인</b><span class="plan-note">입실 16:00부터 가능 · 짐 풀고 바로 저녁</span></div></div>
-        <div class="plan-row"><span class="plan-time">19:25~20:20</span><div class="plan-body"><b>저녁</b> — 수경사 / 한다솥 / 료코 / 빨봉분식<span class="plan-note">빨봉분식은 20:00 마감이라 19:15까지 들어가야 해요</span></div></div>
+        <div class="plan-row"><span class="plan-time">19:25~20:20</span><div class="plan-body"><b>저녁</b> — 한다솥 / 료코 / 빨봉분식<span class="plan-note">빨봉분식은 20:00 마감이라 19:15까지 들어가야 해요 · 고기 구워 먹는 집은 시간이 빠듯해 2일차 저녁 대안으로 옮겼어요</span></div></div>
         <div class="plan-row"><span class="plan-time">20:30~20:37</span><div class="plan-body"><b>첨성대 미디어아트 1회차</b><span class="plan-note">동절기 21:00 폐장 · 21:30 2회차는 운영 불확실</span></div></div>
         <div class="plan-row"><span class="plan-time">20:50~21:40</span><div class="plan-body"><b>동궁과 월지 야경</b><span class="plan-note">매표·입장 마감 21:30 — 택시 5~7분</span></div></div>
         <div class="plan-row"><span class="plan-time">22:00</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">길목 간식(십원빵·쫀드기)은 21:00 마감이라 쇼 전후에</span></div></div>
@@ -593,34 +593,34 @@ const PLACES = [
   },
   {
     id: "sugyeongsa",
-    day: "d1",
+    day: "food",
     isFood: true,
-    badge: "1일차 19:25",
-    badgeCls: "b-d1",
-    time: "19:25~20:20 저녁 식사 (20:30 쇼 전)",
+    badge: "2일차 저녁 대안",
+    badgeCls: "b-food",
+    time: "2일차(12/24 목) 19:00~20:20 저녁 대안",
     cat: "황리단길 · 한식",
     name: "수경사",
     addr: "경북 경주시 사정동 4-1",
     lat: 35.838535, lng: 129.209046,
     menu: "소불고기 연잎밥 (19,000원), 대릉원 치즈튀김 (12,000원), 감자채전",
     hours: "매일 11:00~21:30 (브레이크타임 없음)",
-    note: "맵지 않고 정갈해서 10살 아이들 첫날 저녁으로 좋아요. 숙소 도보 14분.",
+    note: "맵지 않고 정갈해서 10살 아이들 저녁으로 좋아요. 숙소 도보 14분. 고기 메뉴라 첫날(18:30 도착 후 20:30 쇼 전)에는 빠듯해 2일차 저녁 대안으로 옮겼어요.",
     gurl: "https://maps.google.com/?cid=4024495193424719619"
   },
   {
     id: "wolgyegwan",
-    day: "d1",
+    day: "food",
     isFood: true,
-    badge: "1일차 후보",
-    badgeCls: "b-d1",
-    time: "19:25~20:20 저녁 후보 (라스트오더 20:30)",
+    badge: "2일차 저녁 대안",
+    badgeCls: "b-food",
+    time: "2일차(12/24 목) 19:00~20:20 저녁 대안 (라스트오더 20:30)",
     cat: "황리단길 · 한식",
     name: "월계관 황리단길점",
     addr: "경북 경주시 황남동 288-1",
     lat: 35.837162, lng: 129.209419,
     menu: "소불고기 우렁쌈장 한상 (17,900원), 키즈 떡갈비 플레이트 (8,500원)",
     hours: "매일 11:00~21:00 (라스트오더 20:30)",
-    note: "어린이 전용 떡갈비 플레이트가 따로 있어 아이들과 먹기 편해요. 첨성대 도보 약 11분.",
+    note: "어린이 전용 떡갈비 플레이트가 따로 있어 아이들과 먹기 편해요. 첨성대 도보 약 11분. 고기 메뉴라 첫날 저녁에는 빠듯해 2일차 저녁 대안으로 옮겼어요.",
     gurl: "https://maps.google.com/?cid=16787632645769819469"
   },
   {
