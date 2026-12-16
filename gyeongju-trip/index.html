@@ -317,27 +317,129 @@
     text-align: right;
     color: var(--muted);
   }
+  .plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .plan-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+  .plan-head strong { font-size: 15.5px; }
+  .plan-head span { font-size: 12px; color: var(--muted); }
+  .plan-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .plan-row:last-child { border-bottom: 0; }
+  .plan-time {
+    flex: 0 0 92px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+  }
+  .plan-body { flex: 1; min-width: 0; font-size: 13px; }
+  .plan-body b { font-weight: 700; }
+  .plan-note { display: block; font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+  .plan-tip {
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 420px) {
+    .plan-row { flex-direction: column; gap: 2px; }
+    .plan-time { flex: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>🍁 경주 가족여행 지도</h1>
-    <p>2026.12.23(수)~26(토) · 장소를 누르면 대표메뉴·운영시간·꿀팁과 카카오맵·구글맵 바로가기가 보여요</p>
+    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요</p>
   </header>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-filter="all">전체 (41)</button>
-    <button class="tab" data-filter="base">숙소·역</button>
-    <button class="tab" data-filter="d1">1일차</button>
-    <button class="tab" data-filter="d2">2일차</button>
-    <button class="tab" data-filter="d3">3일차</button>
-    <button class="tab" data-filter="d4">4일차</button>
-    <button class="tab" data-filter="snack_cafe">☕ 간식·카페</button>
-    <button class="tab" data-filter="shop">🧸 소품샵</button>
-    <button class="tab" data-filter="food">🍽️ 맛집</button>
+    <button class="tab active" data-filter="all" data-label="전체">전체 (41)</button>
+    <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
+    <button class="tab" data-filter="d1" data-label="1일차">1일차 (7)</button>
+    <button class="tab" data-filter="d2" data-label="2일차">2일차 (8)</button>
+    <button class="tab" data-filter="d3" data-label="3일차">3일차 (3)</button>
+    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4)</button>
+    <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
+    <button class="tab" data-filter="shop" data-label="🧸 소품샵">🧸 소품샵 (4)</button>
+    <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (20)</button>
+    <button class="tab" data-filter="plan">🕒 시간표</button>
     <button class="tab" data-filter="routes">🗺️ 이동경로</button>
   </div>
+
+  <section id="planView" style="display:none; padding-bottom: 24px;">
+    <div class="plan-tip">🕒 2일차부터는 10살 아이 둘과 함께라 이동·웨이팅·쉼 시간을 넉넉히 넣은 시간표예요. 마감 시간(입장 마감·브레이크·라스트오더)만 피하고, 코스 사이에 20~30분 여유를 뒀어요.</div>
+    <div style="display: grid; gap: 12px;">
+
+      <div class="plan-card">
+        <div class="plan-head"><strong>1일차 · 12/23(수)</strong><span>18:30 KTX 도착 — 기존 일정 그대로</span></div>
+        <div class="plan-row"><span class="plan-time">18:30</span><div class="plan-body"><b>신경주역 도착</b> (#053)<span class="plan-note">택시 승강장에서 숙소까지 약 15분 (1.2~1.3만원)</span></div></div>
+        <div class="plan-row"><span class="plan-time">19:05</span><div class="plan-body"><b>숙소 체크인</b><span class="plan-note">입실 16:00부터 가능 · 짐 풀고 바로 저녁</span></div></div>
+        <div class="plan-row"><span class="plan-time">19:25~20:20</span><div class="plan-body"><b>저녁</b> — 수경사 / 한다솥 / 료코 / 빨봉분식<span class="plan-note">빨봉분식은 20:00 마감이라 19:15까지 들어가야 해요</span></div></div>
+        <div class="plan-row"><span class="plan-time">20:30~20:37</span><div class="plan-body"><b>첨성대 미디어아트 1회차</b><span class="plan-note">동절기 21:00 폐장 · 21:30 2회차는 운영 불확실</span></div></div>
+        <div class="plan-row"><span class="plan-time">20:50~21:40</span><div class="plan-body"><b>동궁과 월지 야경</b><span class="plan-note">매표·입장 마감 21:30 — 택시 5~7분</span></div></div>
+        <div class="plan-row"><span class="plan-time">22:00</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">길목 간식(십원빵·쫀드기)은 21:00 마감이라 쇼 전후에</span></div></div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-head"><strong>2일차 · 12/24(목)</strong><span>여유 있는 오전 + 실내 코스</span></div>
+        <div class="plan-row"><span class="plan-time">09:00~10:00</span><div class="plan-body"><b>느긋한 아침</b><span class="plan-note">숙소 근처 콩국·편의점 등 편한 대로, 서두르지 않아요</span></div></div>
+        <div class="plan-row"><span class="plan-time">10:10</span><div class="plan-body"><b>숙소 출발</b><span class="plan-note">박물관까지 택시 약 9분 / 동궁원까지 약 19분</span></div></div>
+        <div class="plan-row"><span class="plan-time">10:30~11:50</span><div class="plan-body"><b>국립경주박물관 본관</b> 또는 <b>경주 동궁원</b><span class="plan-note">어린이박물관은 리모델링 휴관 → 본관 상설전시(무료, 입장 마감 17:30)로 대체. 동궁원은 09:30~19:00(매표 18:00, 월 휴원)</span></div></div>
+        <div class="plan-row"><span class="plan-time">12:30~13:50</span><div class="plan-body"><b>보문뜰 점심</b><span class="plan-note">이동 20분 여유 · 10:20~20:30, 브레이크 15:20~17:00</span></div></div>
+        <div class="plan-row"><span class="plan-time">14:20~16:10</span><div class="plan-body"><b>경주 버드파크</b><span class="plan-note">10:00~19:00(입장 마감 18:00) — 동궁원과 같은 부지</span></div></div>
+        <div class="plan-row"><span class="plan-time">16:20~17:10</span><div class="plan-body"><b>보문호 카페 휴식</b> — 아덴 / 엘로우<span class="plan-note">둘 다 10:00~22:00, 아이들 간식·화장실 쉼</span></div></div>
+        <div class="plan-row"><span class="plan-time">17:30~18:40</span><div class="plan-body"><b>황리단길 소품샵 3곳</b> — 미피스토어 · 히피몬드 · 루루상점<span class="plan-note">미피스토어는 목요일 19:50 마감이라 먼저! 나머지는 21:30~23:00까지</span></div></div>
+        <div class="plan-row"><span class="plan-time">19:00~20:20</span><div class="plan-body"><b>저녁</b> — 향화정 / 온천집 / 료미<span class="plan-note">황남금고는 폐업(2025.4)이라 뺐어요. 향화정 21:30 · 온천집 21:00 · 료미 20:30 마감</span></div></div>
+        <div class="plan-row"><span class="plan-time">20:40</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">도보 15분 / 택시 5분 · 카페 한 곳 더 들러도 시간 남아요</span></div></div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-head"><strong>3일차 · 12/25(금, 성탄절)</strong><span>오전 관람 + 오후 전시, 중간에 카페 쉼</span></div>
+        <div class="plan-row"><span class="plan-time">09:00~09:45</span><div class="plan-body"><b>아침 · 출발 준비</b><span class="plan-note">유수정쌈밥 성탄절 영업 여부는 출발 전 전화 확인(054-771-0786)</span></div></div>
+        <div class="plan-row"><span class="plan-time">09:50</span><div class="plan-body"><b>숙소 출발</b> → 불국사<span class="plan-note">택시 약 26분 (1.65~1.8만원) · 버스는 82분이라 택시 추천</span></div></div>
+        <div class="plan-row"><span class="plan-time">10:30~12:10</span><div class="plan-body"><b>불국사</b><span class="plan-note">동절기 09:00~17:00 입장 마감 · 연중무휴·무료(공휴일 동일)</span></div></div>
+        <div class="plan-row"><span class="plan-time">12:40~14:00</span><div class="plan-body"><b>유수정쌈밥 점심</b><span class="plan-note">불국사에서 차로 3분 · 영업시간 자료가 갈려 전화 확인 후 출발</span></div></div>
+        <div class="plan-row"><span class="plan-time">14:10~15:10</span><div class="plan-body"><b>요유베이커리카페</b> 휴식<span class="plan-note">점심집 바로 옆 길목 · 화~금 10:00~19:00(12/25 금요일은 영업 확인)</span></div></div>
+        <div class="plan-row"><span class="plan-time">15:40~17:40</span><div class="plan-body"><b>경주APEC기념공원</b> (구 엑스포대공원)<span class="plan-note">10:00~18:00 · 연중무휴 · 통합권 / 야간 루미나이트는 별도 6,000원</span></div></div>
+        <div class="plan-row"><span class="plan-time">18:20~</span><div class="plan-body"><b>숙소 복귀 후 저녁</b><span class="plan-note">시내 식당이나 야식 치킨으로 편하게 · 다음 날 오전은 짐 정리</span></div></div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-head"><strong>4일차 · 12/26(토)</strong><span>퇴실 12:00 전 천마총, 오후는 시내 산책</span></div>
+        <div class="plan-row"><span class="plan-time">09:00~09:50</span><div class="plan-body"><b>아침 · 짐 정리</b><span class="plan-note">퇴실 12:00 · 프런트에 캐리어 보관 가능</span></div></div>
+        <div class="plan-row"><span class="plan-time">10:00~11:20</span><div class="plan-body"><b>대릉원 천마총</b><span class="plan-note">숙소 도보 10분 · 정문 22:00, 천마총 21:30까지 / 대릉원 무료·천마총 4인 8,000원</span></div></div>
+        <div class="plan-row"><span class="plan-time">11:40~12:00</span><div class="plan-body"><b>숙소 퇴실 · 짐 보관</b><span class="plan-note">12:00 퇴실, 가방은 프런트에</span></div></div>
+        <div class="plan-row"><span class="plan-time">12:40~14:10</span><div class="plan-body"><b>경주중앙시장</b> 낮 구경·간식<span class="plan-note">일반 상가 08:00~20:00 / 야시장은 북편 공사로 중단</span></div></div>
+        <div class="plan-row"><span class="plan-time">14:40~16:00</span><div class="plan-body"><b>월정교 · 교촌마을 산책</b><span class="plan-note">09:00~22:00(문루 전시관 20:00까지) · 중간에 카페 쉼 포함</span></div></div>
+        <div class="plan-row"><span class="plan-time">16:40~17:20</span><div class="plan-body"><b>황남빵 본점</b> 기념품<span class="plan-note">08:00~22:00 · 갓 구운 빵 포장</span></div></div>
+        <div class="plan-row"><span class="plan-time">17:30~18:10</span><div class="plan-body"><b>숙소에서 짐 찾고 신경주역 이동</b><span class="plan-note">택시 약 15분 · 19:07 열차(#064)라 1시간 여유</span></div></div>
+      </div>
+
+    </div>
+  </section>
 
   <section id="routeGallery" style="display:none; padding-bottom: 24px;">
     <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px;">
@@ -391,11 +493,11 @@
             </div>
             <div class="detail-row">
               <span class="detail-label">예상 시간</span>
-              <span class="detail-val" id="selTime">12/23(수) 19:00 체크인 · 12/26(토) 11:00 체크아웃</span>
+              <span class="detail-val" id="selTime">12/23(수) 18:30 입실 · 12/26(토) 12:00 퇴실</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">운영시간</span>
-              <span class="detail-val" id="selHours">체크인 15:00 / 체크아웃 11:00 (프런트 짐 보관 가능)</span>
+              <span class="detail-val" id="selHours">입실 16:00 / 퇴실 12:00 (프런트 짐 보관 가능)</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">숙소 거리</span>
@@ -444,6 +546,10 @@
         <span class="transit-val">택시 약 9분 (6,500~7,500원) · 버스 약 41분</span>
       </div>
       <div class="transit-row">
+        <strong>숙소 ↔ 경주 동궁원</strong>
+        <span class="transit-val">택시 약 19분 (12,500~14,000원) · 100-1번 버스 약 46분(4인 5,800원)</span>
+      </div>
+      <div class="transit-row">
         <strong>첨성대 ↔ 동궁과 월지</strong>
         <span class="transit-val">택시 약 7분 (5,500~6,500원) · 도보 약 21분</span>
       </div>
@@ -459,12 +565,13 @@ const PLACES = [
     isFood: false,
     badge: "숙소",
     badgeCls: "b-base",
+    time: "12/23(수) 18:30 입실 · 12/26(토) 12:00 퇴실",
     cat: "노서동 · 시내권",
     name: "경주 호텔 시리즈",
     addr: "경북 경주시 노서동 160-11",
     lat: 35.840763, lng: 129.202342,
     menu: "시내 중심 위치, 4인 가족 숙박 베이스캠프",
-    hours: "체크아웃 후 프런트 캐리어 보관 가능",
+    hours: "입실 16:00 / 퇴실 12:00 (퇴실 후 프런트 캐리어 보관 가능)",
     note: "신경주역에서 택시 약 15분. 황리단길·중앙시장 모두 도보 이동 가능해요.",
     gurl: "https://maps.google.com/?cid=11734408579633425778"
   },
@@ -544,7 +651,7 @@ const PLACES = [
     addr: "경북 경주시 첨성로99번길 24",
     lat: 35.835308, lng: 129.212763,
     menu: "료코카츠(돈까스)·오므라이스·카레 (1만 원대, 호불호 적음)",
-    hours: "11:00~15:30 / 17:00~21:00",
+    hours: "매일 11:00~15:30 / 17:00~21:00 (브레이크 15:30~17:00 · 수요일도 정상 영업)",
     note: "한정식·갈비보다 부담 없고 아이들도 잘 먹는 빠른 대안! 첨성대 바로 앞이라 20:30 쇼 보러 가기 좋아요.",
     gurl: "https://maps.google.com/?cid=7951060978489090617"
   },
@@ -554,13 +661,13 @@ const PLACES = [
     isFood: true,
     badge: "1일차 가성비",
     badgeCls: "b-d1",
-    time: "19:15~20:00 빠른 분식 저녁 (20시 마감)",
+    time: "19:15~20:00 빠른 분식 저녁 (20:00 마감)",
     cat: "시내 · 분식",
     name: "빨봉분식 경주점",
     addr: "경북 경주시 원효로105번길 4",
     lat: 35.841880, lng: 129.212663,
     menu: "치즈떡볶이·돈까스·우동·오므라이스 (1만 원대)",
-    hours: "11:00~20:00",
+    hours: "매일 11:00~20:00 (20:00 마감)",
     note: "호텔에서 택시 3분(도보 12분). 가격 착하고 메뉴 통일 쉬워요! 단 20시 마감이라 19:15쯤 들어가야 해요.",
     gurl: "https://maps.google.com/?cid=8414291220616222456"
   },
@@ -570,14 +677,14 @@ const PLACES = [
     isFood: false,
     badge: "1일차 20:30",
     badgeCls: "b-d1",
-    time: "20:30~20:37 레이저쇼 관람",
+    time: "20:30~20:37 레이저쇼 1회차 관람",
     cat: "사적 · 레이저쇼",
     name: "첨성대 (미디어아트)",
     addr: "경북 경주시 인왕동 839-1",
     lat: 35.834731, lng: 129.219001,
     menu: "첨성대 외벽 미디어아트 레이저쇼 (약 7분, 무료)",
-    hours: "매일 20:30 · 21:30 (야간조명 ~22:00)",
-    note: "19:25 저녁 식사 후 20:30 쇼 관람! 만약 식사가 늦어지면 21:30 쇼만 보고 동궁과 월지는 2일차로 넘겨도 돼요.",
+    hours: "동절기 09:00~21:00 (하절기 22:00) · 연중무휴·무료 / 쇼 20:30·21:30",
+    note: "동절기라 21:00에 닫아서 20:30 1회차가 확실해요(21:30 2회차는 운영 불확실). 저녁이 늦어지면 1회차는 포기하고 동궁과 월지로 바로 가는 편이 나아요.",
     gurl: "https://maps.google.com/?cid=2930106534155773058"
   },
   {
@@ -586,62 +693,78 @@ const PLACES = [
     isFood: false,
     badge: "1일차 20:50",
     badgeCls: "b-d1",
-    time: "20:50~21:40 야경 산책 (21:30 입장 마감)",
+    time: "20:50~21:40 야경 산책 (21:30 매표 마감)",
     cat: "관광 · 야경",
     name: "동궁과 월지 (안압지)",
     addr: "경북 경주시 원화로 102",
     lat: 35.834776, lng: 129.226976,
-    menu: "신라 왕궁 연못 조명 야경 산책",
-    hours: "09:00~22:00 (21:30 입장 마감 / 22:00 소등)",
+    menu: "신라 왕궁 연못 조명 야경 산책 (성인 3,000·청소년 2,000·어린이 1,000)",
+    hours: "09:00~22:00 (매표·입장 마감 21:30) · 연중무휴",
     note: "첨성대 20:30 쇼 직후 택시(약 5~7분, 5,500원)로 이동하면 21:30 마감 전 여유! 숙소 복귀도 택시 추천.",
     gurl: "https://maps.google.com/?cid=15982962502447630845"
   },
   {
-    id: "museum-kids",
+    id: "museum-main",
     day: "d2",
     isFood: false,
-    badge: "2일차 10:00",
+    badge: "2일차 10:30",
     badgeCls: "b-d2",
-    time: "10:00~11:40 오전 실내 체험",
-    cat: "실내 체험 · 무료",
-    name: "국립경주박물관 어린이박물관",
+    time: "10:20 도착 · 10:30~11:50 오전 실내 관람 (여유 있게)",
+    cat: "실내 전시 · 무료",
+    name: "국립경주박물관 본관 (어린이박물관 휴관 대체)",
     addr: "경북 경주시 일정로 186",
-    lat: 35.829597, lng: 129.228806,
-    menu: "신라 금관 실물 관람, 금관 만들기, 인터랙티브 역사 체험",
-    hours: "10:00~18:00 (무료 입장)",
-    note: "숙소에서 택시 약 9분(6,500~7,500원) · 버스 약 41분. 추운 날 실내 코스로 최고!",
-    gurl: "https://maps.google.com/?cid=182134951183379758"
+    lat: 35.829396, lng: 129.227906,
+    menu: "신라역사관·신라미술관·월지관 상설전시 (금관·천마도·석굴암 모형)",
+    hours: "매일 10:00~18:00 (입장 마감 17:30) · 무료 · 12/24(목) 정상 개관",
+    note: "어린이박물관은 리모델링으로 임시휴관(2025.7.1~재개관 미정)이라 같은 자리 본관 상설전시로 대체했어요. 숙소에서 택시 약 9분(6,500~7,500원) · 버스 약 41분. 추운 날 실내 코스로 최고!",
+    gurl: "https://maps.google.com/?cid=1053510864263503959"
+  },
+  {
+    id: "donggungwon",
+    day: "d2",
+    isFood: false,
+    badge: "2일차 오전 대안",
+    badgeCls: "b-d2",
+    time: "10:20 도착 · 10:30~11:50 오전 실내 온실 (이동·매표 여유 포함)",
+    cat: "실내 식물원 · 보문단지",
+    name: "경주 동궁원 (실내 식물원·대안)",
+    addr: "경북 경주시 보문로 74-14",
+    lat: 35.849873, lng: 129.262870,
+    menu: "사계절 온실 2개관(열대·지중해 식물), 야외 정원·연못 (입장료 어른 5,000·청소년 4,000·어린이 3,000)",
+    hours: "09:30~19:00 (매표·입장 마감 18:00) · 매주 월요일 휴원",
+    note: "2일차 오전 어린이박물관 대신 갈 수 있는 실내 온실이에요. 숙소에서 택시 약 19분(12,500~14,000원) · 100-1번 버스 4인 5,800원(약 46분). 버드파크와 같은 부지라 점심(보문뜰 5분)·버드파크와 이어서 움직이기 좋아요. 4인 입장 16,000원 — 12/25(금) 성탄절엔 동궁식물원 무료입장 이벤트(버드파크·라원은 유료), 12월엔 음악분수 동파방지로 중단.",
+    gurl: "https://maps.google.com/?cid=8255046204905363488"
   },
   {
     id: "bomuntteul",
     day: "d2",
     isFood: true,
-    badge: "2일차 12:10",
+    badge: "2일차 12:30",
     badgeCls: "b-d2",
-    time: "12:10~13:15 점심 식사",
+    time: "12:30~13:50 점심 식사 (이동 20분 여유)",
     cat: "보문단지 · 떡갈비",
     name: "보문뜰",
     addr: "경북 경주시 경감로 142-3",
     lat: 35.842684, lng: 129.251706,
     menu: "한우 수제 떡갈비 정식, 갈비탕, 한우물회",
-    hours: "평일 10:20~20:30 (B.T 15:30~17:00)",
-    note: "어린이 식기 완비, 달콤 짭조름한 떡갈비라 아이들 밥도둑!",
+    hours: "10:20~20:30 (브레이크 15:20~17:00) · 연중무휴",
+    note: "어린이 식기 완비, 달콤 짭조름한 떡갈비라 아이들 밥도둑! 점심은 브레이크 전이라 넉넉해요.",
     gurl: "https://maps.google.com/?cid=7344273020391148547"
   },
   {
     id: "birdpark",
     day: "d2",
     isFood: false,
-    badge: "2일차 13:30",
+    badge: "2일차 14:20",
     badgeCls: "b-d2",
-    time: "13:30~15:30 오후 실내 관람",
+    time: "14:20~16:10 오후 실내 관람 (입장 마감 18:00)",
     cat: "실내 온실 · 동물교감",
     name: "경주 버드파크",
     addr: "경북 경주시 보문로 74-14",
     lat: 35.849505, lng: 129.261520,
-    menu: "대형 온실 조류원, 앵무새 손에 올리기, 잉어·수달 먹이주기",
-    hours: "10:00~19:00 (연중무휴)",
-    note: "불국사에서 택시 약 19분(14,000~15,000원) · 버스 약 69분. 따뜻한 실내 유리온실!",
+    menu: "대형 온실 조류원, 앵무새 손에 올리기, 잉어·수달 먹이주기 (대인 20,000·소인 15,000)",
+    hours: "10:00~19:00 (입장 마감 18:00) · 연중무휴",
+    note: "동궁원과 같은 부지라 붙여서 보기 좋아요. 숙소에서 택시 약 16분(9,500~11,000원) · 버스 약 69분. 따뜻한 실내 유리온실!",
     gurl: "https://maps.google.com/?cid=10527599434292183814"
   },
   {
@@ -649,16 +772,16 @@ const PLACES = [
     day: "d2",
     isFood: false,
     isShop: true,
-    badge: "2일차 16:30",
+    badge: "2일차 17:30",
     badgeCls: "b-d2",
-    time: "16:30~17:30 황리단길 구경",
+    time: "17:30~18:40 황리단길 구경 (카페 휴식 후)",
     cat: "황리단길 · 캐릭터 굿즈",
     name: "미피스토어 경주점",
     addr: "경북 경주시 포석로 1046",
     lat: 35.834286, lng: 129.209585,
     menu: "석굴암·반가사유상 인형(29,000원), 석굴암 키링(15,000원), 찰보리빵 파우치(13,000원), 구운빵 키링(10,000원), 첨성대 키링(8,000원)",
-    hours: "일~금 10:00~20:00 / 토 10:00~21:00",
-    note: "[3만 원 한도 추천] ① 큰 인형 1개(석굴암/반가사유상 29,000원) 또는 ② 석굴암 키링(15,000원)+구운빵 키링(10,000원)/파우치(13,000원) 2개 조합(2.5~2.8만 원)!",
+    hours: "목요일(12/24) 10:00~19:50 · 토요일 10:00~21:00",
+    note: "[3만 원 한도 추천] ① 큰 인형 1개(석굴암/반가사유상 29,000원) 또는 ② 석굴암 키링(15,000원)+구운빵 키링(10,000원)/파우치(13,000원) 2개 조합(2.5~2.8만 원)! 2일차(목)는 19:50 마감이라 17시대에 들러야 해요.",
     gurl: "https://maps.google.com/?cid=833689281168063345"
   },
   {
@@ -668,13 +791,13 @@ const PLACES = [
     isShop: true,
     badge: "★ 2일차 강추",
     badgeCls: "b-d2",
-    time: "17:00~17:45 몬치치·소품샵 투어",
+    time: "17:30~18:40 몬치치·소품샵 투어",
     cat: "황리단길 · 캐릭터 굿즈",
     name: "★ 히피몬드 황리단길점 (몬치치 강추!)",
     addr: "경북 경주시 포석로 1071 1층 초록색 건물",
     lat: 35.836801, lng: 129.209431,
     menu: "몬치치 인형·키링, 헬로키티·산리오 캐릭터 굿즈",
-    hours: "황리단길 메인(초록색 건물 1층)",
+    hours: "매일 11:00~21:30",
     note: "★ 미피스토어(1046)에서 걸어서 2분! 몬치치랑 키티·산리오 굿즈가 많아 딸둥이들 필수 코스 (3만 원 한도 쇼핑!)",
     gurl: "https://map.kakao.com/link/map/히피몬드 황리단길점,35.836801,129.209431"
   },
@@ -685,13 +808,13 @@ const PLACES = [
     isShop: true,
     badge: "2일차 소품샵",
     badgeCls: "b-d2",
-    time: "17:00~17:45 소품샵 투어",
+    time: "17:30~18:40 소품샵 투어",
     cat: "황리단길 · 엽서·굿즈",
     name: "히피몬드 호코리점",
     addr: "경북 경주시 포석로 1065 1층",
     lat: 35.836138, lng: 129.209477,
     menu: "지브리·해리포터 엽서, 포토존",
-    hours: "포석로 1065 (황리단길점 바로 아래)",
+    hours: "매일 11:00~22:00",
     note: "지브리·해리포터 테마 위주! 몬치치 인형·키링은 세 집 위 초록색 건물(황리단길점 1071)에 있어요.",
     gurl: "https://maps.google.com/?cid=6336065585048672599"
   },
@@ -702,93 +825,77 @@ const PLACES = [
     isShop: true,
     badge: "★ 몬치치",
     badgeCls: "b-d2",
-    time: "17:00~17:45 몬치치·피규어 투어",
+    time: "17:30~18:40 몬치치·피규어 투어",
     cat: "황리단길 · 피규어·굿즈",
     name: "★ 루루상점 (몬치치·산리오)",
     addr: "경북 경주시 첨성로73번길 15",
     lat: 35.834400, lng: 129.210277,
     menu: "몬치치·산리오·지브리·디즈니 피규어 및 굿즈",
-    hours: "첨성로73번길 (미피스토어 인근 골목)",
+    hours: "매일 09:00~23:00 · 연중무휴 (택스리펀 매장)",
     note: "★ 미피스토어에서 도보 2분 골목! 여기도 몬치치랑 산리오·지브리·희귀 피규어가 많아요.",
     gurl: "https://map.kakao.com/link/map/루루상점,35.834400,129.210277"
-  },
-  {
-    id: "hwangnamgeumgo",
-    day: "d2",
-    isFood: true,
-    badge: "2일차 18:00",
-    badgeCls: "b-d2",
-    time: "18:00~19:30 저녁 식사",
-    cat: "황리단길 · 양식",
-    name: "황남금고",
-    addr: "경북 경주시 첨성로81번길 31",
-    lat: 35.835933, lng: 129.210897,
-    menu: "치즈폭포 칼조네 피자, 크림/차돌 파스타",
-    hours: "11:30~20:30 (수요일 휴무 주의)",
-    note: "옛 새마을금고 금고를 살린 이색 인테리어! 크리스마스 이브 디너 추천.",
-    gurl: "https://www.google.com/maps/search/?api=1&query=35.835933,129.210897"
   },
   {
     id: "bulguksa",
     day: "d3",
     isFood: false,
-    badge: "3일차 10:00",
+    badge: "3일차 10:30",
     badgeCls: "b-d3",
-    time: "10:00~12:00 오전 관람",
+    time: "10:30~12:10 오전 관람 (숙소 09:50 출발)",
     cat: "세계문화유산 · 무료",
     name: "불국사",
     addr: "경북 경주시 불국로 385",
     lat: 35.789880, lng: 129.331891,
     menu: "다보탑·석가탑, 청운교·백운교, 극락전 현판 뒤 황금 복돼지 찾기",
-    hours: "09:00~18:00 (관람료 무료)",
-    note: "숙소에서 택시 약 26분(16,500~18,000원) · 11번 버스는 약 82분이라 4인 가족은 택시 추천!",
+    hours: "동절기(11~1월) 09:00~17:00 입장 마감 · 연중무휴·무료 (12/25 공휴일 동일)",
+    note: "숙소에서 택시 약 26분(16,500~18,000원) · 11번 버스는 약 82분이라 4인 가족은 택시 추천! 17:00에 입장이 끝나니 10:00에 바로 들어가세요.",
     gurl: "https://maps.google.com/?cid=12437728283282331615"
   },
   {
     id: "yusujeong",
     day: "d3",
     isFood: true,
-    badge: "3일차 12:15",
+    badge: "3일차 12:40",
     badgeCls: "b-d3",
-    time: "12:15~13:20 점심 식사",
+    time: "12:40~14:00 점심 식사",
     cat: "불국사 앞 · 쌈밥",
     name: "유수정쌈밥",
     addr: "경북 경주시 보불로 24-7",
     lat: 35.788024, lng: 129.318213,
     menu: "석쇠 불고기·떡갈비 쌈밥 정식, 된장찌개",
-    hours: "매일 10:00~21:00",
-    note: "불국사 관람 후 바로 내려와 든든하게 한식 먹기 좋아요.",
+    hours: "관광공사 표기 평일 10:00~16:00 / 주말 10:00~20:30 (자료마다 달라 전화 확인)",
+    note: "★ 출발 전 전화 확인(054-771-0786): 3일차가 성탄절(12/25)이라 '공휴일 휴무'라는 이용자 정보가 있어요. 불국사 관람 후 바로 내려와 든든하게 한식 먹기 좋아요.",
     gurl: "https://maps.google.com/?cid=16873138596815021260"
   },
   {
     id: "gyeongju-expo",
     day: "d3",
     isFood: false,
-    badge: "3일차 14:00",
+    badge: "3일차 15:40",
     badgeCls: "b-d3",
-    time: "14:00~17:00 오후 전시·전망대",
+    time: "15:40~17:40 오후 전시·전망대 (18:00까지)",
     cat: "전망대 · 미디어아트",
-    name: "경주엑스포대공원",
+    name: "경주APEC기념공원 (구 경주엑스포대공원)",
     addr: "경북 경주시 경감로 614",
     lat: 35.832000, lng: 129.289586,
     menu: "82m 경주타워 전망대, 빛의 미디어아트, 솔거미술관 연못 창문 포토존",
-    hours: "10:00~18:00",
-    note: "실내 전시 위주라 겨울 오후 일정으로 알맞아요.",
+    hours: "10:00~18:00 (10~12월) · 연중무휴 · 통합권 필요",
+    note: "야간 '루미나이트'는 별도(일몰 후~22시, 개인 6,000원). 실내 전시 위주라 겨울 오후 일정으로 알맞아요.",
     gurl: "https://maps.google.com/?cid=15773598834460617579"
   },
   {
     id: "jungang-market",
     day: "d4",
     isFood: true,
-    badge: "4일차 12:30",
+    badge: "4일차 12:40",
     badgeCls: "b-d4",
-    time: "12:30~14:00 낮 시장 구경·간식",
+    time: "12:40~14:10 낮 시장 구경·간식",
     cat: "전통시장 · 낮 구경",
     name: "경주중앙시장",
     addr: "경북 경주시 금성로 295",
     lat: 35.844036, lng: 129.206390,
     menu: "낮 시장 먹거리·간식 구경",
-    hours: "낮 일반 상가 정상 영업 / 야시장은 북편 아케이드 공사로 중단",
+    hours: "일반 상가 08:00~20:00 (점포별 상이) / 야시장은 북편 아케이드 공사로 중단",
     note: "2026-11-23부터 북편 막구조 교체공사로 야시장(포차)만 중단됐고, 일반 점포도 저녁 7~8시면 닫아 4일차 낮 구경으로 넣었어요.",
     gurl: "https://maps.google.com/?cid=9745084350571964320"
   },
@@ -796,32 +903,32 @@ const PLACES = [
     id: "cheonmachong",
     day: "d4",
     isFood: false,
-    badge: "4일차 10:30",
+    badge: "4일차 10:00",
     badgeCls: "b-d4",
-    time: "10:30~12:00 체크아웃 후 산책",
+    time: "10:00~11:20 산책 (퇴실 12:00 전)",
     cat: "대릉원 · 고분",
     name: "대릉원 천마총",
     addr: "경북 경주시 계림로 9",
     lat: 35.838457, lng: 129.210559,
-    menu: "거대 고분 산책, 천마총 무덤 내부 입장 및 금관 관람",
-    hours: "09:00~18:00",
-    note: "체크아웃 후 숙소에 짐 맡기고 도보 10분 거리 산책 코스.",
+    menu: "거대 고분 산책, 천마총 무덤 내부 입장 및 금관 관람 (대릉원 무료 · 천마총 성인 3,000·청소년 2,000·어린이 1,000)",
+    hours: "정문 09:00~22:00(입장 마감 21:30) · 후문·천마총 09:00~21:30 · 연중무휴",
+    note: "체크아웃(12:00) 전에 다녀오기 좋은 도보 10분 거리. 천마총 내부는 유료(4인 8,000원)예요.",
     gurl: "https://maps.google.com/?cid=3224996614738374963"
   },
   {
     id: "woljeonggyo",
     day: "d4",
     isFood: false,
-    badge: "4일차 14:30",
+    badge: "4일차 14:40",
     badgeCls: "b-d4",
-    time: "14:30~16:00 오후 산책",
+    time: "14:40~16:00 오후 산책 (카페 쉼 포함)",
     cat: "교촌마을 · 산책",
     name: "월정교",
     addr: "경북 경주시 교동 274",
     lat: 35.829300, lng: 129.218121,
     menu: "국내 최대 목조 교량, 2층 전시관, 남천 돌다리 징검다리",
-    hours: "09:00~22:00",
-    note: "교촌 한옥마을과 붙어 있어 천천히 걷기 좋아요.",
+    hours: "09:00~22:00 (문루 전시관 10:00~20:00) · 연중무휴·무료",
+    note: "교촌 한옥마을과 붙어 있어 천천히 걷기 좋아요. 전시관은 20:00에 닫아요.",
     gurl: "https://maps.google.com/?cid=14772591377768146715"
   },
   {
@@ -829,9 +936,9 @@ const PLACES = [
     day: "d4",
     isFood: true,
     isNight: true,
-    badge: "4일차 17:00",
+    badge: "4일차 16:40",
     badgeCls: "b-d4",
-    time: "17:00~17:30 기념품 픽업 후 역 이동",
+    time: "16:40~17:20 기념품 픽업 후 여유 있게 역 이동",
     cat: "황남동 · 베이커리",
     name: "황남빵 본점",
     addr: "경북 경주시 태종로 783",
@@ -845,46 +952,49 @@ const PLACES = [
     id: "hyanghwajeong",
     day: "food",
     isFood: true,
-    badge: "맛집 후보",
+    badge: "★ 2일차 저녁 추천",
     badgeCls: "b-food",
+    time: "2일차(12/24 목) 19:00~20:20 저녁",
     cat: "황리단길 · 한식",
     name: "향화정",
     addr: "경북 경주시 사정로57번길 17",
     lat: 35.838010, lng: 129.209194,
     menu: "꼬막무침 비빔밥, 해물파전, 경주육회 (안 매운 버전 가능)",
-    hours: "11:00~15:00 / 17:00~21:30",
-    note: "황리단길 인기 한식집. 캐치테이블 원격 줄서기 활용 추천!",
+    hours: "매일 11:00~15:00 / 17:00~21:30 (브레이크 15:00~17:00)",
+    note: "2일차 저녁 추천 ① — 황남금고가 폐업(2025.4)해 대신 넣은 집이에요. 황리단길 인기 한식집이라 캐치테이블 원격 줄서기 활용 추천!",
     gurl: "https://maps.google.com/?cid=11182318862011465081"
-  },
-  {
-    id: "ryomi",
-    day: "food",
-    isFood: true,
-    badge: "맛집 후보",
-    badgeCls: "b-food",
-    cat: "황리단길 · 일식",
-    name: "료미",
-    addr: "경북 경주시 포석로 1058-1",
-    lat: 35.835626, lng: 129.209755,
-    menu: "소보로덮밥, 후토마끼, 냉소바·온소바",
-    hours: "11:00~15:00 / 17:00~20:30",
-    note: "아이들이 좋아할 달짝지근한 고기 덮밥과 한옥 분위기.",
-    gurl: "https://maps.google.com/?cid=85633342771333109"
   },
   {
     id: "oncheonjip",
     day: "food",
     isFood: true,
-    badge: "맛집 후보",
+    badge: "★ 2일차 저녁 추천",
     badgeCls: "b-food",
+    time: "2일차(12/24 목) 19:00~20:20 저녁",
     cat: "황리단길 · 샤브샤브",
     name: "온천집 경주",
     addr: "경북 경주시 사정로57번길 13",
     lat: 35.837748, lng: 129.209188,
     menu: "된장/맑은 샤브샤브 1인 도시락 정식, 3단 트레이",
-    hours: "매일 11:00~21:00",
-    note: "추운 날 따뜻한 국물 요리, 자극적이지 않아 아이들과 먹기 좋아요.",
+    hours: "매일 11:00~21:00 (브레이크 없음)",
+    note: "2일차 저녁 추천 ② — 추운 날 따뜻한 국물 요리, 자극적이지 않아 아이들과 먹기 좋아요. 영업시간이 길어 늦어져도 여유.",
     gurl: "https://maps.google.com/?cid=9772951109223560926"
+  },
+  {
+    id: "ryomi",
+    day: "food",
+    isFood: true,
+    badge: "★ 2일차 저녁 추천",
+    badgeCls: "b-food",
+    time: "2일차(12/24 목) 19:00~20:20 저녁",
+    cat: "황리단길 · 일식",
+    name: "료미",
+    addr: "경북 경주시 포석로 1058-1",
+    lat: 35.835626, lng: 129.209755,
+    menu: "소보로덮밥, 후토마끼, 냉소바·온소바",
+    hours: "매일 11:00~15:00 / 17:00~20:30 (브레이크 15:00~17:00)",
+    note: "2일차 저녁 추천 ③ — 아이들이 좋아할 달짝지근한 고기 덮밥과 한옥 분위기. 20:30 마감이라 조금 일찍 가세요.",
+    gurl: "https://maps.google.com/?cid=85633342771333109"
   },
   {
     id: "gyori-kimbap",
@@ -897,8 +1007,8 @@ const PLACES = [
     addr: "경북 경주시 탑리3길 2",
     lat: 35.821704, lng: 129.210765,
     menu: "계란지단 듬뿍 교리김밥, 따뜻한 잔치국수",
-    hours: "08:30~17:30 (수요일 휴무!)",
-    note: "수요일 휴무라 4일차(토) 점심이나 간식으로 알맞아요.",
+    hours: "목~화 08:30~17:30 · 토·일 08:30~18:30 (수요일 휴무)",
+    note: "수요일 휴무라 4일차(토) 점심이나 간식으로 알맞아요. 17:30 마감.",
     gurl: "https://maps.google.com/?cid=14356714621074584230"
   },
   {
@@ -913,7 +1023,7 @@ const PLACES = [
     lat: 35.833430, lng: 129.214757,
     menu: "따뜻한 콩국(찹쌀도넛·흑임자), 순두부찌개",
     hours: "09:00~10:30 / 11:30~16:30 (일요일 휴무)",
-    note: "겨울 아침 든든하게 속 채우기 좋은 경주 로컬 노포.",
+    note: "겨울 아침 든든하게 속 채우기 좋은 경주 로컬 노포. 브레이크가 짧아 16:30 전에 가야 해요.",
     gurl: "https://maps.google.com/?cid=17781255175666117893"
   },
   {
@@ -1003,7 +1113,7 @@ const PLACES = [
     lat: 35.834849, lng: 129.215446,
     menu: "모짜렐라 치즈 듬뿍 경주십원빵",
     hours: "평일 10:00~21:00 / 주말 10:00~22:00",
-    note: "첨성대 바로 앞 복귀 길목! 20:30 레이저쇼 직전이나 끝나자마자 21시 전에 사면 좋아요.",
+    note: "첨성대 바로 앞 복귀 길목! 12/23(수)은 평일이라 21:00 마감 — 레이저쇼(20:30) 직후에 사세요.",
     gurl: "https://maps.google.com/?cid=1575703320207548038"
   },
   {
@@ -1018,7 +1128,7 @@ const PLACES = [
     lat: 35.837161, lng: 129.209910,
     menu: "불맛 라면스프 시즈닝 황남쫀드기",
     hours: "평일 12:00~21:00 / 주말 11:00~22:00",
-    note: "★ 21:00 마감! 레이저쇼(20:30) 전이나 끝나자마자 21시 전에 꼭 사야 해요.",
+    note: "★ 12/23(수)은 평일이라 21:00 마감! 레이저쇼(20:30) 전이나 끝나자마자 21시 전에 꼭 사야 해요.",
     gurl: "https://maps.google.com/?cid=7080350622852382950"
   },
   {
@@ -1032,7 +1142,7 @@ const PLACES = [
     addr: "경북 경주시 포석로 1085",
     lat: 35.838020, lng: 129.209641,
     menu: "옥수수튀김 황남(매콤)·마요(고소) 4,000원, 옼수스크림 5,000원, 콜콘 6,000원",
-    hours: "평일 11:00~20:30 / 주말 11:00~21:00",
+    hours: "매일 11:00~20:30",
     note: "찐 옥수수 아니고 알갱이 바삭하게 튀긴 거예요! 20:30 마감이라 레이저쇼 전에 구매 추천.",
     gurl: "https://maps.google.com/?cid=8571941781107745268"
   },
@@ -1048,8 +1158,8 @@ const PLACES = [
     addr: "경북 경주시 포석로 1058-3",
     lat: 35.835597, lng: 129.210037,
     menu: "아인슈페너·바닐라라떼·디저트",
-    hours: "매일 10:00~24:00",
-    note: "황리단길 한옥 마당이 넓어 아이들과 잠깐 쉬기 좋고, 자정까지 열어 밤에도 여유로워요.",
+    hours: "매일 10:00~22:00 · 연중무휴",
+    note: "황리단길 한옥 마당이 넓어 아이들과 잠깐 쉬기 좋아요. 밤 10시까지 열어요.",
     gurl: "https://maps.google.com/?cid=8957006459545866614"
   },
   {
@@ -1058,7 +1168,7 @@ const PLACES = [
     isFood: false,
     badge: "보문호 뷰",
     badgeCls: "b-d2",
-    time: "2일차 보문단지 이동 중 휴식",
+    time: "2일차 16:20~17:10 보문호 휴식(택1)",
     cat: "호수뷰 · 대형 카페",
     name: "엘로우 (LLOW)",
     addr: "경북 경주시 경감로 375-16",
@@ -1074,7 +1184,7 @@ const PLACES = [
     isFood: false,
     badge: "보문호 한옥",
     badgeCls: "b-d2",
-    time: "2일차 보문호 정원 휴식",
+    time: "2일차 16:20~17:10 보문호 휴식(택1)",
     cat: "한옥 · 베이커리 카페",
     name: "아덴 보문호수점",
     addr: "경북 경주시 한국관광1번로 34",
@@ -1090,14 +1200,14 @@ const PLACES = [
     isFood: false,
     badge: "불국사권",
     badgeCls: "b-d3",
-    time: "3일차 유수정쌈밥 식후 휴식",
+    time: "3일차 14:10~15:10 식후 휴식",
     cat: "정원 · 베이커리 카페",
     name: "요유베이커리카페",
     addr: "경북 경주시 보불로 71-13",
     lat: 35.791105, lng: 129.313176,
     menu: "수제 베이커리·커피·주스",
-    hours: "보불로(불국사↔엑스포 길목)",
-    note: "3일차 유수정쌈밥 바로 옆 길목이라 점심 먹고 엑스포 가기 전 들르기 좋아요.",
+    hours: "화~금 10:00~19:00 · 토·일 10:00~20:00 (월 휴무 / 요일 휴무는 자료마다 다름)",
+    note: "3일차(12/25 금)는 어떤 자료든 영업이에요. 다만 휴무 요일 정보가 갈려서(일·화·수 / 목 휴무설) 들르기 전 전화 확인이 안전해요. 유수정쌈밥 바로 옆 길목이라 점심 먹고 APEC기념공원 가기 전 들르기 좋아요.",
     gurl: "http://place.map.kakao.com/2036258667"
   }
 ];
@@ -1176,10 +1286,15 @@ const ROUTE_OVERRIDES = {
     fare: "택시 약 7,000~8,000원 · 도보 0원",
     short: "도보 35분 / 택시 7,000~8,000원"
   },
-  "museum-kids": {
+  "museum-main": {
     dist: "차량 3.8km (약 9분 · 버스 약 41분)",
     fare: "택시 약 6,500~7,500원 · 버스 4인 4,400원",
     short: "숙소 3.8km · 택시 6,500~7,500원"
+  },
+  "donggungwon": {
+    dist: "11.2km (차량 약 19분 · 100-1번 버스 약 46분)",
+    fare: "택시 약 12,500~14,000원 · 버스 4인 5,800원",
+    short: "숙소 11.2km · 택시 1.25~1.4만원"
   },
   "gyori-kimbap": {
     dist: "차량 4.2km(약 8분) · 도보 약 2.3km(35분)",
@@ -1289,9 +1404,11 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   currentFilter = btn.dataset.filter;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
   const isRoutes = currentFilter === "routes";
+  const isPlan = currentFilter === "plan";
   document.getElementById("routeGallery").style.display = isRoutes ? "block" : "none";
-  document.getElementById("mainLayout").style.display = isRoutes ? "none" : "";
-  if (isRoutes) return;
+  document.getElementById("planView").style.display = isPlan ? "block" : "none";
+  document.getElementById("mainLayout").style.display = (isRoutes || isPlan) ? "none" : "";
+  if (isRoutes || isPlan) return;
   renderList();
   const visible = getFiltered();
   if (visible.length && !visible.some(p => p.id === selectedId)) {
@@ -1308,6 +1425,28 @@ function closeRouteModal() {
   document.getElementById("routeModal").style.display = "none";
 }
 
+function renderTabCounts() {
+  const counts = {
+    all: PLACES.length,
+    base: PLACES.filter(p => p.day === "base").length,
+    d1: PLACES.filter(p => p.day === "d1").length,
+    d2: PLACES.filter(p => p.day === "d2").length,
+    d3: PLACES.filter(p => p.day === "d3").length,
+    d4: PLACES.filter(p => p.day === "d4").length,
+    snack_cafe: PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight).length,
+    shop: PLACES.filter(p => p.isShop).length,
+    food: PLACES.filter(p => p.isFood).length
+  };
+  document.querySelectorAll(".tab").forEach(t => {
+    const key = t.dataset.filter;
+    if (key === "routes" || key === "plan") return;
+    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+\)\s*$/, "");
+    t.dataset.label = label;
+    t.textContent = `${label} (${counts[key] || 0})`;
+  });
+}
+
+renderTabCounts();
 renderList();
 </script>
 </body>
