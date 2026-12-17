@@ -1342,9 +1342,9 @@ const ROUTE_OVERRIDES = {
     short: "차 14분 · 택시 8,000~9,500원"
   },
   "donggung": {
-    dist: "차량 5.0km(약 11분) · 도보 약 2.3km(35분)",
+    dist: "차량 5.0km(약 11분) · 도보 약 2.3km(30분)",
     fare: "택시 약 7,000~8,000원 · 도보 0원",
-    short: "도보 35분 · 택시 7,000~8,000원"
+    short: "도보 30분 · 택시 7,000~8,000원"
   },
   "museum-main": {
     dist: "차량 3.8km (약 9분 · 버스 약 41분)",
@@ -1357,24 +1357,24 @@ const ROUTE_OVERRIDES = {
     short: "차 19분 · 택시 1.25~1.4만원"
   },
   "gyori-kimbap": {
-    dist: "차량 4.2km(약 8분) · 도보 약 2.3km(35분)",
+    dist: "차량 4.2km(약 8분) · 도보 약 2.3km(30분)",
     fare: "택시 약 6,500~7,500원 · 도보 0원",
     short: "차 8분 · 택시 6,500~7,500원"
   },
   "woljeonggyo": {
-    dist: "차량 2.7km(약 9분) · 도보 약 1.9km(29분)",
+    dist: "차량 2.7km(약 9분) · 도보 약 1.9km(24분)",
     fare: "택시 약 5,500~6,500원 · 도보 0원",
-    short: "도보 29분 · 택시 5,500~6,500원"
+    short: "도보 24분 · 택시 5,500~6,500원"
   },
   "cheomseongdae": {
-    dist: "차량 2.6km(약 7분) · 도보 약 1.7km(25분)",
+    dist: "차량 2.6km(약 7분) · 도보 약 1.7km(22분)",
     fare: "택시 약 5,500~6,000원 · 도보 0원",
-    short: "도보 25분 · 택시 5,500~6,000원"
+    short: "도보 22분 · 택시 5,500~6,000원"
   },
   "ppalbong": {
-    dist: "차량 약 1.2km(약 3분) · 도보 약 12분",
+    dist: "차량 약 1.2km(약 3분) · 도보 약 15분",
     fare: "택시 기본요금 4,500원 · 도보 0원",
-    short: "도보 12분 · 택시 4,500원"
+    short: "도보 15분 · 택시 4,500원"
   }
 };
 
@@ -1417,6 +1417,47 @@ SEGMENT_PAIRS.forEach(([a, b, v]) => {
   SEGMENT_OVERRIDES[a + "|" + b] = v;
   SEGMENT_OVERRIDES[b + "|" + a] = v;
 });
+
+// 시간표(🕒 시간표 탭) 동선 기준 자동 출발지.
+// 선택지가 여러 개인 타임은 모두 그 타임 직전 코스에서 출발하고,
+// 다음 코스는 대안의 마지막 항목이 아니라 대표 코스에서 출발한다.
+const AUTO_ORIGIN = {
+  // 숙소·역
+  "series-hotel": HOTEL_ID,
+  "gyeongju-ktx": HOTEL_ID,
+  // 1일차 — 저녁 3곳(한다솥·료코·빨봉분식)은 모두 숙소 출발, 첨성대는 대표 저녁(한다솥) 출발
+  "handasot": HOTEL_ID,
+  "ryoko": HOTEL_ID,
+  "ppalbong": HOTEL_ID,
+  "cheomseongdae": "handasot",
+  "donggung": "cheomseongdae",
+  // 2일차 — 박물관 → 보문뜰 → 버드파크 → 보문호 카페(아덴·엘로우) → 황리단길 소품샵 → 저녁
+  "museum-main": HOTEL_ID,
+  "bomuntteul": "museum-main",
+  "birdpark": "bomuntteul",
+  "cafe-aden": "birdpark",
+  "cafe-llow": "birdpark",
+  "miffy-store": "cafe-aden",
+  "hippimond": "miffy-store",
+  "hippimond-hokori": "hippimond",
+  "lulu-store": "hippimond-hokori",
+  "sugyeongsa": "lulu-store",
+  "wolgyegwan": "lulu-store",
+  "hyanghwajeong": "lulu-store",
+  "oncheonjip": "lulu-store",
+  "ryomi": "lulu-store",
+  // 3일차 — 불국사 → 유수정쌈밥 → 요유베이커리카페 → 동궁원 → APEC기념공원
+  "bulguksa": HOTEL_ID,
+  "yusujeong": "bulguksa",
+  "cafe-yoyu": "yusujeong",
+  "donggungwon": "cafe-yoyu",
+  "gyeongju-expo": "donggungwon",
+  // 4일차 — 천마총 → 중앙시장 → 월정교 → 황남빵
+  "cheonmachong": HOTEL_ID,
+  "jungang-market": "cheonmachong",
+  "woljeonggyo": "jungang-market",
+  "hwangnambbang": "woljeonggyo"
+};
 
 const DAY_LABELS = {
   base: "숙소·역",
@@ -1474,7 +1515,7 @@ function haversineMeters(lat1, lon1, lat2, lon2) {
 function genericTravel(origin, dest) {
   const straightM = haversineMeters(origin.lat, origin.lng, dest.lat, dest.lng);
   const roadM = Math.max(80, Math.round(straightM * 1.25));
-  const walkMin = Math.max(1, Math.round(roadM / 67));
+  const walkMin = Math.max(1, Math.round(roadM / 78));
   const fare = taxiFare(roadM);
   if (roadM <= 2500) {
     return {
@@ -1495,12 +1536,11 @@ function getOriginPlace() {
   return placeById(originId) || placeById(HOTEL_ID);
 }
 
-// 직접 고정하지 않았을 때: 같은 일차 목록의 직전 장소(첫 장소는 숙소)
+// 직접 고정하지 않았을 때: 시간표(🕒) 동선상 직전 코스. 표에 없는 후보 장소는 숙소에서 출발한다.
 function autoOriginFor(p) {
-  const group = PLACES.filter(x => x.day === p.day);
-  const idx = group.findIndex(x => x.id === p.id);
-  if (idx > 0) return group[idx - 1];
-  return placeById(HOTEL_ID);
+  if (p.id === HOTEL_ID) return p;
+  const id = AUTO_ORIGIN[p.id];
+  return (id && placeById(id)) || placeById(HOTEL_ID);
 }
 
 function getTravel(origin, dest) {
@@ -1560,11 +1600,14 @@ function renderDetail(p) {
   selFare.textContent = travel.fare;
   selNote.textContent = p.note;
 
+  const autoReason = Object.prototype.hasOwnProperty.call(AUTO_ORIGIN, p.id)
+    ? "시간표 동선 기준"
+    : "일정 후보 장소라 숙소 기준";
   selOriginHint.textContent = travel.same
     ? "여기가 출발지예요. 위에서 다른 출발지를 고르면 이동시간·택시비가 계산돼요."
     : originManual
       ? `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (직접 고른 출발지)`
-      : `${DAY_LABELS[p.day] || ""} 목록의 직전 장소(${placeShort(origin)})에서 출발하는 것으로 계산했어요`;
+      : `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (자동 · ${autoReason})`;
 
   const encName = encodeURIComponent(mapName(p));
   const destCoord = `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
