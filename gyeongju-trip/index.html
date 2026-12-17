@@ -320,6 +320,20 @@
     text-overflow: ellipsis;
     margin-top: 2px;
   }
+  .place-myloc {
+    font-size: 11.2px;
+    font-weight: 700;
+    color: var(--origin-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+  .badge-myloc { background: var(--origin-fill); color: #fff; }
+  .place-item.is-myloc { border-color: var(--origin); background: var(--origin-soft); }
+  .place-item.is-myloc .place-name { color: var(--origin-ink); }
+  .place-item.is-myloc .place-menu { color: var(--origin-ink); opacity: 0.92; }
+  .place-item.is-myloc-empty { border-style: dashed; }
   .check-btn {
     width: 28px;
     height: 28px;
@@ -628,6 +642,26 @@
   }
   .myloc-btn.active { background: var(--origin-fill); border-color: var(--origin-fill); color: #fff; }
   .myloc-btn[disabled] { opacity: 0.65; cursor: default; }
+  .myloc-pick {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 1px dashed var(--origin);
+    background: var(--surface);
+    color: var(--origin-ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .myloc-pick.on { background: var(--origin-fill); border-style: solid; border-color: var(--origin-fill); color: #fff; }
+  .myloc-pick[hidden] { display: none; }
+
   .myloc-state {
     flex: 1 1 110px;
     min-width: 0;
@@ -719,7 +753,7 @@
 <div class="wrap">
   <header>
     <h1>🍁 경주 가족여행 지도</h1>
-    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요 · <b>📍 내 현위치</b>를 누르면 지금 있는 곳부터 다시 계산해요</p>
+    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요 · <b>📍 내 현위치</b>를 누르면 모든 장소 카드에 <b>현위치에서의 거리</b>가 같이 뜨고, <b>📍 현위치발</b>을 누르면 지금 있는 곳부터 다시 계산해요</p>
   </header>
 
   <div class="tabs" id="tabs">
@@ -745,6 +779,7 @@
     </div>
     <div class="route-tools">
       <button type="button" class="myloc-btn" id="btnMyLoc" aria-pressed="false">📍 내 현위치</button>
+      <button type="button" class="myloc-pick" id="btnMyLocPick" hidden>📍 현위치발로 보기</button>
       <span class="myloc-state" id="myLocState">눌러서 지금 있는 곳 기준으로 계산</span>
     </div>
     <div class="myloc-banner" id="myLocBanner" role="status" hidden></div>
@@ -755,9 +790,10 @@
     <div class="myloc-head">
       <strong>📍 내 현위치</strong>
       <span class="myloc-coord" id="myLocCoord">-</span>
+      <button type="button" class="myloc-pick" id="btnMyLocUse">📍 이 위치에서 출발</button>
       <button type="button" class="myloc-back" id="btnMyLocBack">↺ 자동 동선으로</button>
     </div>
-    <p class="myloc-note">지금 계신 곳에서 각 장소까지 도보·차량 시간과 예상 택시비를 계산했어요. 거리는 직선거리에 도로 보정을 곱한 추정값, 택시비는 경주 기본요금(4,500원) 기준이에요.</p>
+    <p class="myloc-note">현위치를 한 번 잡아 두면 <b>모든 장소 카드에 📍 현위치에서의 거리·도보·차 시간이 함께</b> 뜨고, 출발지는 숙소나 다른 곳 그대로 둘 수 있어요. <b>📍 현위치발</b>을 누르면 현위치에서 출발하는 것으로 다시 계산돼요. 거리는 직선거리에 도로 보정을 곱한 추정값, 택시비는 경주 기본요금(4,500원) 기준이에요.</p>
     <div class="myloc-links">
       <a class="btn btn-kakao" id="btnMyLocKakao" href="https://map.kakao.com" target="_blank" rel="noopener">카카오맵에서 내 위치</a>
       <a class="btn btn-gmap" id="btnMyLocGoogle" href="https://maps.google.com" target="_blank" rel="noopener">구글맵에서 내 위치</a>
@@ -888,6 +924,10 @@
             <div class="detail-row">
               <span class="detail-label" id="lblDist">출발지 거리</span>
               <span class="detail-val" id="selDist">현재 출발지 (같은 장소)</span>
+            </div>
+            <div class="detail-row" id="rowMyLocDist" style="display:none">
+              <span class="detail-label">📍 현위치 거리</span>
+              <span class="detail-val" id="selMyLocDist">-</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">예상 교통비</span>
@@ -1616,6 +1656,10 @@ const selHours = document.getElementById("selHours");
 const selTime = document.getElementById("selTime");
 const selDist = document.getElementById("selDist");
 const selFare = document.getElementById("selFare");
+const rowMyLocDist = document.getElementById("rowMyLocDist");
+const selMyLocDist = document.getElementById("selMyLocDist");
+const btnMyLocPick = document.getElementById("btnMyLocPick");
+const btnMyLocUse = document.getElementById("btnMyLocUse");
 const selNote = document.getElementById("selNote");
 const btnKakaoMap = document.getElementById("btnKakaoMap");
 const btnKakaoNav = document.getElementById("btnKakaoNav");
@@ -1920,7 +1964,8 @@ function escHtml(s) {
 function travelLine(origin, p) {
   const t = getTravel(origin, p);
   if (t.same) return `여기가 출발지${originManual ? "" : " (자동)"}`;
-  return `<span class="o-name">${escHtml(placeShort(origin))}</span>발 · ${escHtml(t.short)}`;
+  const pin = origin.id === MY_LOCATION_ID ? "📍 " : "";
+  return `<span class="o-name">${pin}${escHtml(placeShort(origin))}</span>발 · ${escHtml(t.short)}`;
 }
 
 function buildOriginSelect() {
@@ -1931,6 +1976,11 @@ function buildOriginSelect() {
     myOpt.value = MY_LOCATION_ID;
     myOpt.textContent = "📍 내 현위치 (측정됨)";
     selOrigin.appendChild(myOpt);
+  } else {
+    const measureOpt = document.createElement("option");
+    measureOpt.value = "__MEASURE_MY_LOCATION__";
+    measureOpt.textContent = "📍 내 현위치 (누르면 측정)";
+    selOrigin.appendChild(measureOpt);
   }
   order.forEach(day => {
     const items = PLACES.filter(p => p.day === day);
@@ -2000,6 +2050,10 @@ function renderMapPins(origin, dest) {
   box.innerHTML = html;
 }
 
+// ── 📍 내 현위치 ──
+// 위치 권한 안내 문구는 화면(피클 미니앱 / 웹)에 따라 다르다.
+const LOC_PERMISSION_HINT = "브라우저 설정에서 이 사이트의 위치 권한을 허용한 뒤 다시 눌러 주세요.";
+
 function showMyLocBanner(text) {
   myLocBanner.innerHTML = "";
   const t = document.createElement("span");
@@ -2020,33 +2074,117 @@ function hideMyLocBanner() {
 
 function myLocErrorText(err) {
   const code = err && err.code;
-  if (code === 1) return "위치 권한이 꺼져 있거나 공유 화면에서는 현위치 사용이 제한돼요. 브라우저 설정에서 이 사이트의 위치 권한을 허용하고 다시 눌러 주세요.";
+  if (code === 1) return "위치 권한이 꺼져 있거나 공유 화면에서는 현위치 사용이 제한돼요. " + LOC_PERMISSION_HINT;
   if (code === 3) return "위치를 찾는 데 시간이 걸리고 있어요. 잠시 뒤에 다시 눌러 주세요.";
   return "지금 위치를 확인하지 못했어요. 실내나 지하에서는 잠시 뒤에 다시 눌러 주세요.";
 }
 
+function myLocDistText(roadM) {
+  return roadM < 1000 ? `${Math.round(roadM / 10) * 10}m` : `${(roadM / 1000).toFixed(1)}km`;
+}
+
+// 현위치와의 거리 — 출발지가 숙소든 다른 장소든 항상 카드에 같이 보여준다.
+// (출발지 자체가 내 현위치일 때는 위 줄이 이미 현위치 기준이라 겹치지 않게 비운다)
+function myLocTravel(p) {
+  if (!p || !myLocation) return null;
+  if (originId === MY_LOCATION_ID || p.id === MY_LOCATION_ID) return null;
+  const straightM = haversineMeters(myLocation.lat, myLocation.lng, p.lat, p.lng);
+  const roadM = Math.max(30, Math.round(straightM * 1.25));
+  return {
+    roadM,
+    distText: myLocDistText(roadM),
+    walkMin: Math.max(1, Math.round(roadM / 78)),
+    driveMin: Math.max(2, Math.round(roadM / 450) + 2)
+  };
+}
+
+function myLocLineHtml(p) {
+  const t = myLocTravel(p);
+  if (!t) return "";
+  return `<div class="place-myloc">📍 현위치에서 약 ${t.distText} · 도보 ${t.walkMin}분 · 차 ${t.driveMin}분</div>`;
+}
+
+// 카드 한 줄: 기존 출발지 기준 줄 + (현위치를 잡았다면) 현위치 기준 줄
+function distBlockHtml(origin, p) {
+  return `<div class="place-dist">${travelLine(origin, p)}</div>` + myLocLineHtml(p);
+}
+
 function renderMyLoc() {
-  const active = Boolean(myLocation) && originId === MY_LOCATION_ID;
-  myLocCard.style.display = active ? "" : "none";
+  const has = Boolean(myLocation);
+  const active = has && originId === MY_LOCATION_ID;
+  myLocCard.style.display = has ? "" : "none";
   btnMyLoc.classList.toggle("active", active);
   btnMyLoc.setAttribute("aria-pressed", active ? "true" : "false");
   btnMyLoc.disabled = myLocPending;
-  btnMyLoc.textContent = myLocPending ? "📍 위치 찾는 중…" : (active ? "📍 내 현위치 ✓" : "📍 내 현위치");
+  btnMyLoc.textContent = myLocPending ? "📍 위치 확인 중…" : (active ? "📍 내 현위치 ✓" : "📍 내 현위치");
+  btnMyLocPick.hidden = !has;
+  btnMyLocPick.classList.toggle("on", active);
+  btnMyLocPick.textContent = active ? "📍 현위치발 ✓" : "📍 현위치발로 보기";
+  btnMyLocUse.textContent = active ? "📍 현위치가 출발지예요 ✓" : "📍 이 위치에서 출발";
+  btnMyLocUse.classList.toggle("on", active);
   myLocState.textContent = myLocPending
-    ? "위치 권한을 허용하면 지금 있는 곳 기준으로 달라져요"
+    ? "지금 위치를 확인하고 있어요 · 실내면 조금 걸릴 수 있어요"
     : active
-      ? "지금 있는 곳 기준 · ↺ 자동을 누르면 원래 동선으로 돌아가요"
-      : "눌러서 지금 있는 곳 기준으로 계산";
-  if (!active) return;
+      ? "현위치에서 출발로 계산 중 · ↺ 자동을 누르면 원래 동선으로 돌아가요"
+      : has
+        ? "모든 카드에 📍 현위치에서의 거리가 같이 떠요"
+        : "눌러서 지금 있는 곳 기준으로 계산";
+  if (!has) return;
   const lat = myLocation.lat;
   const lng = myLocation.lng;
   myLocCoord.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}` + (myLocation.acc ? ` · 정확도 ±${Math.round(myLocation.acc)}m` : "");
+  const frame = document.getElementById("myLocFrame");
+  if (frame) {
+    const src = `embed/googlemap/${lat.toFixed(6)},${lng.toFixed(6)},15`;
+    if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+  }
   btnMyLocKakao.href = `https://map.kakao.com/link/map/${encodeURIComponent("내 현위치")},${lat.toFixed(6)},${lng.toFixed(6)}`;
   btnMyLocGoogle.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
 }
 
-// 사용자가 버튼을 탭했을 때만 호출된다.
-function measureMyLocation() {
+// 목록 맨 위의 📍 내 현위치 행 — 측정이 안 됐으면 측정을, 됐으면 출발지 선택을 맡는다.
+function buildMyLocRow() {
+  const has = Boolean(myLocation);
+  const active = has && originId === MY_LOCATION_ID;
+  const row = document.createElement("div");
+  row.className = "place-item is-myloc" + (active ? " is-origin" : "") + (has ? "" : " is-myloc-empty");
+  row.dataset.id = MY_LOCATION_ID;
+  const info = !has
+    ? (myLocPending ? "위치 확인 중…" : "눌러서 지금 있는 곳을 잡아요 · 실내에서도 한 번 더 시도해요")
+    : (myLocation.acc ? `정확도 ±${Math.round(myLocation.acc)}m · ` : "") + "모든 카드에 📍 현위치에서의 거리를 같이 보여줘요";
+  row.innerHTML = `
+    <span class="badge badge-myloc" style="flex-shrink:0">📍</span>
+    <div class="place-main">
+      <div class="place-name">내 현위치${active ? " · 지금 출발지" : ""}</div>
+      <div class="place-menu">${info}</div>
+      <div class="flag-row">
+        <button type="button" class="flag flag-origin">${active ? "📍 현위치발 ✓" : "📍 현위치발"}</button>
+      </div>
+    </div>
+  `;
+  row.querySelector(".flag-origin").onclick = (e) => { e.stopPropagation(); toggleMyLocOrigin(); };
+  row.onclick = () => toggleMyLocOrigin();
+  return row;
+}
+
+function toggleMyLocOrigin() {
+  if (!myLocation) { measureMyLocation(true); return; }
+  if (originId === MY_LOCATION_ID) { resetOriginAuto(); return; }
+  originId = MY_LOCATION_ID;
+  originManual = true;
+  hideMyLocBanner();
+  renderList();
+  refreshTravel();
+}
+
+function requestPositionOnce(opts) {
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(resolve, reject, opts);
+  });
+}
+
+// 사용자가 버튼을 탭했을 때만 호출된다. 실내에서는 고정밀 측정이 실패하므로 한 번 더 시도한다.
+async function measureMyLocation(pickAsOrigin) {
   if (myLocPending) return;
   hideMyLocBanner();
   if (!navigator.geolocation) {
@@ -2055,29 +2193,54 @@ function measureMyLocation() {
   }
   myLocPending = true;
   renderMyLoc();
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      myLocPending = false;
-      const c = pos.coords;
-      myLocation = { id: MY_LOCATION_ID, lat: c.latitude, lng: c.longitude, name: "내 현위치", acc: c.accuracy };
-      buildOriginSelect();
-      originId = MY_LOCATION_ID;
-      originManual = true;
-      hideMyLocBanner();
-      refreshTravel();
-    },
-    (err) => {
-      myLocPending = false;
-      showMyLocBanner(myLocErrorText(err));
-      renderMyLoc();
-    },
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 }
+  if (typeof renderList === "function" && placeList.querySelector('.place-item[data-id="' + MY_LOCATION_ID + '"]')) {
+    placeList.querySelector('.place-item[data-id="' + MY_LOCATION_ID + '"]').replaceWith(buildMyLocRow());
+  }
+  let pos = null;
+  let lastErr = null;
+  try {
+    pos = await requestPositionOnce({ enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 });
+  } catch (err) {
+    lastErr = err;
+    if (!(err && err.code === 1)) {
+      // 실내·지하: 고정밀이 안 되면 네트워크 기반(빠른) 측정으로 한 번 더
+      try {
+        pos = await requestPositionOnce({ enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+      } catch (err2) {
+        lastErr = err2;
+      }
+    }
+  }
+  myLocPending = false;
+  if (!pos) {
+    renderMyLoc();
+    showMyLocBanner(myLocErrorText(lastErr));
+    return;
+  }
+  const c = pos.coords;
+  myLocation = { id: MY_LOCATION_ID, lat: c.latitude, lng: c.longitude, name: "내 현위치", acc: c.accuracy };
+  buildOriginSelect();
+  if (pickAsOrigin) {
+    originId = MY_LOCATION_ID;
+    originManual = true;
+  }
+  renderList();
+  refreshTravel();
+  showMyLocBanner(
+    `현위치를 잡았어요${myLocation.acc ? ` (정확도 ±${Math.round(myLocation.acc)}m)` : ""} · 이제 모든 장소 카드에 📍 현위치에서의 거리가 같이 보여요. 현위치에서 출발하려면 📍 현위치발을 누르세요.`
   );
 }
 
 function updateFlags() {
   document.querySelectorAll(".place-item").forEach(row => {
     const id = row.dataset.id;
+    if (id === MY_LOCATION_ID) {
+      const on = Boolean(myLocation) && originId === MY_LOCATION_ID;
+      row.classList.toggle("is-origin", on);
+      const mo = row.querySelector(".flag-origin");
+      if (mo) { mo.classList.toggle("on", on); mo.textContent = on ? "📍 현위치발 ✓" : "📍 현위치발"; }
+      return;
+    }
     const isO = originId === id;
     const isD = selectedId === id;
     row.classList.toggle("is-origin", isO);
@@ -2125,6 +2288,14 @@ function renderDetail(p) {
   selHours.textContent = p.hours;
   selDist.textContent = travel.dist;
   selFare.textContent = travel.fare;
+  const myTravel = myLocTravel(p);
+  if (myTravel) {
+    rowMyLocDist.style.display = "";
+    selMyLocDist.textContent = `약 ${myTravel.distText} · 도보 ${myTravel.walkMin}분 · 차 ${myTravel.driveMin}분 · 택시 약 ${formatWon(taxiFare(myTravel.roadM))}`;
+  } else {
+    rowMyLocDist.style.display = "none";
+    selMyLocDist.textContent = "-";
+  }
   selNote.textContent = p.note;
 
   const autoReason = Object.prototype.hasOwnProperty.call(AUTO_ORIGIN, p.id)
@@ -2142,9 +2313,13 @@ function renderDetail(p) {
   const destCoord = `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
   btnKakaoMap.href = `https://map.kakao.com/link/map/${encName},${destCoord}`;
   if (travel.same) {
+    // 출발지와 도착지가 같은 곳이면 길찾기 버튼은 의미가 없어 숨긴다
+    // (예전에는 이 버튼이 '카카오맵 열기'로 바뀌어 위 버튼과 라벨이 겹쳤다)
+    btnKakaoNav.style.display = "none";
+    btnKakaoNav.textContent = "카카오 길찾기";
     btnKakaoNav.href = `https://map.kakao.com/link/map/${encName},${destCoord}`;
-    btnKakaoNav.textContent = "카카오맵 열기";
   } else {
+    btnKakaoNav.style.display = "";
     const originCoord = `${origin.lat.toFixed(6)},${origin.lng.toFixed(6)}`;
     btnKakaoNav.href = `https://map.kakao.com/link/from/${encodeURIComponent(mapName(origin))},${originCoord}/to/${encName},${destCoord}`;
     btnKakaoNav.textContent = "카카오 길찾기";
@@ -2161,9 +2336,11 @@ function markActive() {
 function updateListTravel() {
   const origin = getOriginPlace();
   document.querySelectorAll(".place-item").forEach(row => {
-    const p = placeById(row.dataset.id);
-    const el = row.querySelector(".place-dist");
-    if (p && el) el.innerHTML = travelLine(origin, p);
+    const id = row.dataset.id;
+    if (id === MY_LOCATION_ID) return;   // 맨 위 현위치 행은 updateFlags가 따로 다룬다
+    const p = placeById(id);
+    const el = row.querySelector(".place-dist-block");
+    if (p && el) el.innerHTML = distBlockHtml(origin, p);
   });
 }
 
@@ -2205,9 +2382,16 @@ function toggleOriginFlag(id, e) {
 }
 
 selOrigin.addEventListener("change", () => {
-  originId = selOrigin.value;
+  const v = selOrigin.value;
+  if (v === "__MEASURE_MY_LOCATION__") {
+    selOrigin.value = originId;
+    measureMyLocation(true);
+    return;
+  }
+  originId = v;
   originManual = true;
   if (originId === MY_LOCATION_ID) hideMyLocBanner();
+  renderList();
   refreshTravel();
 });
 
@@ -2219,7 +2403,9 @@ btnOriginSet.addEventListener("click", () => {
   else pinOrigin(selectedId);
 });
 
-btnMyLoc.addEventListener("click", measureMyLocation);
+btnMyLoc.addEventListener("click", () => measureMyLocation(false));
+btnMyLocPick.addEventListener("click", toggleMyLocOrigin);
+btnMyLocUse.addEventListener("click", toggleMyLocOrigin);
 btnMyLocBack.addEventListener("click", () => {
   hideMyLocBanner();
   resetOriginAuto();
@@ -2238,6 +2424,7 @@ function renderList() {
   const items = getFiltered();
   const origin = getOriginPlace();
   placeList.innerHTML = "";
+  placeList.appendChild(buildMyLocRow());
   items.forEach(p => {
     const row = document.createElement("div");
     row.className = "place-item" + (p.id === selectedId ? " active" : "");
@@ -2251,7 +2438,7 @@ function renderList() {
         <div class="place-name">${p.name}</div>
         <div class="place-menu">${p.time ? "🕒 " + p.time + " · " : ""}${p.menu}</div>
         <div class="place-sub">${p.hours}</div>
-        <div class="place-dist">${travelLine(origin, p)}</div>
+        <div class="place-dist-block">${distBlockHtml(origin, p)}</div>
         <div class="flag-row">
           <button type="button" class="flag flag-origin">🚩 출발</button>
           <button type="button" class="flag flag-dest">🏁 도착</button>
