@@ -2337,11 +2337,14 @@ function updateListTravel() {
   const origin = getOriginPlace();
   document.querySelectorAll(".place-item").forEach(row => {
     const id = row.dataset.id;
-    if (id === MY_LOCATION_ID) return;   // 맨 위 현위치 행은 updateFlags가 따로 다룬다
+    if (id === MY_LOCATION_ID) return;   // 맨 위 현위치 행은 아래에서 새로 그린다
     const p = placeById(id);
     const el = row.querySelector(".place-dist-block");
     if (p && el) el.innerHTML = distBlockHtml(origin, p);
   });
+  // 맨 위 현위치 행은 출발지가 바뀔 때마다 '지금 출발지' 표시까지 다시 그린다
+  const mlRow = placeList.querySelector('.place-item[data-id="' + MY_LOCATION_ID + '"]');
+  if (mlRow) mlRow.replaceWith(buildMyLocRow());
 }
 
 function refreshTravel() {
