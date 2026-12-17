@@ -148,7 +148,54 @@
   .selected-addr {
     font-size: 12px;
     color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .origin-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .origin-cap {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  #selOrigin {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 8px;
+  }
+  .origin-auto {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 9px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .origin-auto.on {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .origin-hint {
+    font-size: 11.5px;
+    color: var(--muted);
     margin-bottom: 10px;
+    line-height: 1.35;
   }
   .detail-grid {
     display: flex;
@@ -372,7 +419,7 @@
 <div class="wrap">
   <header>
     <h1>🍁 경주 가족여행 지도</h1>
-    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요</p>
+    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · 🚩 출발지를 바꾸면 이동시간·택시비가 다시 계산돼요</p>
   </header>
 
   <div class="tabs" id="tabs">
@@ -489,6 +536,12 @@
           </div>
           <div class="selected-title" id="selTitle">경주 호텔 시리즈 (숙소)</div>
           <div class="selected-addr" id="selAddr">경북 경주시 노서동 160-11</div>
+          <div class="origin-bar">
+            <span class="origin-cap">출발지</span>
+            <select id="selOrigin" aria-label="출발지 선택"></select>
+            <button type="button" class="origin-auto on" id="btnOriginAuto">↺ 자동</button>
+          </div>
+          <div class="origin-hint" id="selOriginHint">일정 순서대로 직전 장소에서 출발하는 것으로 계산해요</div>
           <div class="detail-grid">
             <div class="detail-row">
               <span class="detail-label" id="lblMenu">대표/핵심</span>
@@ -503,8 +556,8 @@
               <span class="detail-val" id="selHours">입실 16:00 / 퇴실 12:00 (프런트 짐 보관 가능)</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">숙소 거리</span>
-              <span class="detail-val" id="selDist">기준점 (노서동 시내 중심)</span>
+              <span class="detail-label" id="lblDist">출발지 거리</span>
+              <span class="detail-val" id="selDist">현재 출발지 (같은 장소)</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">예상 교통비</span>
@@ -530,7 +583,7 @@
 
   <section class="transit-card">
     <h2>🚕 4인 가족 이동시간 · 예상 택시비</h2>
-    <p class="transit-sub">시내버스 4인(성인2·초등2) 편도 4,400원 vs 경주 택시(기본 4,500원)</p>
+    <p class="transit-sub">시내버스 4인(성인2·초등2) 편도 4,400원 vs 경주 택시(기본 4,500원) · 장소 카드에서 출발지를 바꾸면 그 기준으로 다시 계산돼요</p>
     <div class="transit-list">
       <div class="transit-row">
         <strong>신경주역 ↔ 숙소</strong>
@@ -891,22 +944,6 @@ const PLACES = [
     gurl: "https://maps.google.com/?cid=15773598834460617579"
   },
   {
-    id: "jungang-market",
-    day: "d4",
-    isFood: true,
-    badge: "4일차 12:40",
-    badgeCls: "b-d4",
-    time: "12:40~14:10 낮 시장 구경·간식",
-    cat: "전통시장 · 낮 구경",
-    name: "경주중앙시장",
-    addr: "경북 경주시 금성로 295",
-    lat: 35.844036, lng: 129.206390,
-    menu: "낮 시장 먹거리·간식 구경",
-    hours: "일반 상가 08:00~20:00 (점포별 상이) / 야시장은 북편 아케이드 공사로 중단",
-    note: "2026-11-23부터 북편 막구조 교체공사로 야시장(포차)만 중단됐고, 일반 점포도 저녁 7~8시면 닫아 4일차 낮 구경으로 넣었어요.",
-    gurl: "https://maps.google.com/?cid=9745084350571964320"
-  },
-  {
     id: "cheonmachong",
     day: "d4",
     isFood: false,
@@ -921,6 +958,23 @@ const PLACES = [
     hours: "정문 09:00~22:00(입장 마감 21:30) · 후문·천마총 09:00~21:30 · 연중무휴",
     note: "체크아웃(12:00) 전에 다녀오기 좋은 도보 10분 거리. 천마총 내부는 유료(4인 8,000원)예요.",
     gurl: "https://maps.google.com/?cid=3224996614738374963"
+  },
+
+  {
+    id: "jungang-market",
+    day: "d4",
+    isFood: true,
+    badge: "4일차 12:40",
+    badgeCls: "b-d4",
+    time: "12:40~14:10 낮 시장 구경·간식",
+    cat: "전통시장 · 낮 구경",
+    name: "경주중앙시장",
+    addr: "경북 경주시 금성로 295",
+    lat: 35.844036, lng: 129.206390,
+    menu: "낮 시장 먹거리·간식 구경",
+    hours: "일반 상가 08:00~20:00 (점포별 상이) / 야시장은 북편 아케이드 공사로 중단",
+    note: "2026-11-23부터 북편 막구조 교체공사로 야시장(포차)만 중단됐고, 일반 점포도 저녁 7~8시면 닫아 4일차 낮 구경으로 넣었어요.",
+    gurl: "https://maps.google.com/?cid=9745084350571964320"
   },
   {
     id: "woljeonggyo",
@@ -1237,6 +1291,10 @@ const btnKakaoMap = document.getElementById("btnKakaoMap");
 const btnKakaoNav = document.getElementById("btnKakaoNav");
 const btnGoogleMap = document.getElementById("btnGoogleMap");
 const placeList = document.getElementById("placeList");
+const selOrigin = document.getElementById("selOrigin");
+const btnOriginAuto = document.getElementById("btnOriginAuto");
+const selOriginHint = document.getElementById("selOriginHint");
+const lblDist = document.getElementById("lblDist");
 
 function isVisited(id) {
   return localStorage.getItem("gj_visited_" + id) === "1";
@@ -1249,76 +1307,154 @@ function toggleVisited(id, e) {
   renderList();
 }
 
-const HOTEL_LAT = 35.840763;
-const HOTEL_LNG = 129.202342;
+const HOTEL_ID = "series-hotel";
 
+// 숙소(경주 호텔 시리즈)가 출발지일 때 쓰는 실측·안내값 (같은 값을 반대 방향에도 씀)
 const ROUTE_OVERRIDES = {
-  "series-hotel": {
-    dist: "출발 기준점 (노서동 시내 중심)",
-    fare: "도보권 이동 시 0원",
-    short: "기준점 (숙소)"
-  },
   "gyeongju-ktx": {
     dist: "약 9.1km (차량 약 15분 · 버스 약 52분)",
     fare: "택시 약 12,000~13,000원 · 버스 4인 4,400원",
-    short: "숙소 9.1km · 택시 1.2~1.3만원"
+    short: "차 15분 · 택시 1.2~1.3만원"
   },
   "bulguksa": {
     dist: "약 15.2km (차량 약 26분 · 버스 약 82분)",
     fare: "택시 약 16,500~18,000원 · 버스 4인 4,400원",
-    short: "숙소 15.2km · 택시 1.65~1.8만원"
+    short: "차 26분 · 택시 1.65~1.8만원"
   },
   "yusujeong": {
     dist: "14.6km (차량 약 22분)",
     fare: "택시 약 15,000~16,500원 · 버스 4인 4,400원",
-    short: "숙소 14.6km · 택시 1.5~1.65만원"
+    short: "차 22분 · 택시 1.5~1.65만원"
   },
   "gyeongju-expo": {
     dist: "10.7km (차량 약 20분)",
     fare: "택시 약 12,000~13,500원 · 버스 4인 4,400원",
-    short: "숙소 10.7km · 택시 1.2~1.35만원"
+    short: "차 20분 · 택시 1.2~1.35만원"
   },
   "birdpark": {
     dist: "7.6km (차량 약 16분)",
     fare: "택시 약 9,500~11,000원 · 버스 4인 4,400원",
-    short: "숙소 7.6km · 택시 9,500~1.1만원"
+    short: "차 16분 · 택시 9,500~1.1만원"
   },
   "bomuntteul": {
     dist: "6.1km (차량 약 14분)",
     fare: "택시 약 8,000~9,500원 · 버스 4인 4,400원",
-    short: "숙소 6.1km · 택시 8,000~9,500원"
+    short: "차 14분 · 택시 8,000~9,500원"
   },
   "donggung": {
     dist: "차량 5.0km(약 11분) · 도보 약 2.3km(35분)",
     fare: "택시 약 7,000~8,000원 · 도보 0원",
-    short: "도보 35분 / 택시 7,000~8,000원"
+    short: "도보 35분 · 택시 7,000~8,000원"
   },
   "museum-main": {
     dist: "차량 3.8km (약 9분 · 버스 약 41분)",
     fare: "택시 약 6,500~7,500원 · 버스 4인 4,400원",
-    short: "숙소 3.8km · 택시 6,500~7,500원"
+    short: "차 9분 · 택시 6,500~7,500원"
   },
   "donggungwon": {
     dist: "11.2km (차량 약 19분 · 100-1번 버스 약 46분)",
     fare: "택시 약 12,500~14,000원 · 버스 4인 5,800원",
-    short: "숙소 11.2km · 택시 1.25~1.4만원"
+    short: "차 19분 · 택시 1.25~1.4만원"
   },
   "gyori-kimbap": {
     dist: "차량 4.2km(약 8분) · 도보 약 2.3km(35분)",
     fare: "택시 약 6,500~7,500원 · 도보 0원",
-    short: "숙소 4.2km · 택시 6,500~7,500원"
+    short: "차 8분 · 택시 6,500~7,500원"
   },
   "woljeonggyo": {
     dist: "차량 2.7km(약 9분) · 도보 약 1.9km(29분)",
     fare: "택시 약 5,500~6,500원 · 도보 0원",
-    short: "도보 29분 / 택시 5,500~6,500원"
+    short: "도보 29분 · 택시 5,500~6,500원"
   },
   "cheomseongdae": {
     dist: "차량 2.6km(약 7분) · 도보 약 1.7km(25분)",
     fare: "택시 약 5,500~6,000원 · 도보 0원",
-    short: "도보 25분 / 택시 5,500~6,000원"
+    short: "도보 25분 · 택시 5,500~6,000원"
+  },
+  "ppalbong": {
+    dist: "차량 약 1.2km(약 3분) · 도보 약 12분",
+    fare: "택시 기본요금 4,500원 · 도보 0원",
+    short: "도보 12분 · 택시 4,500원"
   }
 };
+
+// 숙소가 출발지가 아니어도 실측값을 우선하는 주요 구간 (양방향 같은 값)
+const SEGMENT_PAIRS = [
+  ["bulguksa", "yusujeong", {
+    dist: "차로 약 3분 (불국사 매표소 바로 아래)",
+    fare: "택시 기본요금 4,500원",
+    short: "차 3분 · 택시 4,500원"
+  }],
+  ["bulguksa", "donggungwon", {
+    dist: "택시 약 19분",
+    fare: "약 14,000~15,000원 · 버스 약 69분(4인 4,400원)",
+    short: "택시 19분 · 1.4~1.5만원"
+  }],
+  ["donggungwon", "gyeongju-expo", {
+    dist: "택시 약 8분 (같은 보문단지 안)",
+    fare: "약 5,500~6,500원",
+    short: "택시 8분 · 5.5~6.5천원"
+  }],
+  ["cheomseongdae", "donggung", {
+    dist: "도보 약 21분 · 택시 약 7분",
+    fare: "도보 0원 · 택시 약 5,500~6,500원",
+    short: "도보 21분 · 택시 5.5~6.5천원"
+  }],
+  ["yusujeong", "donggungwon", {
+    dist: "택시 약 19분 (불국사권에서 보문단지로)",
+    fare: "약 14,000~15,000원 · 버스 약 69분(4인 4,400원)",
+    short: "택시 19분 · 1.4~1.5만원"
+  }],
+  ["cafe-yoyu", "donggungwon", {
+    dist: "택시 약 19분 (불국사권에서 보문단지로)",
+    fare: "약 14,000~15,000원 · 버스 약 69분(4인 4,400원)",
+    short: "택시 19분 · 1.4~1.5만원"
+  }]
+];
+
+const SEGMENT_OVERRIDES = {};
+SEGMENT_PAIRS.forEach(([a, b, v]) => {
+  SEGMENT_OVERRIDES[a + "|" + b] = v;
+  SEGMENT_OVERRIDES[b + "|" + a] = v;
+});
+
+const DAY_LABELS = {
+  base: "숙소·역",
+  d1: "1일차",
+  d2: "2일차",
+  d3: "3일차",
+  d4: "4일차",
+  food: "맛집",
+  night: "간식·야식",
+  cafe: "카페"
+};
+
+let originId = HOTEL_ID;
+let originManual = false;
+
+function placeById(id) {
+  return PLACES.find(p => p.id === id);
+}
+
+function placeShort(p) {
+  if (!p) return "";
+  if (p.id === HOTEL_ID) return "숙소";
+  return p.name.replace(/^★\s*/, "").replace(/\s*\([^)]*\)/g, "").trim();
+}
+
+function formatMeters(m) {
+  return m < 1000 ? `약 ${Math.round(m / 10) * 10}m` : `약 ${(m / 1000).toFixed(1)}km`;
+}
+
+function formatWon(n) {
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+// 경주 택시: 기본요금 4,500원(1.5km까지) + 1.5km 초과분은 km당 1,000원(1,000원 단위 반올림)
+function taxiFare(roadM) {
+  if (roadM <= 1500) return 4500;
+  return 4500 + Math.round(roadM / 1000 - 1.5) * 1000;
+}
 
 function haversineMeters(lat1, lon1, lat2, lon2) {
   const R = 6371000;
@@ -1329,25 +1465,83 @@ function haversineMeters(lat1, lon1, lat2, lon2) {
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 
-function getHotelTravelInfo(p) {
-  if (ROUTE_OVERRIDES[p.id]) return ROUTE_OVERRIDES[p.id];
-  const straightM = haversineMeters(HOTEL_LAT, HOTEL_LNG, p.lat, p.lng);
-  const walkM = Math.round(straightM * 1.22);
-  const walkMin = Math.max(1, Math.round(walkM / 67));
-  const distStr = walkM < 1000 ? `약 ${Math.round(walkM / 10) * 10}m` : `약 ${(walkM / 1000).toFixed(1)}km`;
-  const taxiEst = walkM <= 1500 ? "기본요금 약 4,500원" : `약 4,500~5,500원`;
+// 임의의 출발지→도착지: 직선거리 × 1.25(도로 보정) 기준 추정
+function genericTravel(origin, dest) {
+  const straightM = haversineMeters(origin.lat, origin.lng, dest.lat, dest.lng);
+  const roadM = Math.max(80, Math.round(straightM * 1.25));
+  const walkMin = Math.max(1, Math.round(roadM / 67));
+  const fare = taxiFare(roadM);
+  if (roadM <= 2500) {
+    return {
+      dist: `도보 ${formatMeters(roadM)} (약 ${walkMin}분)`,
+      fare: `도보 0원 · 택시 시 약 ${formatWon(fare)}`,
+      short: `도보 ${walkMin}분 · 택시 ${formatWon(fare)}`
+    };
+  }
+  const driveMin = Math.max(3, Math.round(roadM / 450) + 2);
   return {
-    dist: `도보 ${distStr} (약 ${walkMin}분)`,
-    fare: `도보 0원 (택시 시 ${taxiEst})`,
-    short: `도보 ${distStr}(${walkMin}분) · 택시 ${walkM <= 1500 ? "4,500원" : "4.5~5.5천원"}`
+    dist: `차량 ${formatMeters(roadM)} (약 ${driveMin}분) · 도보 약 ${walkMin}분`,
+    fare: `택시 약 ${formatWon(fare)}`,
+    short: `차 ${driveMin}분 · 택시 ${formatWon(fare)}`
   };
 }
 
-function selectPlace(id) {
-  const p = PLACES.find(x => x.id === id);
-  if (!p) return;
-  const travel = getHotelTravelInfo(p);
-  selectedId = id;
+function getOriginPlace() {
+  return placeById(originId) || placeById(HOTEL_ID);
+}
+
+// 직접 고정하지 않았을 때: 같은 일차 목록의 직전 장소(첫 장소는 숙소)
+function autoOriginFor(p) {
+  const group = PLACES.filter(x => x.day === p.day);
+  const idx = group.findIndex(x => x.id === p.id);
+  if (idx > 0) return group[idx - 1];
+  return placeById(HOTEL_ID);
+}
+
+function getTravel(origin, dest) {
+  if (!origin || origin.id === dest.id) {
+    return { dist: "현재 출발지 (같은 장소)", fare: "-", short: "여기가 출발지", same: true };
+  }
+  const seg = SEGMENT_OVERRIDES[origin.id + "|" + dest.id];
+  if (seg) return seg;
+  if (origin.id === HOTEL_ID && ROUTE_OVERRIDES[dest.id]) return ROUTE_OVERRIDES[dest.id];
+  if (dest.id === HOTEL_ID && ROUTE_OVERRIDES[origin.id]) return ROUTE_OVERRIDES[origin.id];
+  return genericTravel(origin, dest);
+}
+
+function travelLine(origin, p) {
+  const t = getTravel(origin, p);
+  if (t.same) return "🚩 여기가 출발지";
+  return `🚩 ${placeShort(origin)}발 ${t.short}`;
+}
+
+function buildOriginSelect() {
+  const order = ["base", "d1", "d2", "d3", "d4", "food", "night", "cafe"];
+  selOrigin.innerHTML = "";
+  order.forEach(day => {
+    const items = PLACES.filter(p => p.day === day);
+    if (!items.length) return;
+    const og = document.createElement("optgroup");
+    og.label = DAY_LABELS[day] || day;
+    items.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = placeShort(p);
+      og.appendChild(opt);
+    });
+    selOrigin.appendChild(og);
+  });
+}
+
+function syncOriginControls() {
+  if (selOrigin.value !== originId) selOrigin.value = originId;
+  btnOriginAuto.classList.toggle("on", !originManual);
+}
+
+function renderDetail(p) {
+  const origin = getOriginPlace();
+  const travel = getTravel(origin, p);
+  /* 웹 버전은 피클 전용 지도 iframe이 없어 위치 동기화를 생략 */
   selBadge.textContent = p.badge;
   selBadge.className = `badge ${p.badgeCls}`;
   selCat.textContent = p.cat;
@@ -1361,15 +1555,72 @@ function selectPlace(id) {
   selFare.textContent = travel.fare;
   selNote.textContent = p.note;
 
-  const encName = encodeURIComponent(p.name);
-  btnKakaoMap.href = `https://map.kakao.com/link/map/${encName},${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
-  btnKakaoNav.href = `https://map.kakao.com/link/to/${encName},${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
-  btnGoogleMap.href = p.gurl;
+  selOriginHint.textContent = travel.same
+    ? "여기가 출발지예요. 위에서 다른 출발지를 고르면 이동시간·택시비가 계산돼요."
+    : originManual
+      ? `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (직접 고른 출발지)`
+      : `${DAY_LABELS[p.day] || ""} 목록의 직전 장소 '${placeShort(origin)}'을 출발지로 잡았어요`;
 
+  const encName = encodeURIComponent(p.name);
+  const destCoord = `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
+  btnKakaoMap.href = `https://map.kakao.com/link/map/${encName},${destCoord}`;
+  if (travel.same) {
+    btnKakaoNav.href = `https://map.kakao.com/link/map/${encName},${destCoord}`;
+    btnKakaoNav.textContent = "카카오맵 열기";
+  } else {
+    const originCoord = `${origin.lat.toFixed(6)},${origin.lng.toFixed(6)}`;
+    btnKakaoNav.href = `https://map.kakao.com/link/from/${encodeURIComponent(origin.name)},${originCoord}/to/${encName},${destCoord}`;
+    btnKakaoNav.textContent = "카카오 길찾기";
+  }
+  btnGoogleMap.href = p.gurl;
+}
+
+function markActive() {
   document.querySelectorAll(".place-item").forEach(el => {
-    el.classList.toggle("active", el.dataset.id === id);
+    el.classList.toggle("active", el.dataset.id === selectedId);
   });
 }
+
+function updateListTravel() {
+  const origin = getOriginPlace();
+  document.querySelectorAll(".place-item").forEach(row => {
+    const p = placeById(row.dataset.id);
+    const el = row.querySelector(".place-dist");
+    if (p && el) el.textContent = travelLine(origin, p);
+  });
+}
+
+function refreshTravel() {
+  const p = placeById(selectedId);
+  if (!p) return;
+  renderDetail(p);
+  syncOriginControls();
+  updateListTravel();
+}
+
+function selectPlace(id) {
+  const p = placeById(id);
+  if (!p) return;
+  selectedId = id;
+  if (!originManual) originId = autoOriginFor(p).id;
+  renderDetail(p);
+  syncOriginControls();
+  markActive();
+  updateListTravel();
+}
+
+selOrigin.addEventListener("change", () => {
+  originId = selOrigin.value;
+  originManual = true;
+  refreshTravel();
+});
+
+btnOriginAuto.addEventListener("click", () => {
+  originManual = false;
+  const p = placeById(selectedId);
+  if (p) originId = autoOriginFor(p).id;
+  refreshTravel();
+});
 
 function getFiltered() {
   if (currentFilter === "all") return PLACES;
@@ -1381,6 +1632,7 @@ function getFiltered() {
 
 function renderList() {
   const items = getFiltered();
+  const origin = getOriginPlace();
   placeList.innerHTML = "";
   items.forEach(p => {
     const row = document.createElement("div");
@@ -1389,14 +1641,13 @@ function renderList() {
     row.onclick = () => selectPlace(p.id);
 
     const visited = isVisited(p.id);
-    const travel = getHotelTravelInfo(p);
     row.innerHTML = `
       <span class="badge ${p.badgeCls}" style="flex-shrink:0">${p.badge}</span>
       <div class="place-main">
         <div class="place-name">${p.name}</div>
         <div class="place-menu">${p.time ? "🕒 " + p.time + " · " : ""}${p.menu}</div>
         <div class="place-sub">${p.hours}</div>
-        <div class="place-dist">🏨 ${travel.short}</div>
+        <div class="place-dist">${travelLine(origin, p)}</div>
       </div>
       <button class="check-btn ${visited ? "done" : ""}" title="방문 완료">${visited ? "✓" : ""}</button>
     `;
@@ -1454,7 +1705,9 @@ function renderTabCounts() {
 }
 
 renderTabCounts();
+buildOriginSelect();
 renderList();
+selectPlace(selectedId);
 </script>
 </body>
 </html>
