@@ -597,6 +597,115 @@
   }
   .map-pin.o { background: var(--origin-fill); }
   .map-pin.d { background: var(--dest-fill); }
+  /* ── 📍 내 현위치 ── */
+  .route-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+  }
+  .myloc-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 1px solid var(--origin);
+    background: var(--origin-soft);
+    color: var(--origin-ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .myloc-btn.active { background: var(--origin-fill); border-color: var(--origin-fill); color: #fff; }
+  .myloc-btn[disabled] { opacity: 0.65; cursor: default; }
+  .myloc-state {
+    flex: 1 1 110px;
+    min-width: 0;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .myloc-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 12.2px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .myloc-banner[hidden] { display: none; }
+  .myloc-banner .mb-text { min-width: 0; }
+  .myloc-banner .mb-x { flex: 0 0 auto; margin-left: auto; font-weight: 800; color: var(--muted); }
+  .myloc-card {
+    background: var(--surface);
+    border: 1px solid var(--origin);
+    border-radius: 16px;
+    padding: 12px 14px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .myloc-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .myloc-head strong { font-size: 14.5px; color: var(--origin-ink); }
+  .myloc-coord {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .myloc-back {
+    margin-left: auto;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .myloc-frame {
+    width: 100%;
+    height: 240px;
+    border: 0;
+    border-radius: 12px;
+    display: block;
+  }
+  @media (min-width: 780px) {
+    .myloc-frame { height: 300px; }
+  }
+  .myloc-note {
+    font-size: 11.8px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .myloc-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .myloc-links .btn { min-height: 44px; flex: 1 1 130px; }
   @media (max-width: 430px) {
     .leg { font-size: 11.4px; padding: 4px 7px; gap: 3px; }
     .leg-auto { font-size: 11px; padding: 4px 7px; }
@@ -610,7 +719,7 @@
 <div class="wrap">
   <header>
     <h1>🍁 경주 가족여행 지도</h1>
-    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요</p>
+    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요 · <b>📍 내 현위치</b>를 누르면 지금 있는 곳부터 다시 계산해요</p>
   </header>
 
   <div class="tabs" id="tabs">
@@ -629,13 +738,31 @@
 
   <div class="route-bar" id="routeBar">
     <div class="route-legs">
-      <span class="leg leg-origin" id="barOriginChip">🚩 출발 <b id="barOriginName">숙소 · 자동</b></span>
+      <span class="leg leg-origin" id="barOriginChip"><span id="barOriginIcon">🚩</span> 출발 <b id="barOriginName">숙소 · 자동</b></span>
       <span class="leg-arrow">→</span>
       <span class="leg leg-dest empty" id="barDestChip">🏁 도착 <b id="barDestName">장소를 눌러주세요</b></span>
       <button type="button" class="leg-auto on" id="barAuto">↺ 자동</button>
     </div>
+    <div class="route-tools">
+      <button type="button" class="myloc-btn" id="btnMyLoc" aria-pressed="false">📍 내 현위치</button>
+      <span class="myloc-state" id="myLocState">눌러서 지금 있는 곳 기준으로 계산</span>
+    </div>
+    <div class="myloc-banner" id="myLocBanner" role="status" hidden></div>
     <div class="route-sum" id="routeSum" style="display:none"></div>
   </div>
+
+  <section class="myloc-card" id="myLocCard" style="display:none">
+    <div class="myloc-head">
+      <strong>📍 내 현위치</strong>
+      <span class="myloc-coord" id="myLocCoord">-</span>
+      <button type="button" class="myloc-back" id="btnMyLocBack">↺ 자동 동선으로</button>
+    </div>
+    <p class="myloc-note">지금 계신 곳에서 각 장소까지 도보·차량 시간과 예상 택시비를 계산했어요. 거리는 직선거리에 도로 보정을 곱한 추정값, 택시비는 경주 기본요금(4,500원) 기준이에요.</p>
+    <div class="myloc-links">
+      <a class="btn btn-kakao" id="btnMyLocKakao" href="https://map.kakao.com" target="_blank" rel="noopener">카카오맵에서 내 위치</a>
+      <a class="btn btn-gmap" id="btnMyLocGoogle" href="https://maps.google.com" target="_blank" rel="noopener">구글맵에서 내 위치</a>
+    </div>
+  </section>
 
   <section id="planView" style="display:none; padding-bottom: 24px;">
     <div class="plan-tip">🕒 2일차부터는 10살 아이 둘과 함께라 이동·웨이팅·쉼 시간을 넉넉히 넣은 시간표예요. 마감 시간(입장 마감·브레이크·라스트오더)만 피하고, 코스 사이에 20~30분 여유를 뒀어요.</div>
@@ -1506,6 +1633,15 @@ const barAuto = document.getElementById("barAuto");
 const routeSum = document.getElementById("routeSum");
 const selRole = document.getElementById("selRole");
 const btnOriginSet = document.getElementById("btnOriginSet");
+const btnMyLoc = document.getElementById("btnMyLoc");
+const myLocState = document.getElementById("myLocState");
+const myLocBanner = document.getElementById("myLocBanner");
+const myLocCard = document.getElementById("myLocCard");
+const myLocCoord = document.getElementById("myLocCoord");
+const btnMyLocBack = document.getElementById("btnMyLocBack");
+const btnMyLocKakao = document.getElementById("btnMyLocKakao");
+const btnMyLocGoogle = document.getElementById("btnMyLocGoogle");
+const barOriginIcon = document.getElementById("barOriginIcon");
 
 function isVisited(id) {
   return localStorage.getItem("gj_visited_" + id) === "1";
@@ -1685,6 +1821,12 @@ let originId = HOTEL_ID;
 let originManual = false;
 let destChosen = false;
 
+// 📍 내 현위치 — 버튼을 탭했을 때만 측정한다(페이지 로드 시 자동 호출 금지).
+// 좌표는 이 기기에서만 쓰는 값이라 저장하지 않고 메모리에만 둔다.
+const MY_LOCATION_ID = "__MY_LOCATION__";
+let myLocation = null;   // { id, lat, lng, name: "내 현위치", acc }
+let myLocPending = false;
+
 function placeById(id) {
   return PLACES.find(p => p.id === id);
 }
@@ -1745,7 +1887,12 @@ function genericTravel(origin, dest) {
 }
 
 function getOriginPlace() {
+  if (originId === MY_LOCATION_ID && myLocation) return myLocation;
   return placeById(originId) || placeById(HOTEL_ID);
+}
+
+function originPin(id) {
+  return id === MY_LOCATION_ID ? "📍" : "🚩";
 }
 
 // 직접 고정하지 않았을 때: 시간표(🕒) 동선상 직전 코스. 표에 없는 후보 장소는 숙소에서 출발한다.
@@ -1779,6 +1926,12 @@ function travelLine(origin, p) {
 function buildOriginSelect() {
   const order = ["base", "d1", "d2", "d3", "d4", "food", "night", "cafe"];
   selOrigin.innerHTML = "";
+  if (myLocation) {
+    const myOpt = document.createElement("option");
+    myOpt.value = MY_LOCATION_ID;
+    myOpt.textContent = "📍 내 현위치 (측정됨)";
+    selOrigin.appendChild(myOpt);
+  }
   order.forEach(day => {
     const items = PLACES.filter(p => p.day === day);
     if (!items.length) return;
@@ -1810,6 +1963,7 @@ function renderRouteBar() {
   const dest = placeById(selectedId) || origin;
   const same = !dest || dest.id === origin.id;
   barOriginChip.classList.toggle("manual", originManual);
+  if (barOriginIcon) barOriginIcon.textContent = originPin(origin.id);
   barOriginName.textContent = placeShort(origin) + (originManual ? "" : " · 자동");
   barDestName.textContent = destChosen && dest ? placeShort(dest) : "장소를 눌러주세요";
   barDestChip.classList.toggle("empty", !destChosen);
@@ -1819,7 +1973,7 @@ function renderRouteBar() {
   if (!showSum) { routeSum.innerHTML = ""; return; }
   const t = getTravel(origin, dest);
   routeSum.innerHTML =
-    `<span class="rs-route"><span class="rs-o">🚩 ${escHtml(placeShort(origin))}</span>` +
+    `<span class="rs-route"><span class="rs-o">${originPin(origin.id)} ${escHtml(placeShort(origin))}</span>` +
     `<span class="rs-arrow">→</span><span class="rs-d">🏁 ${escHtml(placeShort(dest))}</span></span>` +
     `<span class="rs-time">${escHtml(t.short)}</span>` +
     `<a class="rs-kakao" href="${kakaoRouteHref(origin, dest)}" target="_blank" rel="noopener">카카오 길찾기</a>`;
@@ -1841,9 +1995,84 @@ function renderMapPins(origin, dest) {
   const box = document.getElementById("mapPins");
   if (!box) return;
   const same = !dest || dest.id === origin.id;
-  let html = `<span class="map-pin o">🚩 ${escHtml(placeShort(origin))}${originManual ? "" : "(자동)"}</span>`;
+  let html = `<span class="map-pin o">${originPin(origin.id)} ${escHtml(placeShort(origin))}${originManual ? "" : "(자동)"}</span>`;
   if (destChosen && !same) html += `<span class="map-pin d">🏁 ${escHtml(placeShort(dest))}</span>`;
   box.innerHTML = html;
+}
+
+function showMyLocBanner(text) {
+  myLocBanner.innerHTML = "";
+  const t = document.createElement("span");
+  t.className = "mb-text";
+  t.textContent = text;
+  const x = document.createElement("span");
+  x.className = "mb-x";
+  x.textContent = "닫기";
+  myLocBanner.appendChild(t);
+  myLocBanner.appendChild(x);
+  myLocBanner.hidden = false;
+}
+
+function hideMyLocBanner() {
+  myLocBanner.hidden = true;
+  myLocBanner.innerHTML = "";
+}
+
+function myLocErrorText(err) {
+  const code = err && err.code;
+  if (code === 1) return "위치 권한이 꺼져 있거나 공유 화면에서는 현위치 사용이 제한돼요. 브라우저 설정에서 이 사이트의 위치 권한을 허용하고 다시 눌러 주세요.";
+  if (code === 3) return "위치를 찾는 데 시간이 걸리고 있어요. 잠시 뒤에 다시 눌러 주세요.";
+  return "지금 위치를 확인하지 못했어요. 실내나 지하에서는 잠시 뒤에 다시 눌러 주세요.";
+}
+
+function renderMyLoc() {
+  const active = Boolean(myLocation) && originId === MY_LOCATION_ID;
+  myLocCard.style.display = active ? "" : "none";
+  btnMyLoc.classList.toggle("active", active);
+  btnMyLoc.setAttribute("aria-pressed", active ? "true" : "false");
+  btnMyLoc.disabled = myLocPending;
+  btnMyLoc.textContent = myLocPending ? "📍 위치 찾는 중…" : (active ? "📍 내 현위치 ✓" : "📍 내 현위치");
+  myLocState.textContent = myLocPending
+    ? "위치 권한을 허용하면 지금 있는 곳 기준으로 달라져요"
+    : active
+      ? "지금 있는 곳 기준 · ↺ 자동을 누르면 원래 동선으로 돌아가요"
+      : "눌러서 지금 있는 곳 기준으로 계산";
+  if (!active) return;
+  const lat = myLocation.lat;
+  const lng = myLocation.lng;
+  myLocCoord.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}` + (myLocation.acc ? ` · 정확도 ±${Math.round(myLocation.acc)}m` : "");
+  btnMyLocKakao.href = `https://map.kakao.com/link/map/${encodeURIComponent("내 현위치")},${lat.toFixed(6)},${lng.toFixed(6)}`;
+  btnMyLocGoogle.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+}
+
+// 사용자가 버튼을 탭했을 때만 호출된다.
+function measureMyLocation() {
+  if (myLocPending) return;
+  hideMyLocBanner();
+  if (!navigator.geolocation) {
+    showMyLocBanner("이 화면에서는 위치 기능을 쓸 수 없어요. 위치를 지원하는 브라우저에서 열어 주세요.");
+    return;
+  }
+  myLocPending = true;
+  renderMyLoc();
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      myLocPending = false;
+      const c = pos.coords;
+      myLocation = { id: MY_LOCATION_ID, lat: c.latitude, lng: c.longitude, name: "내 현위치", acc: c.accuracy };
+      buildOriginSelect();
+      originId = MY_LOCATION_ID;
+      originManual = true;
+      hideMyLocBanner();
+      refreshTravel();
+    },
+    (err) => {
+      myLocPending = false;
+      showMyLocBanner(myLocErrorText(err));
+      renderMyLoc();
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 }
+  );
 }
 
 function updateFlags() {
@@ -1878,6 +2107,7 @@ function renderChrome() {
   renderMapPins(origin, dest || origin);
   updateListTravel();
   updateFlags();
+  renderMyLoc();
 }
 
 function renderDetail(p) {
@@ -1902,9 +2132,11 @@ function renderDetail(p) {
     : "일정 후보 장소라 숙소 기준";
   selOriginHint.textContent = travel.same
     ? "여기가 출발지예요. 위에서 다른 출발지를 고르면 이동시간·택시비가 계산돼요."
-    : originManual
-      ? `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (직접 고른 출발지)`
-      : `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (자동 · ${autoReason})`;
+    : (originManual && origin.id === MY_LOCATION_ID)
+      ? `지금 측정한 내 현위치에서 출발하는 것으로 계산했어요${myLocation && myLocation.acc ? ` (정확도 ±${Math.round(myLocation.acc)}m)` : ""}`
+      : originManual
+        ? `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (직접 고른 출발지)`
+        : `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (자동 · ${autoReason})`;
 
   const encName = encodeURIComponent(mapName(p));
   const destCoord = `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
@@ -1986,6 +2218,13 @@ btnOriginSet.addEventListener("click", () => {
   else pinOrigin(selectedId);
 });
 
+btnMyLoc.addEventListener("click", measureMyLocation);
+btnMyLocBack.addEventListener("click", () => {
+  hideMyLocBanner();
+  resetOriginAuto();
+});
+myLocBanner.addEventListener("click", hideMyLocBanner);
+
 function getFiltered() {
   if (currentFilter === "all") return PLACES;
   if (currentFilter === "food") return PLACES.filter(p => p.isFood);
@@ -2038,8 +2277,9 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   document.getElementById("planView").style.display = isPlan ? "block" : "none";
   document.getElementById("mainLayout").style.display = (isRoutes || isPlan) ? "none" : "";
   document.getElementById("routeBar").style.display = (isRoutes || isPlan) ? "none" : "";
-  if (isRoutes || isPlan) return;
+  if (isRoutes || isPlan) { myLocCard.style.display = "none"; return; }
   renderList();
+  renderMyLoc();
   const visible = getFiltered();
   if (visible.length && !visible.some(p => p.id === selectedId)) {
     selectPlace(visible[0].id);
