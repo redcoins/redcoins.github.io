@@ -2207,6 +2207,7 @@ function toggleOriginFlag(id, e) {
 selOrigin.addEventListener("change", () => {
   originId = selOrigin.value;
   originManual = true;
+  if (originId === MY_LOCATION_ID) hideMyLocBanner();
   refreshTravel();
 });
 
