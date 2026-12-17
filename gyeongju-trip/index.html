@@ -1442,6 +1442,11 @@ function placeShort(p) {
   return p.name.replace(/^★\s*/, "").replace(/\s*\([^)]*\)/g, "").trim();
 }
 
+// 지도 앱에 넘길 이름: 별표·괄호 설명을 뺀 이름 (위치는 좌표가 정한다)
+function mapName(p) {
+  return p.name.replace(/^★\s*/, "").replace(/\s*\([^)]*\)/g, "").trim();
+}
+
 function formatMeters(m) {
   return m < 1000 ? `약 ${Math.round(m / 10) * 10}m` : `약 ${(m / 1000).toFixed(1)}km`;
 }
@@ -1559,9 +1564,9 @@ function renderDetail(p) {
     ? "여기가 출발지예요. 위에서 다른 출발지를 고르면 이동시간·택시비가 계산돼요."
     : originManual
       ? `${placeShort(origin)}에서 출발하는 것으로 계산했어요 (직접 고른 출발지)`
-      : `${DAY_LABELS[p.day] || ""} 목록의 직전 장소 '${placeShort(origin)}'을 출발지로 잡았어요`;
+      : `${DAY_LABELS[p.day] || ""} 목록의 직전 장소(${placeShort(origin)})에서 출발하는 것으로 계산했어요`;
 
-  const encName = encodeURIComponent(p.name);
+  const encName = encodeURIComponent(mapName(p));
   const destCoord = `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
   btnKakaoMap.href = `https://map.kakao.com/link/map/${encName},${destCoord}`;
   if (travel.same) {
@@ -1569,7 +1574,7 @@ function renderDetail(p) {
     btnKakaoNav.textContent = "카카오맵 열기";
   } else {
     const originCoord = `${origin.lat.toFixed(6)},${origin.lng.toFixed(6)}`;
-    btnKakaoNav.href = `https://map.kakao.com/link/from/${encodeURIComponent(origin.name)},${originCoord}/to/${encName},${destCoord}`;
+    btnKakaoNav.href = `https://map.kakao.com/link/from/${encodeURIComponent(mapName(origin))},${originCoord}/to/${encName},${destCoord}`;
     btnKakaoNav.textContent = "카카오 길찾기";
   }
   btnGoogleMap.href = p.gurl;
