@@ -27,6 +27,14 @@
     --food: #a8385d;
     --base: #6c4f99;
     --shadow: 0 2px 10px rgba(31, 27, 22, 0.06);
+    --origin: #16a34a;
+    --origin-ink: #15803d;
+    --origin-fill: #15803d;
+    --origin-soft: #dcfce7;
+    --dest: #dc2626;
+    --dest-ink: #b91c1c;
+    --dest-fill: #b91c1c;
+    --dest-soft: #fee2e2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -39,6 +47,14 @@
       --accent: #e06d48;
       --accent-soft: #38231c;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --origin: #22c55e;
+      --origin-ink: #4ade80;
+      --origin-fill: #15803d;
+      --origin-soft: #14361f;
+      --dest: #ef4444;
+      --dest-ink: #f87171;
+      --dest-fill: #b91c1c;
+      --dest-soft: #3a1a1a;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -187,9 +203,9 @@
     cursor: pointer;
   }
   .origin-auto.on {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
+    background: var(--origin-soft);
+    border-color: var(--origin);
+    color: var(--origin-ink);
   }
   .origin-hint {
     font-size: 11.5px;
@@ -261,8 +277,11 @@
     cursor: pointer;
   }
   .place-item.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
+    border-color: var(--dest);
+    background: var(--dest-soft);
+  }
+  .place-item.is-origin {
+    box-shadow: inset 3px 0 0 var(--origin);
   }
   .place-main {
     flex: 1;
@@ -413,13 +432,182 @@
     .plan-row { flex-direction: column; gap: 2px; }
     .plan-time { flex: none; }
   }
+  /* ── 출발(초록) · 도착(빨강) ── */
+  .route-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .route-legs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .leg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 12.3px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .leg b {
+    min-width: 0;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .leg-origin { color: var(--origin-ink); background: var(--origin-soft); border-color: var(--origin); }
+  .leg-origin.manual { background: var(--origin-fill); border-color: var(--origin-fill); color: #fff; }
+  .leg-dest { color: var(--dest-ink); background: var(--dest-soft); border-color: var(--dest); }
+  .leg-dest.empty { color: var(--muted); background: var(--surface-2); border-color: var(--border); }
+  .leg-arrow { flex: 0 0 auto; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .leg-auto {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .leg-auto.on {
+    background: var(--origin-soft);
+    border-color: var(--origin);
+    color: var(--origin-ink);
+  }
+  .route-sum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+  }
+  .rs-route { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; min-width: 0; }
+  .rs-o { color: var(--origin-ink); }
+  .rs-d { color: var(--dest-ink); }
+  .rs-arrow { color: var(--muted); }
+  .rs-time { color: var(--text); font-weight: 600; }
+  .rs-kakao {
+    margin-left: auto;
+    text-decoration: none;
+    background: var(--kakao);
+    color: var(--kakao-text);
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .flag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .flag {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .flag-origin { color: var(--origin-ink); background: var(--origin-soft); border-color: var(--origin); }
+  .flag-origin.on { background: var(--origin-fill); border-color: var(--origin-fill); color: #fff; }
+  .flag-dest { color: var(--dest-ink); background: var(--surface); border-color: var(--dest); }
+  .flag-dest.on { background: var(--dest-fill); border-color: var(--dest-fill); color: #fff; }
+  .o-name { color: var(--origin-ink); font-weight: 800; }
+  .h-o { color: var(--origin-ink); }
+  .h-d { color: var(--dest-ink); }
+  .role-chip {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .role-chip.r-o { background: var(--origin-soft); border-color: var(--origin); color: var(--origin-ink); }
+  .role-chip.r-d { background: var(--dest-soft); border-color: var(--dest); color: var(--dest-ink); }
+  .sel-cat { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .origin-set {
+    width: 100%;
+    margin-bottom: 8px;
+    font-family: inherit;
+    font-size: 12.3px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--origin);
+    background: var(--origin-soft);
+    color: var(--origin-ink);
+    cursor: pointer;
+  }
+  .origin-set.on {
+    border-style: solid;
+    border-color: var(--origin-fill);
+    background: var(--origin-fill);
+    color: #fff;
+  }
+  .map-frame-box { position: relative; }
+  .map-pins {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .map-pin {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+  }
+  .map-pin.o { background: var(--origin-fill); }
+  .map-pin.d { background: var(--dest-fill); }
+  @media (max-width: 430px) {
+    .leg { font-size: 11.4px; padding: 4px 7px; gap: 3px; }
+    .leg-auto { font-size: 11px; padding: 4px 7px; }
+    .flag { font-size: 10.5px; padding: 3px 8px; }
+    .rs-kakao { font-size: 11px; padding: 4px 8px; }
+    .route-sum { font-size: 11.5px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>🍁 경주 가족여행 지도</h1>
-    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · 🚩 출발지를 바꾸면 이동시간·택시비가 다시 계산돼요</p>
+    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요</p>
   </header>
 
   <div class="tabs" id="tabs">
@@ -434,6 +622,16 @@
     <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (20)</button>
     <button class="tab" data-filter="plan">🕒 시간표</button>
     <button class="tab" data-filter="routes">🗺️ 이동경로</button>
+  </div>
+
+  <div class="route-bar" id="routeBar">
+    <div class="route-legs">
+      <span class="leg leg-origin" id="barOriginChip">🚩 출발 <b id="barOriginName">숙소 · 자동</b></span>
+      <span class="leg-arrow">→</span>
+      <span class="leg leg-dest empty" id="barDestChip">🏁 도착 <b id="barDestName">장소를 눌러주세요</b></span>
+      <button type="button" class="leg-auto on" id="barAuto">↺ 자동</button>
+    </div>
+    <div class="route-sum" id="routeSum" style="display:none"></div>
   </div>
 
   <section id="planView" style="display:none; padding-bottom: 24px;">
@@ -532,15 +730,17 @@
         <div class="selected-info">
           <div class="selected-top">
             <span class="badge b-base" id="selBadge">숙소</span>
-            <span style="font-size:12px;color:var(--muted)" id="selCat">노서동 · 시내권</span>
+            <span class="role-chip r-o" id="selRole">🚩 출발지</span>
+            <span class="sel-cat" id="selCat">노서동 · 시내권</span>
           </div>
           <div class="selected-title" id="selTitle">경주 호텔 시리즈 (숙소)</div>
           <div class="selected-addr" id="selAddr">경북 경주시 노서동 160-11</div>
           <div class="origin-bar">
-            <span class="origin-cap">출발지</span>
+            <span class="origin-cap">🚩 출발지</span>
             <select id="selOrigin" aria-label="출발지 선택"></select>
             <button type="button" class="origin-auto on" id="btnOriginAuto">↺ 자동</button>
           </div>
+          <button type="button" class="origin-set" id="btnOriginSet">🚩 여기를 출발지로 잡기</button>
           <div class="origin-hint" id="selOriginHint">일정 순서대로 직전 장소에서 출발하는 것으로 계산해요</div>
           <div class="detail-grid">
             <div class="detail-row">
@@ -579,7 +779,7 @@
 
     <div class="list-col" id="placeList"></div>
   </div>
-  <p class="hint">오른쪽 동그라미를 누르면 방문 완료 체크가 저장돼요.</p>
+  <p class="hint">카드에서 <b class="h-o">🚩 출발</b>을 누르면 그곳에서 출발하는 시간으로 다시 계산되고, <b class="h-d">🏁 도착</b>(카드 누르기)은 목적지로 잡혀요 · 오른쪽 동그라미는 방문 완료 체크예요.</p>
 
   <section class="transit-card">
     <h2>🚕 4인 가족 이동시간 · 예상 택시비</h2>
@@ -1295,6 +1495,14 @@ const selOrigin = document.getElementById("selOrigin");
 const btnOriginAuto = document.getElementById("btnOriginAuto");
 const selOriginHint = document.getElementById("selOriginHint");
 const lblDist = document.getElementById("lblDist");
+const barOriginChip = document.getElementById("barOriginChip");
+const barOriginName = document.getElementById("barOriginName");
+const barDestChip = document.getElementById("barDestChip");
+const barDestName = document.getElementById("barDestName");
+const barAuto = document.getElementById("barAuto");
+const routeSum = document.getElementById("routeSum");
+const selRole = document.getElementById("selRole");
+const btnOriginSet = document.getElementById("btnOriginSet");
 
 function isVisited(id) {
   return localStorage.getItem("gj_visited_" + id) === "1";
@@ -1472,6 +1680,7 @@ const DAY_LABELS = {
 
 let originId = HOTEL_ID;
 let originManual = false;
+let destChosen = false;
 
 function placeById(id) {
   return PLACES.find(p => p.id === id);
@@ -1554,10 +1763,14 @@ function getTravel(origin, dest) {
   return genericTravel(origin, dest);
 }
 
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
 function travelLine(origin, p) {
   const t = getTravel(origin, p);
-  if (t.same) return "🚩 여기가 출발지";
-  return `🚩 ${placeShort(origin)}발 ${t.short}`;
+  if (t.same) return `여기가 출발지${originManual ? "" : " (자동)"}`;
+  return `<span class="o-name">${escHtml(placeShort(origin))}</span>발 · ${escHtml(t.short)}`;
 }
 
 function buildOriginSelect() {
@@ -1581,6 +1794,87 @@ function buildOriginSelect() {
 function syncOriginControls() {
   if (selOrigin.value !== originId) selOrigin.value = originId;
   btnOriginAuto.classList.toggle("on", !originManual);
+}
+
+function kakaoRouteHref(from, to) {
+  const fromCoord = `${from.lat.toFixed(6)},${from.lng.toFixed(6)}`;
+  const toCoord = `${to.lat.toFixed(6)},${to.lng.toFixed(6)}`;
+  return `https://map.kakao.com/link/from/${encodeURIComponent(mapName(from))},${fromCoord}/to/${encodeURIComponent(mapName(to))},${toCoord}`;
+}
+
+function renderRouteBar() {
+  const origin = getOriginPlace();
+  const dest = placeById(selectedId) || origin;
+  const same = !dest || dest.id === origin.id;
+  barOriginChip.classList.toggle("manual", originManual);
+  barOriginName.textContent = placeShort(origin) + (originManual ? "" : " · 자동");
+  barDestName.textContent = destChosen && dest ? placeShort(dest) : "장소를 눌러주세요";
+  barDestChip.classList.toggle("empty", !destChosen);
+  barAuto.classList.toggle("on", !originManual);
+  const showSum = Boolean(destChosen && dest && !same);
+  routeSum.style.display = showSum ? "" : "none";
+  if (!showSum) { routeSum.innerHTML = ""; return; }
+  const t = getTravel(origin, dest);
+  routeSum.innerHTML =
+    `<span class="rs-route"><span class="rs-o">🚩 ${escHtml(placeShort(origin))}</span>` +
+    `<span class="rs-arrow">→</span><span class="rs-d">🏁 ${escHtml(placeShort(dest))}</span></span>` +
+    `<span class="rs-time">${escHtml(t.short)}</span>` +
+    `<a class="rs-kakao" href="${kakaoRouteHref(origin, dest)}" target="_blank" rel="noopener">카카오 길찾기</a>`;
+}
+
+function renderRoleChip(origin, dest) {
+  const isOrigin = Boolean(dest && origin && dest.id === origin.id);
+  selRole.className = "role-chip " + (isOrigin ? "r-o" : "r-d");
+  selRole.textContent = isOrigin ? "🚩 출발지" : "🏁 도착지";
+}
+
+function renderOriginSetBtn(p) {
+  const on = Boolean(originManual && p && originId === p.id);
+  btnOriginSet.classList.toggle("on", on);
+  btnOriginSet.textContent = on ? "🚩 출발지로 지정됨 ✓ · 누르면 자동" : "🚩 여기를 출발지로 잡기";
+}
+
+function renderMapPins(origin, dest) {
+  const box = document.getElementById("mapPins");
+  if (!box) return;
+  const same = !dest || dest.id === origin.id;
+  let html = `<span class="map-pin o">🚩 ${escHtml(placeShort(origin))}${originManual ? "" : "(자동)"}</span>`;
+  if (destChosen && !same) html += `<span class="map-pin d">🏁 ${escHtml(placeShort(dest))}</span>`;
+  box.innerHTML = html;
+}
+
+function updateFlags() {
+  document.querySelectorAll(".place-item").forEach(row => {
+    const id = row.dataset.id;
+    const isO = originId === id;
+    const isD = selectedId === id;
+    row.classList.toggle("is-origin", isO);
+    row.classList.toggle("active", isD);
+    const o = row.querySelector(".flag-origin");
+    if (o) {
+      const pinned = originManual && isO;
+      o.classList.toggle("on", pinned);
+      o.textContent = pinned ? "🚩 출발 ✓" : (isO ? "🚩 출발(자동)" : "🚩 출발");
+    }
+    const d = row.querySelector(".flag-dest");
+    if (d) {
+      const chosen = isD && destChosen;
+      d.classList.toggle("on", chosen);
+      d.textContent = chosen ? "🏁 도착 ✓" : "🏁 도착";
+    }
+  });
+}
+
+function renderChrome() {
+  const origin = getOriginPlace();
+  const dest = placeById(selectedId);
+  syncOriginControls();
+  renderRouteBar();
+  renderRoleChip(origin, dest);
+  renderOriginSetBtn(dest);
+  renderMapPins(origin, dest || origin);
+  updateListTravel();
+  updateFlags();
 }
 
 function renderDetail(p) {
@@ -1634,7 +1928,7 @@ function updateListTravel() {
   document.querySelectorAll(".place-item").forEach(row => {
     const p = placeById(row.dataset.id);
     const el = row.querySelector(".place-dist");
-    if (p && el) el.textContent = travelLine(origin, p);
+    if (p && el) el.innerHTML = travelLine(origin, p);
   });
 }
 
@@ -1642,19 +1936,37 @@ function refreshTravel() {
   const p = placeById(selectedId);
   if (!p) return;
   renderDetail(p);
-  syncOriginControls();
-  updateListTravel();
+  renderChrome();
 }
 
-function selectPlace(id) {
+function selectPlace(id, byUser = true) {
   const p = placeById(id);
   if (!p) return;
   selectedId = id;
+  if (byUser) destChosen = true;
   if (!originManual) originId = autoOriginFor(p).id;
   renderDetail(p);
-  syncOriginControls();
   markActive();
-  updateListTravel();
+  renderChrome();
+}
+
+function pinOrigin(id) {
+  originId = id;
+  originManual = true;
+  refreshTravel();
+}
+
+function resetOriginAuto() {
+  originManual = false;
+  const p = placeById(selectedId);
+  if (p) originId = autoOriginFor(p).id;
+  refreshTravel();
+}
+
+function toggleOriginFlag(id, e) {
+  if (e) e.stopPropagation();
+  if (originManual && originId === id) { resetOriginAuto(); return; }
+  pinOrigin(id);
 }
 
 selOrigin.addEventListener("change", () => {
@@ -1663,11 +1975,12 @@ selOrigin.addEventListener("change", () => {
   refreshTravel();
 });
 
-btnOriginAuto.addEventListener("click", () => {
-  originManual = false;
-  const p = placeById(selectedId);
-  if (p) originId = autoOriginFor(p).id;
-  refreshTravel();
+btnOriginAuto.addEventListener("click", resetOriginAuto);
+barAuto.addEventListener("click", resetOriginAuto);
+
+btnOriginSet.addEventListener("click", () => {
+  if (originManual && originId === selectedId) resetOriginAuto();
+  else pinOrigin(selectedId);
 });
 
 function getFiltered() {
@@ -1696,12 +2009,19 @@ function renderList() {
         <div class="place-menu">${p.time ? "🕒 " + p.time + " · " : ""}${p.menu}</div>
         <div class="place-sub">${p.hours}</div>
         <div class="place-dist">${travelLine(origin, p)}</div>
+        <div class="flag-row">
+          <button type="button" class="flag flag-origin">🚩 출발</button>
+          <button type="button" class="flag flag-dest">🏁 도착</button>
+        </div>
       </div>
       <button class="check-btn ${visited ? "done" : ""}" title="방문 완료">${visited ? "✓" : ""}</button>
     `;
     row.querySelector(".check-btn").onclick = (e) => toggleVisited(p.id, e);
+    row.querySelector(".flag-origin").onclick = (e) => toggleOriginFlag(p.id, e);
+    row.querySelector(".flag-dest").onclick = (e) => { e.stopPropagation(); selectPlace(p.id); };
     placeList.appendChild(row);
   });
+  updateFlags();
 }
 
 document.getElementById("tabs").addEventListener("click", (e) => {
@@ -1714,6 +2034,7 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   document.getElementById("routeGallery").style.display = isRoutes ? "block" : "none";
   document.getElementById("planView").style.display = isPlan ? "block" : "none";
   document.getElementById("mainLayout").style.display = (isRoutes || isPlan) ? "none" : "";
+  document.getElementById("routeBar").style.display = (isRoutes || isPlan) ? "none" : "";
   if (isRoutes || isPlan) return;
   renderList();
   const visible = getFiltered();
@@ -1755,7 +2076,7 @@ function renderTabCounts() {
 renderTabCounts();
 buildOriginSelect();
 renderList();
-selectPlace(selectedId);
+selectPlace(selectedId, false);
 </script>
 </body>
 </html>
