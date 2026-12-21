@@ -747,6 +747,217 @@
     .rs-kakao { font-size: 11px; padding: 4px 8px; }
     .route-sum { font-size: 11.5px; }
   }
+  /* ── 🎒 준비물 ── */
+  .pack-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .pack-sum-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pack-sum-head strong { font-size: 15.5px; }
+  .pack-sum-head span {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .pack-progress {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .pack-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--origin);
+    transition: width 0.25s ease;
+  }
+  .pack-weather {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .pack-weather-title {
+    font-size: 12.8px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .pack-weather-title span {
+    font-weight: 600;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .pw-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding: 5px 0;
+    border-top: 1px dashed var(--border);
+    font-size: 12.4px;
+    line-height: 1.4;
+  }
+  .pw-row:first-of-type { border-top: 0; }
+  .pw-row b { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+  .pw-temp { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pw-desc { color: var(--muted); }
+  .pack-add {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pack-add input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+  }
+  .pack-add button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .pack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .pack-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pack-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .pack-group { margin-bottom: 14px; }
+  .pack-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 0 2px 6px;
+  }
+  .pack-group-title { font-size: 14px; font-weight: 800; }
+  .pack-group-count {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pack-items { display: grid; gap: 8px; }
+  .pack-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 9px 12px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .pack-item:active { background: var(--surface-2); }
+  .pack-item.done {
+    background: var(--origin-soft);
+    border-color: var(--origin);
+  }
+  .pack-box {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: transparent;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .pack-item.done .pack-box {
+    background: var(--origin-fill);
+    border-color: var(--origin-fill);
+    color: #fff;
+  }
+  .pack-main { flex: 1; min-width: 0; }
+  .pack-name { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .pack-item.done .pack-name { color: var(--origin-ink); }
+  .pack-note {
+    display: block;
+    font-size: 11.8px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+  .pack-custom-row {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .pack-custom-row .pack-item { flex: 1 1 auto; min-width: 0; width: auto; }
+  .pack-del {
+    flex: 0 0 auto;
+    width: 44px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -768,6 +979,7 @@
     <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (20)</button>
     <button class="tab" data-filter="plan">🕒 시간표</button>
     <button class="tab" data-filter="routes">🗺️ 이동경로</button>
+    <button class="tab" data-filter="pack">🎒 준비물</button>
   </div>
 
   <div class="route-bar" id="routeBar">
@@ -878,6 +1090,32 @@
         <img src="gyeongju_route_bulguksa.png" alt="불국사권 이동경로" style="width: 100%; display: block;" />
       </div>
     </div>
+  </section>
+
+  <section id="packView" style="display:none; padding-bottom: 24px;">
+    <div class="pack-summary">
+      <div class="pack-sum-head">
+        <strong id="packCount">준비물</strong>
+        <span id="packPct">0%</span>
+      </div>
+      <div class="pack-progress" id="packProgress" role="progressbar" aria-label="준비물 진행률" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="pack-progress-fill" id="packBar"></div></div>
+      <div class="pack-weather">
+        <div class="pack-weather-title">🌦️ 경주 날씨 한눈 요약<span>12/22 오전 기준</span></div>
+        <div class="pw-row"><b>12/23(수)</b><span class="pw-temp">-1~7°C</span><span class="pw-desc">흐림</span></div>
+        <div class="pw-row"><b>12/24(목)</b><span class="pw-temp">0~9°C</span><span class="pw-desc">구름 많음</span></div>
+        <div class="pw-row"><b>12/25(금)</b><span class="pw-temp">-4~6°C</span><span class="pw-desc">새벽 6~8시 이슬비 후 바람</span></div>
+        <div class="pw-row"><b>12/26(토)</b><span class="pw-temp">-9~-4°C</span><span class="pw-desc">강풍</span></div>
+      </div>
+    </div>
+
+    <div class="pack-add">
+      <input id="packAddInput" type="text" maxlength="40" placeholder="빠진 준비물 직접 추가" aria-label="빠진 준비물 직접 추가" enterkeyhint="done">
+      <button type="button" id="packAddBtn">＋ 추가</button>
+    </div>
+
+    <div class="pack-chips" id="packChips"></div>
+    <div id="packGroups"></div>
+    <p class="hint">누르면 체크, 다시 누르면 해제돼요 · 체크 상태는 자동으로 저장돼요</p>
   </section>
 
   <div id="routeModal" onclick="closeRouteModal()" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.92); padding:16px; flex-direction:column; align-items:center; justify-content:center;">
@@ -2490,11 +2728,13 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
   const isRoutes = currentFilter === "routes";
   const isPlan = currentFilter === "plan";
+  const isPack = currentFilter === "pack";
   document.getElementById("routeGallery").style.display = isRoutes ? "block" : "none";
   document.getElementById("planView").style.display = isPlan ? "block" : "none";
-  document.getElementById("mainLayout").style.display = (isRoutes || isPlan) ? "none" : "";
-  document.getElementById("routeBar").style.display = (isRoutes || isPlan) ? "none" : "";
-  if (isRoutes || isPlan) { myLocCard.style.display = "none"; return; }
+  document.getElementById("packView").style.display = isPack ? "block" : "none";
+  document.getElementById("mainLayout").style.display = (isRoutes || isPlan || isPack) ? "none" : "";
+  document.getElementById("routeBar").style.display = (isRoutes || isPlan || isPack) ? "none" : "";
+  if (isRoutes || isPlan || isPack) { myLocCard.style.display = "none"; return; }
   renderList();
   renderMyLoc();
   const visible = getFiltered();
@@ -2526,12 +2766,244 @@ function renderTabCounts() {
   };
   document.querySelectorAll(".tab").forEach(t => {
     const key = t.dataset.filter;
-    if (key === "routes" || key === "plan") return;
+    if (key === "routes" || key === "plan" || key === "pack") return;
     const label = t.dataset.label || t.textContent.replace(/\s*\(\d+\)\s*$/, "");
     t.dataset.label = label;
     t.textContent = `${label} (${counts[key] || 0})`;
   });
 }
+
+// ── 🎒 준비물 ──
+const PACK_CATS = [
+  { id: "weather", icon: "🌦️", label: "날씨·방한" },
+  { id: "reserve", icon: "📄", label: "예약·필수" },
+  { id: "health", icon: "💊", label: "건강·세면" },
+  { id: "device", icon: "🔌", label: "전자기기" },
+  { id: "kids", icon: "👧", label: "아이들·간식" }
+];
+
+const PACK_ITEMS = [
+  { key: "pack_pad", cat: "weather", name: "두꺼운 패딩·롱패딩", note: "4명 — 26일 -9~-4°C 강풍 대비" },
+  { key: "pack_scarf", cat: "weather", name: "목도리·장갑·비니/귀마개", note: "25~26일 바람 강함" },
+  { key: "pack_hotpack", cat: "weather", name: "핫팩 넉넉히", note: "야간 첨성대·동궁과 월지 & 26일 한파용" },
+  { key: "pack_inner", cat: "weather", name: "내복·히트텍 & 기모 양말", note: "" },
+  { key: "pack_umbrella", cat: "weather", name: "접이식 작은 우산 1~2개", note: "25일 새벽 6~8시 이슬비 20~29% 대비" },
+  { key: "pack_shoes", cat: "weather", name: "편한 운동화", note: "많이 걷는 일정 · 발꿈치 쿠션 확인" },
+  { key: "pack_clothes", cat: "weather", name: "여벌 옷·잠옷·속옷", note: "3박 4일치 + 아이들 여벌" },
+
+  { key: "pack_id", cat: "reserve", name: "신분증 (성인) · 아이들 생년월일 확인용", note: "할인·입장용" },
+  { key: "pack_ktx_ticket", cat: "reserve", name: "KTX 승차권 확인", note: "#053 12/23 16:33 서울→18:30 경주 / #064 12/26 19:07 경주→21:24 서울" },
+  { key: "pack_hotel_booking", cat: "reserve", name: "시리즈호텔 예약 확인서 확인", note: "" },
+  { key: "pack_cards", cat: "reserve", name: "신용카드·체크카드 (제휴 할인용) & 소액 현금", note: "" },
+  { key: "pack_carrier_sticker", cat: "reserve", name: "캐리어 & 여행용 캐릭터 스티커", note: "쿠리만쥬·라코·하치와레" },
+  { key: "pack_yusujeong_call", cat: "reserve", name: "유수정쌈밥 성탄절 영업 전화 확인", note: "054-771-0786" },
+
+  { key: "pack_medicine", cat: "health", name: "개인 복용약", note: "3박 4일치 + 여유 1~2일분" },
+  { key: "pack_firstaid", cat: "health", name: "상비약", note: "감기약·해열제·소화제·진통제·밴드" },
+  { key: "pack_knee_foot", cat: "health", name: "무릎·발 관리용", note: "파스·보호대·발꿈치 쿠션" },
+  { key: "pack_lip", cat: "health", name: "립밤·핸드크림·보습제", note: "건조·바람 대비" },
+  { key: "pack_toiletries", cat: "health", name: "칫솔·치약·세면도구·클렌징", note: "숙소 어메니티 확인" },
+  { key: "pack_tissue", cat: "health", name: "휴대용 티슈·물티슈·마스크", note: "" },
+
+  { key: "pack_charger", cat: "device", name: "스마트폰 충전기 & 멀티 충전 어댑터", note: "" },
+  { key: "pack_battery", cat: "device", name: "보조배터리 & 케이블", note: "" },
+  { key: "pack_earphones", cat: "device", name: "이어폰 (멜로마니아 A100 등) / 아이들 이어폰", note: "" },
+  { key: "pack_handheld", cat: "device", name: "휴대용 게임기 (스위치2 / PS 포탈 등) & 충전기", note: "" },
+  { key: "pack_printer", cat: "device", name: "코닥 미니2 프린터 & 여분 카트리지", note: "선택" },
+
+  { key: "pack_snack", cat: "kids", name: "KTX 이동용 간식·생수", note: "16:33 출발, 저녁 전 출출함 대비" },
+  { key: "pack_pocketmoney", cat: "kids", name: "소품샵 쇼핑용 용돈/카드", note: "미피스토어 3만 원 한도 등" },
+  { key: "pack_kidsbag", cat: "kids", name: "아이들 작은 크로스백·에코백", note: "기념품·간식용" },
+  { key: "pack_hair", cat: "kids", name: "머리끈·빗·손거울", note: "" }
+];
+
+const PACK_CUSTOM_PREFIX = "pack_custom_";
+let packCat = "all";
+let packCustom = [];
+const packChipsEl = document.getElementById("packChips");
+const packGroupsEl = document.getElementById("packGroups");
+const packCountEl = document.getElementById("packCount");
+const packPctEl = document.getElementById("packPct");
+const packBarEl = document.getElementById("packBar");
+const packProgressEl = document.getElementById("packProgress");
+const packAddInput = document.getElementById("packAddInput");
+const packAddBtn = document.getElementById("packAddBtn");
+
+function packGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function packSet(key, val) {
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+function packRemove(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+}
+function isPacked(key) { return packGet(key) === "1"; }
+
+function loadPackCustom() {
+  packCustom = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(PACK_CUSTOM_PREFIX) !== 0) continue;
+      let obj = null;
+      try { obj = JSON.parse(localStorage.getItem(k) || ""); } catch (e) {}
+      if (!obj || !obj.n) continue;
+      packCustom.push({ key: k, name: String(obj.n).slice(0, 40), done: obj.d === 1 });
+    }
+  } catch (e) {}
+  packCustom.sort((a, b) => (a.key < b.key ? -1 : 1));
+}
+
+function packAllEntries() {
+  const out = PACK_ITEMS.map(it => ({
+    key: it.key, cat: it.cat, name: it.name, note: it.note, done: isPacked(it.key), custom: false
+  }));
+  packCustom.forEach(c => {
+    out.push({ key: c.key, cat: "custom", name: c.name, note: "", done: c.done, custom: true });
+  });
+  return out;
+}
+
+function packUpdateProgress(all) {
+  const total = all.length;
+  const done = all.filter(x => x.done).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  packCountEl.textContent = `${done} / ${total} 준비 완료`;
+  packPctEl.textContent = `${pct}%`;
+  packBarEl.style.width = `${pct}%`;
+  packProgressEl.setAttribute("aria-valuemax", String(total));
+  packProgressEl.setAttribute("aria-valuenow", String(done));
+}
+
+function packToggle(it) {
+  if (it.custom) {
+    const c = packCustom.find(x => x.key === it.key);
+    if (!c) return;
+    c.done = !c.done;
+    packSet(c.key, JSON.stringify({ n: c.name, d: c.done ? 1 : 0 }));
+  } else {
+    packSet(it.key, it.done ? "0" : "1");
+  }
+  packRender();
+}
+
+function packRender() {
+  const all = packAllEntries();
+  packUpdateProgress(all);
+
+  packChipsEl.innerHTML = "";
+  const chips = [{ id: "all", label: "전체" }].concat(PACK_CATS.map(c => ({ id: c.id, label: `${c.icon} ${c.label}` })));
+  chips.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pack-chip" + (packCat === c.id ? " active" : "");
+    b.textContent = c.label;
+    b.onclick = () => { packCat = c.id; packRender(); };
+    packChipsEl.appendChild(b);
+  });
+
+  packGroupsEl.innerHTML = "";
+  const groups = PACK_CATS.map(c => ({
+    id: c.id,
+    title: `${c.icon} ${c.label}`,
+    items: all.filter(x => x.cat === c.id)
+  }));
+  const customs = all.filter(x => x.cat === "custom");
+  if (customs.length) groups.push({ id: "custom", title: "✏️ 직접 추가", items: customs });
+
+  groups.forEach(g => {
+    if (packCat !== "all" && packCat !== g.id) return;
+    const sec = document.createElement("div");
+    sec.className = "pack-group";
+
+    const head = document.createElement("div");
+    head.className = "pack-group-head";
+    const titleEl = document.createElement("span");
+    titleEl.className = "pack-group-title";
+    titleEl.textContent = g.title;
+    const countEl = document.createElement("span");
+    countEl.className = "pack-group-count";
+    countEl.textContent = `${g.items.filter(x => x.done).length} / ${g.items.length}`;
+    head.appendChild(titleEl);
+    head.appendChild(countEl);
+
+    const list = document.createElement("div");
+    list.className = "pack-items";
+
+    g.items.forEach(it => {
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = "pack-item" + (it.done ? " done" : "");
+      itemBtn.setAttribute("aria-pressed", it.done ? "true" : "false");
+
+      const box = document.createElement("span");
+      box.className = "pack-box";
+      box.setAttribute("aria-hidden", "true");
+      box.textContent = "✓";
+
+      const main = document.createElement("span");
+      main.className = "pack-main";
+      const name = document.createElement("span");
+      name.className = "pack-name";
+      name.textContent = it.name;
+      main.appendChild(name);
+      if (it.note) {
+        const note = document.createElement("span");
+        note.className = "pack-note";
+        note.textContent = it.note;
+        main.appendChild(note);
+      }
+      itemBtn.appendChild(box);
+      itemBtn.appendChild(main);
+      itemBtn.onclick = () => packToggle(it);
+
+      if (it.custom) {
+        const row = document.createElement("div");
+        row.className = "pack-custom-row";
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "pack-del";
+        del.setAttribute("aria-label", `${it.name} 삭제`);
+        del.textContent = "×";
+        del.onclick = () => {
+          packRemove(it.key);
+          packCustom = packCustom.filter(c => c.key !== it.key);
+          packRender();
+        };
+        row.appendChild(itemBtn);
+        row.appendChild(del);
+        list.appendChild(row);
+      } else {
+        list.appendChild(itemBtn);
+      }
+    });
+
+    sec.appendChild(head);
+    sec.appendChild(list);
+    packGroupsEl.appendChild(sec);
+  });
+}
+
+function packAddCustom() {
+  const name = (packAddInput.value || "").trim().slice(0, 40);
+  if (!name) return;
+  let key = PACK_CUSTOM_PREFIX + Date.now().toString(36);
+  while (packGet(key) !== null) key += "x";
+  packSet(key, JSON.stringify({ n: name, d: 0 }));
+  packCustom.push({ key, name, done: false });
+  packAddInput.value = "";
+  packCat = "all";
+  packRender();
+}
+
+packAddBtn.addEventListener("click", packAddCustom);
+packAddInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); packAddCustom(); }
+});
+
+loadPackCustom();
+packRender();
 
 renderTabCounts();
 restoreMyLocCache();
