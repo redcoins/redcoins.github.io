@@ -970,7 +970,7 @@
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all" data-label="전체">전체 (41)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
-    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소)</button>
+    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·간식3)</button>
     <button class="tab" data-filter="d2" data-label="2일차">2일차 (7+숙소)</button>
     <button class="tab" data-filter="d3" data-label="3일차">3일차 (4+숙소)</button>
     <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소)</button>
@@ -1773,6 +1773,7 @@ const PLACES = [
   {
     id: "sibwonbbang",
     day: "night",
+    extraDays: ["d1"],
     isFood: true,
     badge: "경주 간식",
     badgeCls: "b-night",
@@ -1782,12 +1783,13 @@ const PLACES = [
     lat: 35.834849, lng: 129.215446,
     menu: "모짜렐라 치즈 듬뿍 경주십원빵",
     hours: "평일 10:00~21:00 / 주말 10:00~22:00",
-    note: "첨성대 바로 앞 복귀 길목! 12/23(수)은 평일이라 21:00 마감 — 레이저쇼(20:30) 직후에 사세요.",
+    note: "첨성대에서 도보 7분(0.4km), 첨성대 바로 앞 복귀 길목! 12/23(수)은 평일이라 21:00 마감 — 레이저쇼(20:30) 직후에 사세요.",
     gurl: "https://maps.google.com/?cid=1575703320207548038"
   },
   {
     id: "jjondeugi",
     day: "night",
+    extraDays: ["d1"],
     isFood: true,
     badge: "★ 필수 간식",
     badgeCls: "b-d1",
@@ -1803,6 +1805,7 @@ const PLACES = [
   {
     id: "hwangnam-corn",
     day: "night",
+    extraDays: ["d1"],
     isFood: true,
     badge: "경주 간식",
     badgeCls: "b-night",
@@ -1812,7 +1815,7 @@ const PLACES = [
     lat: 35.838020, lng: 129.209641,
     menu: "옥수수튀김 황남(매콤)·마요(고소) 4,000원, 옼수스크림 5,000원, 콜콘 6,000원",
     hours: "매일 11:00~20:30",
-    note: "찐 옥수수 아니고 알갱이 바삭하게 튀긴 거예요! 20:30 마감이라 레이저쇼 전에 구매 추천.",
+    note: "찐 옥수수 아니고 알갱이 바삭하게 튀긴 거예요! 첨성대에서 도보 약 24분(1.5km, 황리단길 초입) 거리. 20:30 마감이라 레이저쇼 전에 구매 추천.",
     gurl: "https://maps.google.com/?cid=8571941781107745268"
   },
   {
@@ -2691,7 +2694,7 @@ function getFiltered() {
   if (isDayFilter(currentFilter)) {
     // 일차별 탭에서도 숙소(공통 베이스캠프)를 목록 맨 위에 함께 보여준다
     const hotel = PLACES.filter(p => p.id === HOTEL_ID);
-    return hotel.concat(PLACES.filter(p => p.day === currentFilter));
+    return hotel.concat(PLACES.filter(p => p.day === currentFilter || (p.extraDays && p.extraDays.includes(currentFilter))));
   }
   return PLACES.filter(p => p.day === currentFilter);
 }
@@ -2773,12 +2776,20 @@ function renderTabCounts() {
     shop: PLACES.filter(p => p.isShop).length,
     food: PLACES.filter(p => p.isFood).length
   };
+  // 일차별 탭에 extraDays로 함께 보이는 다른 탭 장소(예: 1일차 간식 3곳) 수
+  const extraCounts = {};
+  ["d1", "d2", "d3", "d4"].forEach(dayKey => {
+    extraCounts[dayKey] = PLACES.filter(p => p.day !== dayKey && p.extraDays && p.extraDays.includes(dayKey)).length;
+  });
   document.querySelectorAll(".tab").forEach(t => {
     const key = t.dataset.filter;
     if (key === "routes" || key === "plan" || key === "pack") return;
-    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+(?:\+숙소)?\)\s*$/, "");
+    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+\+숙소(?:·간식\d+)?\)\s*$/, "");
     t.dataset.label = label;
-    t.textContent = isDayFilter(key) ? `${label} (${counts[key] || 0}+숙소)` : `${label} (${counts[key] || 0})`;
+    const extra = extraCounts[key] || 0;
+    t.textContent = isDayFilter(key)
+      ? `${label} (${counts[key] || 0}+숙소${extra ? `·간식${extra}` : ""})`
+      : `${label} (${counts[key] || 0})`;
   });
 }
 
