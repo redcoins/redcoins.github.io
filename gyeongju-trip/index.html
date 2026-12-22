@@ -970,8 +970,8 @@
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all" data-label="전체">전체 (41)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
-    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·간식3)</button>
-    <button class="tab" data-filter="d2" data-label="2일차">2일차 (7+숙소)</button>
+    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·간식1)</button>
+    <button class="tab" data-filter="d2" data-label="2일차">2일차 (7+숙소·간식2)</button>
     <button class="tab" data-filter="d3" data-label="3일차">3일차 (4+숙소)</button>
     <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소)</button>
     <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
@@ -1023,7 +1023,7 @@
         <div class="plan-row"><span class="plan-time">19:25~20:20</span><div class="plan-body"><b>저녁</b> — 한다솥 / 료코 / 빨봉분식<span class="plan-note">빨봉분식은 20:00 마감이라 19:15까지 들어가야 해요 · 고기 구워 먹는 집은 시간이 빠듯해 2일차 저녁 대안으로 옮겼어요</span></div></div>
         <div class="plan-row"><span class="plan-time">20:30~20:37</span><div class="plan-body"><b>첨성대 미디어아트 1회차</b><span class="plan-note">동절기 21:00 폐장 · 21:30 2회차는 운영 불확실</span></div></div>
         <div class="plan-row"><span class="plan-time">20:50~21:40</span><div class="plan-body"><b>동궁과 월지 야경</b><span class="plan-note">매표·입장 마감 21:30 — 택시 5~7분</span></div></div>
-        <div class="plan-row"><span class="plan-time">22:00</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">길목 간식(십원빵·쫀드기)은 21:00 마감이라 쇼 전후에</span></div></div>
+        <div class="plan-row"><span class="plan-time">22:00</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">첨성대 앞 경주십원빵은 21:00 마감이라 쇼 직후에</span></div></div>
       </div>
 
       <div class="plan-card">
@@ -1034,7 +1034,7 @@
         <div class="plan-row"><span class="plan-time">12:30~13:50</span><div class="plan-body"><b>보문뜰 점심</b><span class="plan-note">이동 20분 여유 · 10:20~20:30, 브레이크 15:20~17:00</span></div></div>
         <div class="plan-row"><span class="plan-time">14:20~16:10</span><div class="plan-body"><b>경주 버드파크</b><span class="plan-note">10:00~19:00(입장 마감 18:00) — 동궁원과 같은 보문단지 부지</span></div></div>
         <div class="plan-row"><span class="plan-time">16:20~17:10</span><div class="plan-body"><b>보문호 카페 휴식</b> — 아덴 / 엘로우<span class="plan-note">둘 다 10:00~22:00, 아이들 간식·화장실 쉼</span></div></div>
-        <div class="plan-row"><span class="plan-time">17:30~18:40</span><div class="plan-body"><b>황리단길 소품샵 3곳</b> — 미피스토어 · 히피몬드 · 루루상점<span class="plan-note">미피스토어는 목요일 19:50 마감이라 먼저! 나머지는 21:30~23:00까지</span></div></div>
+        <div class="plan-row"><span class="plan-time">17:30~18:40</span><div class="plan-body"><b>황리단길 소품샵 3곳</b> — 미피스토어 · 히피몬드 · 루루상점<span class="plan-note">미피스토어는 목요일 19:50 마감이라 먼저! 나머지는 21:30~23:00까지 · 황남옥수수(20:30 마감)·황남쫀드기(평일 21:00 마감)도 이때 함께</span></div></div>
         <div class="plan-row"><span class="plan-time">19:00~20:20</span><div class="plan-body"><b>저녁</b> — 향화정 / 온천집 / 료미<span class="plan-note">황남금고는 폐업(2025.4)이라 뺐어요. 향화정 21:30 · 온천집 21:00 · 료미 20:30 마감</span></div></div>
         <div class="plan-row"><span class="plan-time">20:40</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">도보 15분 / 택시 5분 · 카페 한 곳 더 들러도 시간 남아요</span></div></div>
       </div>
@@ -1789,23 +1789,23 @@ const PLACES = [
   {
     id: "jjondeugi",
     day: "night",
-    extraDays: ["d1"],
+    extraDays: ["d2"],
     isFood: true,
     badge: "★ 필수 간식",
-    badgeCls: "b-d1",
+    badgeCls: "b-d2",
     cat: "황리단길 · 쫀드기",
-    name: "★ 황남쫀드기 (레이저쇼 전후 필수)",
+    name: "★ 황남쫀드기 (2일차 황리단길 필수 간식)",
     addr: "경북 경주시 포석로 1078",
     lat: 35.837161, lng: 129.209910,
     menu: "불맛 라면스프 시즈닝 황남쫀드기",
     hours: "평일 12:00~21:00 / 주말 11:00~22:00",
-    note: "★ 12/23(수)은 평일이라 21:00 마감! 레이저쇼(20:30) 전이나 끝나자마자 21시 전에 꼭 사야 해요.",
+    note: "★ 12/24(목)은 평일이라 21:00 마감! 2일차 황리단길 소품샵·저녁 일정(17:30~20:20) 때 21시 전에 들러 사 두세요.",
     gurl: "https://maps.google.com/?cid=7080350622852382950"
   },
   {
     id: "hwangnam-corn",
     day: "night",
-    extraDays: ["d1"],
+    extraDays: ["d2"],
     isFood: true,
     badge: "경주 간식",
     badgeCls: "b-night",
@@ -1815,7 +1815,7 @@ const PLACES = [
     lat: 35.838020, lng: 129.209641,
     menu: "옥수수튀김 황남(매콤)·마요(고소) 4,000원, 옼수스크림 5,000원, 콜콘 6,000원",
     hours: "매일 11:00~20:30",
-    note: "찐 옥수수 아니고 알갱이 바삭하게 튀긴 거예요! 첨성대에서 도보 약 24분(1.5km, 황리단길 초입) 거리. 20:30 마감이라 레이저쇼 전에 구매 추천.",
+    note: "찐 옥수수 아니고 알갱이 바삭하게 튀긴 거예요! 황리단길 초입에 있어요. 20:30 마감이라 2일차 황리단길(소품샵·저녁) 때 들르기 좋아요.",
     gurl: "https://maps.google.com/?cid=8571941781107745268"
   },
   {
@@ -2776,7 +2776,7 @@ function renderTabCounts() {
     shop: PLACES.filter(p => p.isShop).length,
     food: PLACES.filter(p => p.isFood).length
   };
-  // 일차별 탭에 extraDays로 함께 보이는 다른 탭 장소(예: 1일차 간식 3곳) 수
+  // 일차별 탭에 extraDays로 함께 보이는 다른 탭 장소(예: 2일차 간식 2곳) 수
   const extraCounts = {};
   ["d1", "d2", "d3", "d4"].forEach(dayKey => {
     extraCounts[dayKey] = PLACES.filter(p => p.day !== dayKey && p.extraDays && p.extraDays.includes(dayKey)).length;
