@@ -1160,15 +1160,15 @@
   </header>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-filter="all" data-label="전체">전체 (45)</button>
+    <button class="tab active" data-filter="all" data-label="전체">전체 (46)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
     <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·KTX·간식1)</button>
-    <button class="tab" data-filter="d2" data-label="2일차">2일차 (5+숙소·첨성대·간식2)</button>
+    <button class="tab" data-filter="d2" data-label="2일차">2일차 (6+숙소·첨성대·간식2)</button>
     <button class="tab" data-filter="d3" data-label="3일차">3일차 (5+숙소·경주중앙시장·중앙분식·카페2)</button>
-    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소·KTX·소품샵2)</button>
+    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소·KTX·황남우엉김밥·소품샵2)</button>
     <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
     <button class="tab" data-filter="shop" data-label="🧸 소품샵">🧸 소품샵 (4)</button>
-    <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (24)</button>
+    <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (25)</button>
     <button class="tab" data-filter="local" data-label="🏠 로컬 맛집">🏠 로컬 맛집 (7)</button>
     <button class="tab" data-filter="plan">🕒 시간표</button>
     <button class="tab" data-filter="routes">🗺️ 이동경로</button>
@@ -2127,6 +2127,23 @@ const PLACES = [
     gurl: "https://maps.google.com/?cid=8571941781107745268"
   },
   {
+    id: "hwangnam-ueong-gimbap",
+    day: "d2",
+    extraDays: ["d4"],
+    isFood: true,
+    badge: "2·4일차 포장",
+    badgeCls: "b-d2",
+    time: "매일 09:00~20:00 (포장 위주)",
+    cat: "분식 · 우엉김밥 달인",
+    name: "황남우엉김밥",
+    addr: "경북 경주시 포석로 1074 남편동 1층 (황남동 294)",
+    lat: 35.836751, lng: 129.209720,
+    menu: "우엉김밥 2줄 9,500원 · 반반(우엉+매운우엉) 2줄 10,000원 · 3줄 14,000~14,500원",
+    hours: "매일 09:00~20:00 (재료 소진 시 조기 마감, 0507-1429-1344)",
+    note: "생활의 달인(2026-03) 출연 · 네이버 4.69점. 2일차 황리단길 들렀을 때 포장해 야식으로 먹거나, 4일차 KTX 타기 전에 사 가기 딱!",
+    gurl: "https://maps.google.com/?cid=7289541901570394605"
+  },
+  {
     id: "cafe-skunkworks",
     day: "cafe",
     isFood: false,
@@ -2417,6 +2434,7 @@ const AUTO_ORIGIN = {
   "ryomi": "lulu-store",
   "jjondeugi": "lulu-store",
   "hwangnam-corn": "lulu-store",
+  "hwangnam-ueong-gimbap": "hippimond",
   // 3일차 — 오전 경주중앙시장 → 점심(중앙분식 등) → 오후 황리단길 자유 투어 → (비 대비 선택) HICO·박물관·동궁원·보문뜰·보문호 카페·APEC기념공원
   "jungang-bunsik": "jungang-market",
   "hico-xmas-fair": "jungang-market",
@@ -2526,7 +2544,7 @@ function originPin(id) {
 const AUTO_ORIGIN_BY_DAY = {
   d2: { "cheomseongdae": "bulguksa" },
   d3: { "jungang-market": HOTEL_ID },
-  d4: { "miffy-store": "jungang-market", "hwangnambbang": "hippimond", "woljeonggyo": "hwangnambbang" }
+  d4: { "miffy-store": "jungang-market", "hwangnambbang": "hippimond", "hwangnam-ueong-gimbap": "hwangnambbang", "woljeonggyo": "hwangnambbang" }
 };
 
 // 직접 고정하지 않았을 때: 시간표(🕒) 동선상 직전 코스. 표에 없는 후보 장소는 숙소에서 출발한다.
@@ -3331,9 +3349,9 @@ function isDayFilter(f) {
 // 일차별 탭 목록 순서 = 🕒 시간표 동선 순서 (extraDays로 함께 보이는 장소 포함)
 const DAY_ORDER = {
   d1: ["lotteria-ktx", "kimbapnara-terminal", "oppaya-bunsik", "cheomseongdae", "donggung", "sibwonbbang"],
-  d2: ["bulguksa", "cheomseongdae", "miffy-store", "hippimond", "hippimond-hokori", "lulu-store", "jjondeugi", "hwangnam-corn"],
+  d2: ["bulguksa", "cheomseongdae", "miffy-store", "hippimond", "hippimond-hokori", "lulu-store", "jjondeugi", "hwangnam-corn", "hwangnam-ueong-gimbap"],
   d3: ["jungang-market", "jungang-bunsik", "hico-xmas-fair", "museum-main", "donggungwon", "bomuntteul", "cafe-aden", "cafe-llow", "gyeongju-expo"],
-  d4: ["cheonmachong", "jungang-market", "miffy-store", "hippimond", "hwangnambbang", "woljeonggyo"]
+  d4: ["cheonmachong", "jungang-market", "miffy-store", "hippimond", "hwangnambbang", "hwangnam-ueong-gimbap", "woljeonggyo"]
 };
 
 function sortByDayOrder(items, dayKey) {
