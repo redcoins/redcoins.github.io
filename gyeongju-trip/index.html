@@ -1214,11 +1214,11 @@
     <div style="display: grid; gap: 12px;">
 
       <div class="plan-card">
-        <div class="plan-head"><strong>1일차 · 12/23(수)</strong><span>18:30 KTX 도착 — 기존 일정 그대로</span></div>
+        <div class="plan-head"><strong>1일차 · 12/23(수)</strong><span>18:30 KTX 도착 — 저녁은 롯데리아·김밥나라·오빠야분식</span></div>
         <div class="plan-weather-line"><span class="pwl-icon">☁️</span><span><b>-1~8°C</b> 흐림 · 강수 16%(밤 0%) · 바람 약함(4~6km/h) · 일몰 17:13 · 미세먼지 보통(경북) <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></span></div>
         <div class="plan-row"><span class="plan-time">18:30</span><div class="plan-body"><b>신경주역 도착</b> (#053)<span class="plan-note">택시 승강장에서 숙소까지 약 15분 (1.2~1.3만원)</span></div></div>
         <div class="plan-row"><span class="plan-time">19:05</span><div class="plan-body"><b>숙소 체크인</b><span class="plan-note">입실 16:00부터 가능 · 짐 풀고 바로 저녁</span></div></div>
-        <div class="plan-row"><span class="plan-time">19:25~20:20</span><div class="plan-body"><b>저녁</b> — 한다솥 / 료코 / 빨봉분식<span class="plan-note">빨봉분식은 20:00 마감이라 19:15까지 들어가야 해요 · 고기 구워 먹는 집은 시간이 빠듯해 2일차 저녁 대안으로 옮겼어요</span></div></div>
+        <div class="plan-row"><span class="plan-time">18:30~ / 19:15~20:20</span><div class="plan-body"><b>저녁</b> — 롯데리아 신경주역 / 김밥나라 터미널점 / 오빠야분식<span class="plan-note">롯데리아는 18:30 도착 직후 역에서 바로(21:00까지) · 김밥나라 20:00 마감이라 19:15까지 들어가야 해요 · 오빠야분식은 방문 전 전화 확인</span></div></div>
         <div class="plan-row"><span class="plan-time">20:30~20:37</span><div class="plan-body"><b>첨성대 미디어아트 1회차</b><span class="plan-note">동절기 21:00 폐장 · 21:30 2회차는 운영 불확실</span></div></div>
         <div class="plan-row"><span class="plan-time">20:50~21:40</span><div class="plan-body"><b>동궁과 월지 야경</b><span class="plan-note">매표·입장 마감 21:30 — 택시 5~7분</span></div></div>
         <div class="plan-row"><span class="plan-time">22:00</span><div class="plan-body"><b>숙소 복귀</b><span class="plan-note">첨성대 앞 경주십원빵은 21:00 마감이라 쇼 직후에</span></div></div>
@@ -1495,6 +1495,22 @@ const PLACES = [
     gurl: "https://maps.google.com/?cid=5007465858041433779"
   },
   {
+    id: "lotteria-ktx",
+    day: "d1",
+    isFood: true,
+    badge: "1일차 저녁",
+    badgeCls: "b-d1",
+    time: "18:30 도착 후 바로 저녁 대안 (영업 08:00~21:00)",
+    cat: "패스트푸드 · KTX역 내",
+    name: "롯데리아 신경주역사점",
+    addr: "경북 경주시 건천읍 신경주역로 80 (신경주역사 내)",
+    lat: 35.798241, lng: 129.139083,
+    menu: "햄버거·감자튀김·너겟 등 (신경주역 내 바로 이용)",
+    hours: "매일 08:00~21:00 (054-741-9226)",
+    note: "18:30 KTX 도착 직후 숙소 이동 전에 바로 먹거나 포장하기 좋아요. 아이들이 무난하게 먹는 메뉴!",
+    gurl: "https://maps.google.com/?cid=5534730601965767584"
+  },
+  {
     id: "sugyeongsa",
     day: "food",
     isFood: true,
@@ -1527,52 +1543,36 @@ const PLACES = [
     gurl: "https://maps.google.com/?cid=16787632645769819469"
   },
   {
-    id: "handasot",
+    id: "kimbapnara-terminal",
     day: "d1",
     isFood: true,
-    badge: "1일차 추천",
+    badge: "1일차 저녁",
     badgeCls: "b-d1",
-    time: "19:25~20:20 저녁 식사 (첨성대 도보 4분)",
-    cat: "첨성대 앞 · 솥밥",
-    name: "한다솥 경주점",
-    addr: "경북 경주시 첨성로 111",
-    lat: 35.833253, lng: 129.214455,
-    menu: "우대 갈비솥밥 (23,000원), 소불고기솥밥 (17,000원), 참전복 솥밥 (21,000원), 화덕생선구이 한상",
-    hours: "매일 10:30~21:00 (수요일 정상 영업)",
-    note: "첨성대까지 도보 4~5분 거리! 저녁 먹고 20:30 레이저쇼 보러 가기 딱 좋은 위치예요.",
-    gurl: "https://maps.google.com/?cid=10626767349793528831"
+    time: "19:15~19:55 저녁 대안 (⚠️ 20:00 마감)",
+    cat: "분식 · 숙소 도보 약 2분",
+    name: "김밥나라 터미널점",
+    addr: "경북 경주시 금성로247번길 38 (노서동 181-6)",
+    lat: 35.839890, lng: 129.203112,
+    menu: "김밥·떡볶이·라면·돈가스·국수 등 분식",
+    hours: "매일 08:00~14:00, 16:00~20:00 (054-772-1238)",
+    note: "숙소에서 걸어서 약 2분. ⚠️ 20:00 마감이라 19:05 체크인 후 바로 이동하거나 포장 추천! (방문 전 전화 확인)",
+    gurl: "https://maps.google.com/?cid=16410003195100191908"
   },
   {
-    id: "ryoko",
+    id: "oppaya-bunsik",
     day: "d1",
     isFood: true,
-    badge: "1일차 가성비",
+    badge: "1일차 저녁",
     badgeCls: "b-d1",
-    time: "19:25~20:20 빠르고 무난한 저녁 (첨성대 도보 4분)",
-    cat: "황리단길 · 경양식",
-    name: "료코 (가성비·가족 추천)",
-    addr: "경북 경주시 첨성로99번길 24",
-    lat: 35.835308, lng: 129.212763,
-    menu: "료코카츠(돈까스)·오므라이스·카레 (1만 원대, 호불호 적음)",
-    hours: "매일 11:00~15:30 / 17:00~21:00 (브레이크 15:30~17:00 · 수요일도 정상 영업)",
-    note: "한정식·갈비보다 부담 없고 아이들도 잘 먹는 빠른 대안! 첨성대 바로 앞이라 20:30 쇼 보러 가기 좋아요.",
-    gurl: "https://maps.google.com/?cid=7951060978489090617"
-  },
-  {
-    id: "ppalbong",
-    day: "d1",
-    isFood: true,
-    badge: "1일차 가성비",
-    badgeCls: "b-d1",
-    time: "19:15~20:00 빠른 분식 저녁 (20:00 마감)",
-    cat: "시내 · 분식",
-    name: "빨봉분식 경주점",
-    addr: "경북 경주시 원효로105번길 4",
-    lat: 35.841880, lng: 129.212663,
-    menu: "치즈떡볶이·돈까스·우동·오므라이스 (1만 원대)",
-    hours: "매일 11:00~20:00 (20:00 마감)",
-    note: "호텔에서 택시 3분(도보 12분). 가격 착하고 메뉴 통일 쉬워요! 단 20시 마감이라 19:15쯤 들어가야 해요.",
-    gurl: "https://maps.google.com/?cid=8414291220616222456"
+    time: "19:15~20:20 저녁 대안 (전화 확인 권장)",
+    cat: "종합분식 · 숙소 도보 약 5분",
+    name: "오빠야분식",
+    addr: "경북 경주시 화랑로22번길 16 1층 (성건동 374-8)",
+    lat: 35.843376, lng: 129.202824,
+    menu: "떡볶이·김밥·만두·분식류 (경북 스타일 떡볶이)",
+    hours: "영업시간 미확인(일부 블로그 12:00~24:00 · 1/3주 토 휴무 언급, 0507-1498-1376 확인 권장)",
+    note: "숙소에서 북쪽 도보 약 5분(약 300m). 2025-11 인허가·정상영업 확인. 늦게까지 할 수 있지만 방문 전 영업 여부 전화 확인하세요.",
+    gurl: "https://map.kakao.com/link/map/%EC%98%A4%EB%B9%A0%EC%95%BC%EB%B6%84%EC%8B%9D,35.843376,129.202824"
   },
   {
     id: "cheomseongdae",
@@ -2308,11 +2308,6 @@ const ROUTE_OVERRIDES = {
     dist: "차량 2.6km(약 7분) · 도보 약 1.7km(22분)",
     fare: "택시 약 5,500~6,000원 · 도보 0원",
     short: "도보 22분 · 택시 5,500~6,000원"
-  },
-  "ppalbong": {
-    dist: "차량 약 1.2km(약 3분) · 도보 약 15분",
-    fare: "택시 기본요금 4,500원 · 도보 0원",
-    short: "도보 15분 · 택시 4,500원"
   }
 };
 
@@ -2363,11 +2358,11 @@ const AUTO_ORIGIN = {
   // 숙소·역
   "series-hotel": HOTEL_ID,
   "gyeongju-ktx": HOTEL_ID,
-  // 1일차 — 저녁 3곳(한다솥·료코·빨봉분식)은 모두 숙소 출발, 첨성대는 대표 저녁(한다솥) 출발
-  "handasot": HOTEL_ID,
-  "ryoko": HOTEL_ID,
-  "ppalbong": HOTEL_ID,
-  "cheomseongdae": "handasot",
+  // 1일차 — 롯데리아는 KTX역 도착 직후라 역에서 출발, 김밥나라·오빠야분식·첨성대는 숙소에서 출발
+  "lotteria-ktx": KTX_ID,
+  "kimbapnara-terminal": HOTEL_ID,
+  "oppaya-bunsik": HOTEL_ID,
+  "cheomseongdae": HOTEL_ID,
   "donggung": "cheomseongdae",
   // 2일차 — 박물관 → 보문뜰 → 버드파크 → 보문호 카페(아덴·엘로우) → 황리단길 소품샵 → 저녁
   "museum-main": HOTEL_ID,
@@ -3294,7 +3289,12 @@ function getFiltered() {
     const hotel = PLACES.filter(p => p.id === HOTEL_ID);
     const ktx = PLACES.filter(p => p.id === KTX_ID);
     const dayItems = PLACES.filter(p => p.day === currentFilter || (p.extraDays && p.extraDays.includes(currentFilter)));
-    if (currentFilter === "d1") return ktx.concat(hotel, dayItems);
+    // 1일차: 신경주역 → 역 롯데리아 → 숙소 → 나머지(김밥나라·오빠야분식·첨성대·동궁과 월지·간식) 순서
+    if (currentFilter === "d1") {
+      const atStation = dayItems.filter(p => p.id === "lotteria-ktx");
+      const rest = dayItems.filter(p => p.id !== "lotteria-ktx");
+      return ktx.concat(atStation, hotel, rest);
+    }
     if (currentFilter === "d4") return hotel.concat(dayItems, ktx);
     return hotel.concat(dayItems);
   }
