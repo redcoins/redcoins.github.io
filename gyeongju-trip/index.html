@@ -970,10 +970,10 @@
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all" data-label="전체">전체 (41)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
-    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5)</button>
-    <button class="tab" data-filter="d2" data-label="2일차">2일차 (7)</button>
-    <button class="tab" data-filter="d3" data-label="3일차">3일차 (4)</button>
-    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4)</button>
+    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소)</button>
+    <button class="tab" data-filter="d2" data-label="2일차">2일차 (7+숙소)</button>
+    <button class="tab" data-filter="d3" data-label="3일차">3일차 (4+숙소)</button>
+    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소)</button>
     <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
     <button class="tab" data-filter="shop" data-label="🧸 소품샵">🧸 소품샵 (4)</button>
     <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (20)</button>
@@ -2679,11 +2679,20 @@ btnMyLocBack.addEventListener("click", () => {
 });
 myLocBanner.addEventListener("click", hideMyLocBanner);
 
+function isDayFilter(f) {
+  return f === "d1" || f === "d2" || f === "d3" || f === "d4";
+}
+
 function getFiltered() {
   if (currentFilter === "all") return PLACES;
   if (currentFilter === "food") return PLACES.filter(p => p.isFood);
   if (currentFilter === "shop") return PLACES.filter(p => p.isShop);
   if (currentFilter === "snack_cafe") return PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight);
+  if (isDayFilter(currentFilter)) {
+    // 일차별 탭에서도 숙소(공통 베이스캠프)를 목록 맨 위에 함께 보여준다
+    const hotel = PLACES.filter(p => p.id === HOTEL_ID);
+    return hotel.concat(PLACES.filter(p => p.day === currentFilter));
+  }
   return PLACES.filter(p => p.day === currentFilter);
 }
 
@@ -2767,9 +2776,9 @@ function renderTabCounts() {
   document.querySelectorAll(".tab").forEach(t => {
     const key = t.dataset.filter;
     if (key === "routes" || key === "plan" || key === "pack") return;
-    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+\)\s*$/, "");
+    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+(?:\+숙소)?\)\s*$/, "");
     t.dataset.label = label;
-    t.textContent = `${label} (${counts[key] || 0})`;
+    t.textContent = isDayFilter(key) ? `${label} (${counts[key] || 0}+숙소)` : `${label} (${counts[key] || 0})`;
   });
 }
 
