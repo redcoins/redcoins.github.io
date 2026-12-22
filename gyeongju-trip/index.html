@@ -1036,6 +1036,118 @@
     line-height: 1.45;
     color: var(--muted);
   }
+  /* ── 🗺️ 출발·도착 지도 (두 핀 + 가는 길 점선) ── */
+  .map-frame-box {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    background: #e9e4da;
+    overflow: hidden;
+  }
+  @media (min-width: 780px) {
+    .map-frame-box { height: 320px; }
+  }
+  .route-map {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .rm-tiles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #e9e4da;
+  }
+  .route-map.schematic .rm-tiles {
+    background-color: #eef1e8;
+    background-image: radial-gradient(#d5d9cc 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .rm-tiles img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .rm-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .rm-line-bg { stroke: rgba(255, 255, 255, 0.92); stroke-width: 5.5; stroke-linecap: round; }
+  .rm-line { stroke: #2f3e4e; stroke-width: 2.6; stroke-dasharray: 7 6; stroke-linecap: round; }
+  .rm-arrow { fill: #b91c1c; stroke: #ffffff; stroke-width: 1.4; }
+  .rm-pin { position: absolute; width: 0; height: 0; z-index: 3; }
+  .rm-pin[hidden] { display: none; }
+  .rm-dot {
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2.5px solid #fff;
+    box-sizing: border-box;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+  .rm-pin-o .rm-dot { background: var(--origin); }
+  .rm-pin-d .rm-dot { background: var(--dest); }
+  .rm-tag {
+    position: absolute;
+    left: 0;
+    bottom: 15px;
+    transform: translateX(-50%);
+    max-width: 230px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+  .rm-pin-o .rm-tag { background: var(--origin-fill); }
+  .rm-pin-d .rm-tag { background: var(--dest-fill); }
+  .rm-pin.below .rm-tag { bottom: auto; top: 15px; }
+  .map-credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 600;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #46505c;
+    text-decoration: none;
+    border-top-left-radius: 6px;
+  }
+  .map-note {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    z-index: 4;
+    max-width: calc(100% - 100px);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #334155;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 7px;
+    padding: 3px 7px;
+  }
+  .map-note[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -1074,7 +1186,11 @@
       <span class="myloc-state" id="myLocState">눌러서 지금 있는 곳 기준으로 계산</span>
     </div>
     <div class="myloc-banner" id="myLocBanner" role="status" hidden></div>
-    <div class="route-sum" id="routeSum" style="display:none"></div>
+    <div class="route-sum" id="routeSum" style="display:none">
+      <span class="rs-route" id="rsRoute"></span>
+      <span class="rs-time" id="rsTime"></span>
+      <a class="rs-kakao" id="rsKakao" href="https://map.kakao.com/link/map/%EA%B2%BD%EC%A3%BC%ED%98%B8%ED%85%94%EC%8B%9C%EB%A6%AC%EC%A6%88,35.840763,129.202342" target="_blank" rel="noopener">카카오 길찾기</a>
+    </div>
   </div>
 
   <section class="myloc-card" id="myLocCard" style="display:none">
@@ -1216,6 +1332,20 @@
   <div class="layout" id="mainLayout">
     <div class="detail-col">
       <div class="selected-card">
+        <div class="map-frame-box">
+          <div class="route-map" id="routeMap" role="img" aria-label="출발지와 도착지를 한눈에 보여주는 지도">
+            <div class="rm-tiles" id="rmTiles"></div>
+            <svg class="rm-svg" id="rmSvg" aria-hidden="true">
+              <line class="rm-line-bg" id="rmLineBg" x1="0" y1="0" x2="0" y2="0"></line>
+              <line class="rm-line" id="rmLine" x1="0" y1="0" x2="0" y2="0"></line>
+              <polygon class="rm-arrow" id="rmArrow" points=""></polygon>
+            </svg>
+            <div class="rm-pin rm-pin-o" id="rmPinO"><span class="rm-dot"></span><span class="rm-tag" id="rmTagO">🚩 출발</span></div>
+            <div class="rm-pin rm-pin-d" id="rmPinD" hidden><span class="rm-dot"></span><span class="rm-tag" id="rmTagD">🏁 도착</span></div>
+            <div class="map-note" id="rmNote" hidden></div>
+          </div>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        </div>
         <div class="selected-info">
           <div class="selected-top">
             <span class="badge b-base" id="selBadge">숙소</span>
@@ -2086,6 +2216,9 @@ const barDestChip = document.getElementById("barDestChip");
 const barDestName = document.getElementById("barDestName");
 const barAuto = document.getElementById("barAuto");
 const routeSum = document.getElementById("routeSum");
+const rsRoute = document.getElementById("rsRoute");
+const rsTime = document.getElementById("rsTime");
+const rsKakao = document.getElementById("rsKakao");
 const selRole = document.getElementById("selRole");
 const btnOriginSet = document.getElementById("btnOriginSet");
 const btnMyLoc = document.getElementById("btnMyLoc");
@@ -2431,13 +2564,13 @@ function renderRouteBar() {
   barAuto.classList.toggle("on", !originManual);
   const showSum = Boolean(destChosen && dest && !same);
   routeSum.style.display = showSum ? "" : "none";
-  if (!showSum) { routeSum.innerHTML = ""; return; }
+  if (!showSum) return;
   const t = getTravel(origin, dest);
-  routeSum.innerHTML =
-    `<span class="rs-route"><span class="rs-o">${originPin(origin.id)} ${escHtml(placeShort(origin))}</span>` +
-    `<span class="rs-arrow">→</span><span class="rs-d">🏁 ${escHtml(placeShort(dest))}</span></span>` +
-    `<span class="rs-time">${escHtml(t.short)}</span>` +
-    `<a class="rs-kakao" href="${kakaoRouteHref(origin, dest)}" target="_blank" rel="noopener">카카오 길찾기</a>`;
+  rsRoute.innerHTML =
+    `<span class="rs-o">${originPin(origin.id)} ${escHtml(placeShort(origin))}</span>` +
+    `<span class="rs-arrow">→</span><span class="rs-d">🏁 ${escHtml(placeShort(dest))}</span>`;
+  rsTime.textContent = t.short;
+  rsKakao.href = kakaoRouteHref(origin, dest);
 }
 
 function renderRoleChip(origin, dest) {
@@ -2452,14 +2585,284 @@ function renderOriginSetBtn(p) {
   btnOriginSet.textContent = on ? "🚩 출발지로 지정됨 ✓ · 누르면 자동" : "🚩 여기를 출발지로 잡기";
 }
 
-function renderMapPins(origin, dest) {
-  const box = document.getElementById("mapPins");
-  if (!box) return;
-  const same = !dest || dest.id === origin.id;
-  let html = `<span class="map-pin o">${originPin(origin.id)} ${escHtml(placeShort(origin))}${originManual ? "" : "(자동)"}</span>`;
-  if (destChosen && !same) html += `<span class="map-pin d">🏁 ${escHtml(placeShort(dest))}</span>`;
-  box.innerHTML = html;
+// ── 🗺️ 출발·도착 두 핀 지도 ──
+// 피클 미니앱은 다른 서버의 지도 타일을 불러올 수 없어서, 경주 일대(출발지가 멀면 남한 전체)의
+// OpenStreetMap 타일을 페이지 폴더의 tiles/ 아래에 함께 넣고 직접 그린다. 출발(초록)·도착(빨강)
+// 핀과 가는 길 점선을 그리고, 두 핀이 한 화면에 다 들어오도록 줌과 중심을 자동으로 맞춘다.
+const MAP_TILE_BASE = "tiles";
+const MAP_MIN_ZOOM = 6;
+const MAP_MAX_ZOOM = 16;
+const MAP_TILE_RECTS = [
+  { z: 6, x1: 54, x2: 55, y1: 24, y2: 25 },
+  { z: 7, x1: 108, x2: 110, y1: 48, y2: 51 },
+  { z: 8, x1: 216, x2: 221, y1: 97, y2: 102 },
+  { z: 9, x1: 433, x2: 443, y1: 194, y2: 205 },
+  { z: 10, x1: 879, x2: 879, y1: 402, y2: 402 },
+  { z: 11, x1: 1758, x2: 1759, y1: 805, y2: 805 },
+  { z: 12, x1: 3517, x2: 3519, y1: 1610, y2: 1611 },
+  { z: 13, x1: 7034, x2: 7039, y1: 3220, y2: 3223 },
+  { z: 14, x1: 14068, x2: 14078, y1: 6441, y2: 6446 },
+  { z: 15, x1: 28137, x2: 28156, y1: 12883, y2: 12892 },
+  { z: 16, x1: 56287, x2: 56293, y1: 25769, y2: 25776 },
+  { z: 16, x1: 56297, x2: 56305, y1: 25768, y2: 25773 },
+  { z: 16, x1: 56307, x2: 56312, y1: 25781, y2: 25783 },
+  { z: 16, x1: 56276, x2: 56277, y1: 25779, y2: 25781 }
+];
+const routeMapEl = document.getElementById("routeMap");
+const rmTilesEl = document.getElementById("rmTiles");
+const rmLineBgEl = document.getElementById("rmLineBg");
+const rmLineEl = document.getElementById("rmLine");
+const rmArrowEl = document.getElementById("rmArrow");
+const rmPinOEl = document.getElementById("rmPinO");
+const rmPinDEl = document.getElementById("rmPinD");
+const rmTagOEl = document.getElementById("rmTagO");
+const rmTagDEl = document.getElementById("rmTagD");
+const rmNoteEl = document.getElementById("rmNote");
+let rmLastTileKey = "";
+
+function hasMapTile(z, tx, ty) {
+  for (let i = 0; i < MAP_TILE_RECTS.length; i++) {
+    const r = MAP_TILE_RECTS[i];
+    if (r.z === z && tx >= r.x1 && tx <= r.x2 && ty >= r.y1 && ty <= r.y2) return true;
+  }
+  return false;
 }
+
+function mapTileAncestor(z, tx, ty) {
+  for (let k = 1; z - k >= MAP_MIN_ZOOM; k++) {
+    const az = z - k;
+    const ax = tx >> k;
+    const ay = ty >> k;
+    if (hasMapTile(az, ax, ay)) return { z: az, x: ax, y: ay, k };
+  }
+  return null;
+}
+
+function mercPx(lat, lng, z) {
+  const size = 256 * Math.pow(2, z);
+  const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+  return {
+    x: (lng + 180) / 360 * size,
+    y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * size
+  };
+}
+
+function drawMapTiles(z, offX, offY, W, H) {
+  const tx0 = Math.floor(offX / 256);
+  const tx1 = Math.floor((offX + W - 1) / 256);
+  const ty0 = Math.floor(offY / 256);
+  const ty1 = Math.floor((offY + H - 1) / 256);
+  const frag = document.createDocumentFragment();
+  const exact = [];
+  const usedAnc = {};
+  for (let ty = ty0; ty <= ty1; ty++) {
+    for (let tx = tx0; tx <= tx1; tx++) {
+      if (hasMapTile(z, tx, ty)) { exact.push([tx, ty]); continue; }
+      const anc = mapTileAncestor(z, tx, ty);
+      if (!anc) continue;
+      const key = anc.z + "/" + anc.x + "/" + anc.y;
+      if (usedAnc[key]) continue;
+      usedAnc[key] = true;
+      const scale = Math.pow(2, anc.k);
+      const img = document.createElement("img");
+      img.alt = "";
+      img.draggable = false;
+      img.src = `${MAP_TILE_BASE}/${anc.z}/${anc.x}/${anc.y}.png`;
+      img.style.left = (anc.x * 256 * scale - offX) + "px";
+      img.style.top = (anc.y * 256 * scale - offY) + "px";
+      img.style.width = (256 * scale) + "px";
+      img.style.height = (256 * scale) + "px";
+      img.style.zIndex = "1";
+      frag.appendChild(img);
+    }
+  }
+  exact.forEach(([tx, ty]) => {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.draggable = false;
+    img.src = `${MAP_TILE_BASE}/${z}/${tx}/${ty}.png`;
+    img.style.left = (tx * 256 - offX) + "px";
+    img.style.top = (ty * 256 - offY) + "px";
+    img.style.width = "256px";
+    img.style.height = "256px";
+    img.style.zIndex = "2";
+    frag.appendChild(img);
+  });
+  rmTilesEl.textContent = "";
+  rmTilesEl.appendChild(frag);
+}
+
+function placeMapTag(pinX, tagEl) {
+  tagEl.style.transform = "translateX(-50%)";
+  tagEl.style.left = "0px";
+  const W = routeMapEl.clientWidth;
+  const tw = tagEl.offsetWidth;
+  let left = pinX - tw / 2;
+  left = Math.max(4, Math.min(W - tw - 4, left));
+  tagEl.style.transform = "none";
+  tagEl.style.left = (left - pinX) + "px";
+}
+
+function mapPinName(p) {
+  if (!p) return "";
+  if (p.id === MY_LOCATION_ID) return "내 현위치";
+  return placeShort(p);
+}
+
+function renderRouteMap(origin, dest) {
+  if (!routeMapEl || !origin) return;
+  const W = routeMapEl.clientWidth;
+  const H = routeMapEl.clientHeight;
+  if (!W || !H) return;
+  const hasDest = Boolean(dest && dest.id !== origin.id);
+  const a = { lat: origin.lat, lng: origin.lng };
+  const b = hasDest ? { lat: dest.lat, lng: dest.lng } : null;
+
+  const padL = 26, padR = 26, padT = 46, padB = 28;
+  const availW = Math.max(40, W - padL - padR);
+  const availH = Math.max(40, H - padT - padB);
+  const availCx = (padL + (W - padR)) / 2;
+  const availCy = (padT + (H - padB)) / 2;
+
+  let z = null;
+  let pO = null;
+  let pD = null;
+  let offX = 0;
+  let offY = 0;
+
+  if (hasDest) {
+    for (let zz = MAP_MAX_ZOOM; zz >= MAP_MIN_ZOOM; zz--) {
+      const pa = mercPx(a.lat, a.lng, zz);
+      const pb = mercPx(b.lat, b.lng, zz);
+      if (Math.abs(pa.x - pb.x) > availW || Math.abs(pa.y - pb.y) > availH) continue;
+      const cx = (pa.x + pb.x) / 2;
+      const cy = (pa.y + pb.y) / 2;
+      const ctx = Math.floor(cx / 256);
+      const cty = Math.floor(cy / 256);
+      if (!hasMapTile(zz, ctx, cty) && !mapTileAncestor(zz, ctx, cty)) continue;
+      z = zz; pO = pa; pD = pb;
+      offX = cx - availCx;
+      offY = cy - availCy;
+      break;
+    }
+  } else {
+    for (let zz = MAP_MAX_ZOOM; zz >= MAP_MIN_ZOOM; zz--) {
+      const pa = mercPx(a.lat, a.lng, zz);
+      const ctx = Math.floor(pa.x / 256);
+      const cty = Math.floor(pa.y / 256);
+      if (!hasMapTile(zz, ctx, cty) && !mapTileAncestor(zz, ctx, cty)) continue;
+      z = zz; pO = pa;
+      offX = pa.x - availCx;
+      offY = pa.y - availCy;
+      break;
+    }
+  }
+
+  const schematic = z === null;
+  if (schematic) {
+    if (hasDest) {
+      pO = { x: W * 0.25, y: H * 0.54 };
+      pD = { x: W * 0.75, y: H * 0.5 };
+    } else {
+      pO = { x: W * 0.5, y: H * 0.52 };
+    }
+    rmTilesEl.textContent = "";
+    rmLastTileKey = "";
+  } else {
+    const key = [z, offX.toFixed(2), offY.toFixed(2), W, H].join("|");
+    if (key !== rmLastTileKey) {
+      rmLastTileKey = key;
+      drawMapTiles(z, offX, offY, W, H);
+    }
+  }
+  routeMapEl.classList.toggle("schematic", schematic);
+
+  // 화면 좌표 (타일이 없는 약도 모드에서는 offX/offY가 0이라 그대로 화면 좌표)
+  const sO = { x: pO.x - offX, y: pO.y - offY };
+  const sD = hasDest ? { x: pD.x - offX, y: pD.y - offY } : null;
+
+  // 핀
+  rmPinOEl.style.left = sO.x + "px";
+  rmPinOEl.style.top = sO.y + "px";
+  rmTagOEl.textContent = `${origin.id === MY_LOCATION_ID ? "📍" : "🚩"} 출발 · ${mapPinName(origin)}`;
+  rmPinOEl.classList.remove("below");
+  rmPinDEl.classList.remove("below");
+  if (hasDest) {
+    rmPinDEl.hidden = false;
+    rmPinDEl.style.left = sD.x + "px";
+    rmPinDEl.style.top = sD.y + "px";
+    rmTagDEl.textContent = `🏁 도착 · ${mapPinName(dest)}`;
+    if (Math.abs(sD.x - sO.x) < 138 && Math.abs(sD.y - sO.y) < 42) {
+      if (sD.y <= H - 56) rmPinDEl.classList.add("below");
+      else rmPinOEl.classList.add("below");
+    }
+  } else {
+    rmPinDEl.hidden = true;
+  }
+
+  // 가는 길 점선 + 도착 쪽 화살촉
+  const dx = hasDest ? sD.x - sO.x : 0;
+  const dy = hasDest ? sD.y - sO.y : 0;
+  const dist = Math.sqrt(dx * dx + dy * dy);
+  if (hasDest && dist > 24) {
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const tx = sD.x - ux * 15;
+    const ty = sD.y - uy * 15;
+    const bx = tx - ux * 12;
+    const by = ty - uy * 12;
+    const nx = -uy;
+    const ny = ux;
+    const hw = 5;
+    rmLineBgEl.style.display = "";
+    rmLineEl.style.display = "";
+    rmArrowEl.style.display = "";
+    rmLineBgEl.setAttribute("x1", sO.x);
+    rmLineBgEl.setAttribute("y1", sO.y);
+    rmLineBgEl.setAttribute("x2", bx);
+    rmLineBgEl.setAttribute("y2", by);
+    rmLineEl.setAttribute("x1", sO.x);
+    rmLineEl.setAttribute("y1", sO.y);
+    rmLineEl.setAttribute("x2", bx);
+    rmLineEl.setAttribute("y2", by);
+    rmArrowEl.setAttribute("points", `${tx},${ty} ${bx + nx * hw},${by + ny * hw} ${bx - nx * hw},${by - ny * hw}`);
+  } else {
+    rmLineBgEl.style.display = "none";
+    rmLineEl.style.display = "none";
+    rmArrowEl.style.display = "none";
+  }
+
+  // 이름표(핀 바로 위, 아니면 아래) — 지도 가장자리 밖으로 나가지 않게 안쪽으로 당긴다
+  placeMapTag(sO.x, rmTagOEl);
+  if (hasDest) placeMapTag(sD.x, rmTagDEl);
+
+  // 지도 타일이 없는 먼 지역(예: 해외)은 약도로 보여 준다
+  if (schematic) {
+    rmNoteEl.hidden = false;
+    if (hasDest) {
+      const km = haversineMeters(a.lat, a.lng, b.lat, b.lng) / 1000;
+      rmNoteEl.textContent = `약도 · 준비된 지도 범위 밖 출발지 · 직선거리 약 ${km >= 100 ? Math.round(km) : km.toFixed(1)}km`;
+    } else {
+      rmNoteEl.textContent = "이 위치는 준비된 지도 타일 범위 밖이에요";
+    }
+  } else {
+    rmNoteEl.hidden = true;
+    rmNoteEl.textContent = "";
+  }
+}
+
+function refreshRouteMap() {
+  const origin = getOriginPlace();
+  const dest = placeById(selectedId);
+  const twoPin = Boolean(destChosen && dest && origin && dest.id !== origin.id);
+  renderRouteMap(origin, twoPin ? dest : null);
+}
+
+let rmResizeTimer = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(rmResizeTimer);
+  rmResizeTimer = setTimeout(refreshRouteMap, 140);
+});
 
 // ── 📍 내 현위치 ──
 // 위치 권한 안내 문구는 화면(피클 미니앱 / 웹)에 따라 다르다.
@@ -2704,7 +3107,7 @@ function renderChrome() {
   renderRouteBar();
   renderRoleChip(origin, dest);
   renderOriginSetBtn(dest);
-  renderMapPins(origin, dest || origin);
+  refreshRouteMap();
   updateListTravel();
   updateFlags();
   renderMyLoc();
@@ -2932,6 +3335,7 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   if (visible.length && !visible.some(p => p.id === selectedId)) {
     selectPlace(visible[0].id);
   }
+  refreshRouteMap();
 });
 
 function openRouteModal(src, title) {
