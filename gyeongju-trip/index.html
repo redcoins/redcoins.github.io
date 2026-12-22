@@ -958,6 +958,84 @@
     color: var(--muted);
     cursor: pointer;
   }
+  /* ── 🌦️ 날씨 ── */
+  .place-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .day-weather {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+    font-size: 12.3px;
+    line-height: 1.4;
+    min-width: 0;
+  }
+  .day-weather[hidden] { display: none; }
+  .dw-main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+  .dw-icon { font-size: 15px; line-height: 1; }
+  .dw-temp {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dw-desc { font-weight: 700; }
+  .dw-date { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: auto; }
+  .dw-detail { color: var(--muted); font-size: 11.8px; }
+  .wx-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dw-detail .wx-link,
+  .plan-weather-line .wx-link,
+  .plan-weather-src .wx-link,
+  .pw-src .wx-link { color: var(--muted); }
+  .plan-weather-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin: 2px 0 8px;
+  }
+  .plan-weather-line b {
+    color: var(--accent);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan-weather-line .pwl-icon { font-size: 13px; }
+  .plan-weather-src {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .pw-src {
+    margin-top: 6px;
+    font-size: 10.8px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
@@ -1019,6 +1097,7 @@
 
       <div class="plan-card">
         <div class="plan-head"><strong>1일차 · 12/23(수)</strong><span>18:30 KTX 도착 — 기존 일정 그대로</span></div>
+        <div class="plan-weather-line"><span class="pwl-icon">☁️</span><span><b>-1~8°C</b> 흐림 · 강수 16%(밤 0%) · 바람 약함(4~6km/h) · 일몰 17:13 · 미세먼지 보통(경북) <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></span></div>
         <div class="plan-row"><span class="plan-time">18:30</span><div class="plan-body"><b>신경주역 도착</b> (#053)<span class="plan-note">택시 승강장에서 숙소까지 약 15분 (1.2~1.3만원)</span></div></div>
         <div class="plan-row"><span class="plan-time">19:05</span><div class="plan-body"><b>숙소 체크인</b><span class="plan-note">입실 16:00부터 가능 · 짐 풀고 바로 저녁</span></div></div>
         <div class="plan-row"><span class="plan-time">19:25~20:20</span><div class="plan-body"><b>저녁</b> — 한다솥 / 료코 / 빨봉분식<span class="plan-note">빨봉분식은 20:00 마감이라 19:15까지 들어가야 해요 · 고기 구워 먹는 집은 시간이 빠듯해 2일차 저녁 대안으로 옮겼어요</span></div></div>
@@ -1029,6 +1108,7 @@
 
       <div class="plan-card">
         <div class="plan-head"><strong>2일차 · 12/24(목)</strong><span>여유 있는 오전 + 실내 코스</span></div>
+        <div class="plan-weather-line"><span class="pwl-icon">⛅</span><span><b>1~9°C</b> 구름 많음 · 낮 강수 0% / 밤 이슬비 43% · 일몰 17:14</span></div>
         <div class="plan-row"><span class="plan-time">09:00~10:00</span><div class="plan-body"><b>느긋한 아침</b><span class="plan-note">숙소 근처 콩국·편의점 등 편한 대로, 서두르지 않아요</span></div></div>
         <div class="plan-row"><span class="plan-time">10:10</span><div class="plan-body"><b>숙소 출발</b><span class="plan-note">박물관까지 택시 약 9분(6,500~7,500원)</span></div></div>
         <div class="plan-row"><span class="plan-time">10:30~12:00</span><div class="plan-body"><b>국립경주박물관 본관</b><span class="plan-note">어린이박물관은 리모델링 휴관 → 본관 상설전시(무료, 입장 마감 17:30)로 대체 · 동궁원은 3일차(12/25 무료입장)로 옮겼어요</span></div></div>
@@ -1042,6 +1122,7 @@
 
       <div class="plan-card">
         <div class="plan-head"><strong>3일차 · 12/25(금, 성탄절)</strong><span>오전 불국사 + 오후 보문단지(동궁원 무료입장)</span></div>
+        <div class="plan-weather-line"><span class="pwl-icon">🌦️</span><span><b>-4~6°C</b> 이슬비(낮 49%) 후 밤 강풍(20~25km/h) · 작은 우산 챙기기 · 일몰 17:15</span></div>
         <div class="plan-row"><span class="plan-time">09:00~09:45</span><div class="plan-body"><b>아침 · 출발 준비</b><span class="plan-note">유수정쌈밥 성탄절 영업 여부는 출발 전 전화 확인(054-771-0786)</span></div></div>
         <div class="plan-row"><span class="plan-time">09:50</span><div class="plan-body"><b>숙소 출발</b> → 불국사<span class="plan-note">택시 약 26분 (1.65~1.8만원) · 버스는 82분이라 택시 추천</span></div></div>
         <div class="plan-row"><span class="plan-time">10:30~12:10</span><div class="plan-body"><b>불국사</b><span class="plan-note">동절기 09:00~17:00 입장 마감 · 연중무휴·무료(공휴일 동일)</span></div></div>
@@ -1056,6 +1137,7 @@
 
       <div class="plan-card">
         <div class="plan-head"><strong>4일차 · 12/26(토)</strong><span>퇴실 12:00 전 천마총, 오후는 시내 산책</span></div>
+        <div class="plan-weather-line"><span class="pwl-icon">🥶</span><span><b>-9~-3°C</b> 강풍(27km/h) 한파 · 강수 0% · 패딩·장갑·핫팩 필수 · 일몰 17:15</span></div>
         <div class="plan-row"><span class="plan-time">09:00~09:50</span><div class="plan-body"><b>아침 · 짐 정리</b><span class="plan-note">퇴실 12:00 · 프런트에 캐리어 보관 가능</span></div></div>
         <div class="plan-row"><span class="plan-time">10:00~11:20</span><div class="plan-body"><b>대릉원 천마총</b><span class="plan-note">숙소 도보 10분 · 정문 22:00, 천마총 21:30까지 / 대릉원 무료·천마총 4인 8,000원</span></div></div>
         <div class="plan-row"><span class="plan-time">11:40~12:00</span><div class="plan-body"><b>숙소 퇴실 · 짐 보관</b><span class="plan-note">12:00 퇴실, 가방은 프런트에</span></div></div>
@@ -1066,6 +1148,7 @@
       </div>
 
     </div>
+    <p class="plan-weather-src">🌦️ 날씨 출처: <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather (developer.apple.com/weatherkit/data-source-attribution/)</a> · 미세먼지: <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단 (airkorea.or.kr)</a> · 12/22 11:17 KST 기준</p>
   </section>
 
   <section id="routeGallery" style="display:none; padding-bottom: 24px;">
@@ -1101,11 +1184,12 @@
       </div>
       <div class="pack-progress" id="packProgress" role="progressbar" aria-label="준비물 진행률" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="pack-progress-fill" id="packBar"></div></div>
       <div class="pack-weather">
-        <div class="pack-weather-title">🌦️ 경주 날씨 한눈 요약<span>12/22 오전 기준</span></div>
-        <div class="pw-row"><b>12/23(수)</b><span class="pw-temp">-1~7°C</span><span class="pw-desc">흐림</span></div>
-        <div class="pw-row"><b>12/24(목)</b><span class="pw-temp">0~9°C</span><span class="pw-desc">구름 많음</span></div>
-        <div class="pw-row"><b>12/25(금)</b><span class="pw-temp">-4~6°C</span><span class="pw-desc">새벽 6~8시 이슬비 후 바람</span></div>
-        <div class="pw-row"><b>12/26(토)</b><span class="pw-temp">-9~-4°C</span><span class="pw-desc">강풍</span></div>
+        <div class="pack-weather-title">🌦️ 경주 날씨 한눈 요약<span>12/22 11:17 기준 · Apple Weather</span></div>
+        <div class="pw-row"><b>12/23(수)</b><span class="pw-temp">-1~8°C</span><span class="pw-desc">흐림 · 강수 16%(밤 0%) · 미세먼지 보통(경북) <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></span></div>
+        <div class="pw-row"><b>12/24(목)</b><span class="pw-temp">1~9°C</span><span class="pw-desc">구름 많음 · 낮 0% / 밤 이슬비 43%</span></div>
+        <div class="pw-row"><b>12/25(금)</b><span class="pw-temp">-4~6°C</span><span class="pw-desc">이슬비(낮 49%) 후 밤 강풍 · 작은 우산 챙기기</span></div>
+        <div class="pw-row"><b>12/26(토)</b><span class="pw-temp">-9~-3°C</span><span class="pw-desc">강풍(27km/h) 한파 · 패딩·장갑·핫팩 필수</span></div>
+        <div class="pw-src">출처: <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather (developer.apple.com/weatherkit/data-source-attribution/)</a> · 미세먼지: <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단 (airkorea.or.kr)</a></div>
       </div>
     </div>
 
@@ -1186,7 +1270,25 @@
       </div>
     </div>
 
-    <div class="list-col" id="placeList"></div>
+    <div class="list-col">
+      <div class="day-weather" data-day="d1" hidden>
+        <div class="dw-main"><span class="dw-icon">☁️</span><span class="dw-temp">-1~8°C</span><span class="dw-desc">흐림</span><span class="dw-date">12/23(수) 예상 날씨</span></div>
+        <div class="dw-detail">강수 16%(밤 0%) · 바람 약함(4~6km/h) · 일몰 17:13 · 미세먼지 보통(경북) <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단</a> · <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
+      </div>
+      <div class="day-weather" data-day="d2" hidden>
+        <div class="dw-main"><span class="dw-icon">⛅</span><span class="dw-temp">1~9°C</span><span class="dw-desc">구름 많음</span><span class="dw-date">12/24(목) 예상 날씨</span></div>
+        <div class="dw-detail">낮 강수 0% / 밤 이슬비 43% · 일몰 17:14 · 출처 <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
+      </div>
+      <div class="day-weather" data-day="d3" hidden>
+        <div class="dw-main"><span class="dw-icon">🌦️</span><span class="dw-temp">-4~6°C</span><span class="dw-desc">이슬비(낮 49%) 후 밤 강풍</span><span class="dw-date">12/25(금) 예상 날씨</span></div>
+        <div class="dw-detail">밤 강풍(20~25km/h) · 작은 우산 챙기기 · 일몰 17:15 · 출처 <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
+      </div>
+      <div class="day-weather" data-day="d4" hidden>
+        <div class="dw-main"><span class="dw-icon">🥶</span><span class="dw-temp">-9~-3°C</span><span class="dw-desc">강풍 한파</span><span class="dw-date">12/26(토) 예상 날씨</span></div>
+        <div class="dw-detail">강풍(27km/h) · 강수 0% · 패딩·장갑·핫팩 필수 · 일몰 17:15 · 출처 <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
+      </div>
+      <div class="place-list" id="placeList"></div>
+    </div>
   </div>
   <p class="hint">카드에서 <b class="h-o">🚩 출발</b>을 누르면 그곳에서 출발하는 시간으로 다시 계산되고, <b class="h-d">🏁 도착</b>(카드 누르기)은 목적지로 잡혀요 · 오른쪽 동그라미는 방문 완료 체크예요.</p>
 
@@ -2768,7 +2870,15 @@ function getFiltered() {
   return PLACES.filter(p => p.day === currentFilter);
 }
 
+function updateDayWeather() {
+  const day = isDayFilter(currentFilter) ? currentFilter : null;
+  document.querySelectorAll(".day-weather").forEach(el => {
+    el.hidden = el.dataset.day !== day;
+  });
+}
+
 function renderList() {
+  updateDayWeather();
   const items = getFiltered();
   const origin = getOriginPlace();
   placeList.innerHTML = "";
