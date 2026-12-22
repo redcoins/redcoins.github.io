@@ -977,6 +977,7 @@
     <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
     <button class="tab" data-filter="shop" data-label="🧸 소품샵">🧸 소품샵 (4)</button>
     <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (20)</button>
+    <button class="tab" data-filter="local" data-label="🏠 로컬 맛집">🏠 로컬 맛집 (6)</button>
     <button class="tab" data-filter="plan">🕒 시간표</button>
     <button class="tab" data-filter="routes">🗺️ 이동경로</button>
     <button class="tab" data-filter="pack">🎒 준비물</button>
@@ -1669,6 +1670,7 @@ const PLACES = [
     id: "gyori-kimbap",
     day: "food",
     isFood: true,
+    isLocal: true,
     badge: "맛집 후보",
     badgeCls: "b-food",
     cat: "교촌마을 · 분식",
@@ -1684,6 +1686,7 @@ const PLACES = [
     id: "wonjo-kongguk",
     day: "food",
     isFood: true,
+    isLocal: true,
     badge: "맛집 후보",
     badgeCls: "b-food",
     cat: "황남동 · 아침식사",
@@ -1699,16 +1702,65 @@ const PLACES = [
     id: "notjeon",
     day: "food",
     isFood: true,
+    isLocal: true,
     badge: "맛집 후보",
     badgeCls: "b-food",
     cat: "황남동 · 국수",
     name: "놋전국수",
     addr: "경북 경주시 첨성로 55-8",
     lat: 35.833593, lng: 129.208464,
-    menu: "따뜻한 멸치 놋전국수, 부추전, 육전",
-    hours: "매일 11:00~20:00",
-    note: "가성비 좋고 깔끔한 국수로 점심 가볍게 먹기 좋아요.",
+    menu: "잔치국수 6,000원(온·냉), 칼국수 7,000원, 감자전 8,000원, 비빔국수 7,000원, 회국수 9,000원",
+    hours: "11:00~19:00 (구글 표기 20:00) · 화요일 휴무 · 브레이크타임 없음",
+    note: "아이들 잔치국수 + 어른 칼국수·감자전 조합 딱! 숙소에서 택시 약 7분(1.6km) / 도보 22분(1.4km)이라 택시나 황리단길 동선과 묶는 게 좋아요. 18:30 전 방문 추천.",
     gurl: "https://maps.google.com/?cid=10111865878549757258"
+  },
+  {
+    id: "chunghyo-chicken",
+    day: "food",
+    isFood: true,
+    isLocal: true,
+    badge: "로컬 노포",
+    badgeCls: "b-food",
+    cat: "노서동 인근 · 치킨 노포",
+    name: "충효닭집",
+    addr: "경북 경주시 원효로51번길 5",
+    lat: 35.842767, lng: 129.206273,
+    menu: "땡초간장치킨, 후라이드·양념치킨",
+    hours: "10:00~20:00 (화요일 휴무)",
+    note: "경주 현지인 치킨 1순위로 꼽히는 노포! 숙소(노서동)와 가까워요. 20:00 마감이라 숙소 복귀 전 저녁·야식 포장용으로 딱.",
+    gurl: "https://maps.google.com/?cid=8528839890908446884"
+  },
+  {
+    id: "jingane-galbi",
+    day: "food",
+    isFood: true,
+    isLocal: true,
+    badge: "로컬 노포",
+    badgeCls: "b-food",
+    cat: "시내 · 돼지갈비찜 노포",
+    name: "진가네대구갈비 본점",
+    addr: "경북 경주시 북정로 5",
+    lat: 35.841461, lng: 129.215131,
+    menu: "마늘 양념 돼지갈비찜, 갈비탕(아이용), 볶음밥",
+    hours: "매일 09:00~22:00",
+    note: "백년가게 로컬 노포! 맵기 조절 가능한 돼지갈비찜에 아이용 갈비탕도 있어 가족 식사로 무난해요.",
+    gurl: "https://maps.google.com/?cid=18116194998998566602"
+  },
+  {
+    id: "myeongdong-jjolmyeon",
+    day: "food",
+    isFood: true,
+    isLocal: true,
+    badge: "로컬 노포",
+    badgeCls: "b-food",
+    cat: "시내 · 쫄면 노포",
+    name: "박용자 경주 명동쫄면 본점",
+    addr: "경북 경주시 계림로93번길 3",
+    lat: 35.842567, lng: 129.213236,
+    menu: "유부쫄면·오뎅쫄면(따뜻한 온면)·비빔쫄면·냉쫄면 각 9,000원",
+    hours: "목~월 11:00~19:30 (브레이크 15:00~16:30, 주말 없음 · 화·수 휴무)",
+    note: "1982년부터 이어온 경주 최초 쫄면 노포! 수요일 휴무라 목·금·토 점심·이른 저녁으로 좋아요.",
+    gurl: "https://maps.google.com/?cid=6177483767265398868"
   },
   {
     id: "cu-noseo",
@@ -2689,6 +2741,7 @@ function isDayFilter(f) {
 function getFiltered() {
   if (currentFilter === "all") return PLACES;
   if (currentFilter === "food") return PLACES.filter(p => p.isFood);
+  if (currentFilter === "local") return PLACES.filter(p => p.isLocal);
   if (currentFilter === "shop") return PLACES.filter(p => p.isShop);
   if (currentFilter === "snack_cafe") return PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight);
   if (isDayFilter(currentFilter)) {
@@ -2774,7 +2827,8 @@ function renderTabCounts() {
     d4: PLACES.filter(p => p.day === "d4").length,
     snack_cafe: PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight).length,
     shop: PLACES.filter(p => p.isShop).length,
-    food: PLACES.filter(p => p.isFood).length
+    food: PLACES.filter(p => p.isFood).length,
+    local: PLACES.filter(p => p.isLocal).length
   };
   // 일차별 탭에 extraDays로 함께 보이는 다른 탭 장소(예: 2일차 간식 2곳) 수
   const extraCounts = {};
