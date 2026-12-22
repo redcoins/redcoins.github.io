@@ -1162,10 +1162,10 @@
   <div class="tabs" id="tabs">
     <button class="tab active" data-filter="all" data-label="전체">전체 (41)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
-    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·간식1)</button>
+    <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·KTX·간식1)</button>
     <button class="tab" data-filter="d2" data-label="2일차">2일차 (7+숙소·간식2)</button>
     <button class="tab" data-filter="d3" data-label="3일차">3일차 (4+숙소)</button>
-    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소)</button>
+    <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소·KTX)</button>
     <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
     <button class="tab" data-filter="shop" data-label="🧸 소품샵">🧸 소품샵 (4)</button>
     <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (20)</button>
@@ -2245,6 +2245,7 @@ function toggleVisited(id, e) {
 }
 
 const HOTEL_ID = "series-hotel";
+const KTX_ID = "gyeongju-ktx";
 
 // 숙소(경주 호텔 시리즈)가 출발지일 때 쓰는 실측·안내값 (같은 값을 반대 방향에도 씀)
 const ROUTE_OVERRIDES = {
@@ -3288,9 +3289,14 @@ function getFiltered() {
   if (currentFilter === "shop") return PLACES.filter(p => p.isShop);
   if (currentFilter === "snack_cafe") return PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight);
   if (isDayFilter(currentFilter)) {
-    // 일차별 탭에서도 숙소(공통 베이스캠프)를 목록 맨 위에 함께 보여준다
+    // 일차별 탭에서도 숙소(공통 베이스캠프)를 함께 보여준다.
+    // 1일차는 도착지인 신경주역(KTX)을 맨 위(도착 순서), 4일차는 출발지인 신경주역을 맨 아래(마지막 출발)에 둔다.
     const hotel = PLACES.filter(p => p.id === HOTEL_ID);
-    return hotel.concat(PLACES.filter(p => p.day === currentFilter || (p.extraDays && p.extraDays.includes(currentFilter))));
+    const ktx = PLACES.filter(p => p.id === KTX_ID);
+    const dayItems = PLACES.filter(p => p.day === currentFilter || (p.extraDays && p.extraDays.includes(currentFilter)));
+    if (currentFilter === "d1") return ktx.concat(hotel, dayItems);
+    if (currentFilter === "d4") return hotel.concat(dayItems, ktx);
+    return hotel.concat(dayItems);
   }
   return PLACES.filter(p => p.day === currentFilter);
 }
@@ -3390,11 +3396,13 @@ function renderTabCounts() {
   document.querySelectorAll(".tab").forEach(t => {
     const key = t.dataset.filter;
     if (key === "routes" || key === "plan" || key === "pack") return;
-    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+\+숙소(?:·간식\d+)?\)\s*$/, "");
+    const label = t.dataset.label || t.textContent.replace(/\s*\(\d+\+숙소(?:·KTX)?(?:·간식\d+)?\)\s*$/, "");
     t.dataset.label = label;
     const extra = extraCounts[key] || 0;
+    // 1일차(도착)·4일차(출발) 탭에는 신경주역(KTX)도 함께 보인다
+    const ktxTag = (key === "d1" || key === "d4") ? "·KTX" : "";
     t.textContent = isDayFilter(key)
-      ? `${label} (${counts[key] || 0}+숙소${extra ? `·간식${extra}` : ""})`
+      ? `${label} (${counts[key] || 0}+숙소${ktxTag}${extra ? `·간식${extra}` : ""})`
       : `${label} (${counts[key] || 0})`;
   });
 }
