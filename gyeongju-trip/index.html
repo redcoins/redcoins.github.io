@@ -2587,26 +2587,27 @@ function renderOriginSetBtn(p) {
 
 // ── 🗺️ 출발·도착 두 핀 지도 ──
 // 피클 미니앱은 다른 서버의 지도 타일을 불러올 수 없어서, 경주 일대(출발지가 멀면 남한 전체)의
-// OpenStreetMap 타일을 페이지 폴더의 tiles/ 아래에 함께 넣고 직접 그린다. 출발(초록)·도착(빨강)
+// OpenStreetMap 타일을 4×4 묶음 이미지로 합쳐 페이지 폴더의 tiles/ 아래에 함께 넣고 직접 그린다. 출발(초록)·도착(빨강)
 // 핀과 가는 길 점선을 그리고, 두 핀이 한 화면에 다 들어오도록 줌과 중심을 자동으로 맞춘다.
 const MAP_TILE_BASE = "tiles";
 const MAP_MIN_ZOOM = 6;
 const MAP_MAX_ZOOM = 16;
+const MAP_CHUNK = 4; // 타일 4×4장을 합친 1024×1024 묶음 이미지 하나
 const MAP_TILE_RECTS = [
-  { z: 6, x1: 54, x2: 55, y1: 24, y2: 25 },
-  { z: 7, x1: 108, x2: 110, y1: 48, y2: 51 },
-  { z: 8, x1: 216, x2: 221, y1: 97, y2: 102 },
-  { z: 9, x1: 433, x2: 443, y1: 194, y2: 205 },
-  { z: 10, x1: 879, x2: 879, y1: 402, y2: 402 },
-  { z: 11, x1: 1758, x2: 1759, y1: 805, y2: 805 },
-  { z: 12, x1: 3517, x2: 3519, y1: 1610, y2: 1611 },
-  { z: 13, x1: 7034, x2: 7039, y1: 3220, y2: 3223 },
-  { z: 14, x1: 14068, x2: 14078, y1: 6441, y2: 6446 },
-  { z: 15, x1: 28137, x2: 28156, y1: 12883, y2: 12892 },
-  { z: 16, x1: 56287, x2: 56293, y1: 25769, y2: 25776 },
-  { z: 16, x1: 56297, x2: 56305, y1: 25768, y2: 25773 },
-  { z: 16, x1: 56307, x2: 56312, y1: 25781, y2: 25783 },
-  { z: 16, x1: 56276, x2: 56277, y1: 25779, y2: 25781 }
+  { z: 6, x1: 52, x2: 55, y1: 24, y2: 27 },
+  { z: 7, x1: 108, x2: 111, y1: 48, y2: 51 },
+  { z: 8, x1: 216, x2: 223, y1: 96, y2: 103 },
+  { z: 9, x1: 432, x2: 443, y1: 196, y2: 203 },
+  { z: 10, x1: 876, x2: 883, y1: 400, y2: 403 },
+  { z: 11, x1: 1756, x2: 1763, y1: 804, y2: 807 },
+  { z: 12, x1: 3516, x2: 3523, y1: 1608, y2: 1611 },
+  { z: 13, x1: 7032, x2: 7039, y1: 3220, y2: 3223 },
+  { z: 14, x1: 14068, x2: 14079, y1: 6440, y2: 6447 },
+  { z: 15, x1: 28136, x2: 28159, y1: 12880, y2: 12895 },
+  { z: 16, x1: 56284, x2: 56295, y1: 25768, y2: 25779 },
+  { z: 16, x1: 56296, x2: 56307, y1: 25768, y2: 25775 },
+  { z: 16, x1: 56304, x2: 56315, y1: 25780, y2: 25783 },
+  { z: 16, x1: 56276, x2: 56279, y1: 25776, y2: 25783 }
 ];
 const routeMapEl = document.getElementById("routeMap");
 const rmTilesEl = document.getElementById("rmTiles");
@@ -2647,44 +2648,63 @@ function mercPx(lat, lng, z) {
   };
 }
 
-function drawMapTiles(z, offX, offY, W, H) {
+function mapChunkPath(z, cx, cy) {
+  return `${MAP_TILE_BASE}/z${z}_${cx}_${cy}.png`;
+}
+
+// 지도 타일 4×4장을 합친 1024×1024 묶음 이미지로 그린다. 화면에 걸친 묶음이 없으면
+// 한 단계 낮은(더 넓은) 줌의 묶음을 2배로 키워 대신 그린다.
+function drawMapChunks(z, offX, offY, W, H) {
   const tx0 = Math.floor(offX / 256);
   const tx1 = Math.floor((offX + W - 1) / 256);
   const ty0 = Math.floor(offY / 256);
   const ty1 = Math.floor((offY + H - 1) / 256);
-  const frag = document.createDocumentFragment();
+  const c0 = Math.floor(tx0 / MAP_CHUNK);
+  const c1 = Math.floor(tx1 / MAP_CHUNK);
+  const r0 = Math.floor(ty0 / MAP_CHUNK);
+  const r1 = Math.floor(ty1 / MAP_CHUNK);
   const exact = [];
+  const fallback = [];
   const usedAnc = {};
-  for (let ty = ty0; ty <= ty1; ty++) {
-    for (let tx = tx0; tx <= tx1; tx++) {
-      if (hasMapTile(z, tx, ty)) { exact.push([tx, ty]); continue; }
-      const anc = mapTileAncestor(z, tx, ty);
+  for (let r = r0; r <= r1; r++) {
+    for (let c = c0; c <= c1; c++) {
+      const cx = c * MAP_CHUNK;
+      const cy = r * MAP_CHUNK;
+      if (hasMapTile(z, cx, cy)) { exact.push([cx, cy]); continue; }
+      const anc = mapTileAncestor(z, cx, cy);
       if (!anc) continue;
-      const key = anc.z + "/" + anc.x + "/" + anc.y;
+      const acx = Math.floor((cx >> anc.k) / MAP_CHUNK) * MAP_CHUNK;
+      const acy = Math.floor((cy >> anc.k) / MAP_CHUNK) * MAP_CHUNK;
+      const key = anc.z + "/" + acx + "/" + acy;
       if (usedAnc[key]) continue;
       usedAnc[key] = true;
-      const scale = Math.pow(2, anc.k);
-      const img = document.createElement("img");
-      img.alt = "";
-      img.draggable = false;
-      img.src = `${MAP_TILE_BASE}/${anc.z}/${anc.x}/${anc.y}.png`;
-      img.style.left = (anc.x * 256 * scale - offX) + "px";
-      img.style.top = (anc.y * 256 * scale - offY) + "px";
-      img.style.width = (256 * scale) + "px";
-      img.style.height = (256 * scale) + "px";
-      img.style.zIndex = "1";
-      frag.appendChild(img);
+      fallback.push({ z: anc.z, cx: acx, cy: acy, k: anc.k });
     }
   }
-  exact.forEach(([tx, ty]) => {
+  const chunkPx = 256 * MAP_CHUNK;
+  const frag = document.createDocumentFragment();
+  fallback.forEach((a) => {
+    const scale = Math.pow(2, a.k);
     const img = document.createElement("img");
     img.alt = "";
     img.draggable = false;
-    img.src = `${MAP_TILE_BASE}/${z}/${tx}/${ty}.png`;
-    img.style.left = (tx * 256 - offX) + "px";
-    img.style.top = (ty * 256 - offY) + "px";
-    img.style.width = "256px";
-    img.style.height = "256px";
+    img.src = mapChunkPath(a.z, a.cx, a.cy);
+    img.style.left = (a.cx * 256 * scale - offX) + "px";
+    img.style.top = (a.cy * 256 * scale - offY) + "px";
+    img.style.width = (chunkPx * scale) + "px";
+    img.style.height = (chunkPx * scale) + "px";
+    img.style.zIndex = "1";
+    frag.appendChild(img);
+  });
+  exact.forEach(([cx, cy]) => {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.draggable = false;
+    img.src = mapChunkPath(z, cx, cy);
+    img.style.left = (cx * 256 - offX) + "px";
+    img.style.top = (cy * 256 - offY) + "px";
+    img.style.width = chunkPx + "px";
+    img.style.height = chunkPx + "px";
     img.style.zIndex = "2";
     frag.appendChild(img);
   });
@@ -2772,7 +2792,7 @@ function renderRouteMap(origin, dest) {
     const key = [z, offX.toFixed(2), offY.toFixed(2), W, H].join("|");
     if (key !== rmLastTileKey) {
       rmLastTileKey = key;
-      drawMapTiles(z, offX, offY, W, H);
+      drawMapChunks(z, offX, offY, W, H);
     }
   }
   routeMapEl.classList.toggle("schematic", schematic);
