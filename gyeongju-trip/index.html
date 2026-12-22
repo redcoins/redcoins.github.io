@@ -95,6 +95,10 @@
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     flex: 0 0 auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--muted);
@@ -1160,15 +1164,15 @@
   </header>
 
   <div class="tabs" id="tabs">
-    <button class="tab active" data-filter="all" data-label="전체">전체 (46)</button>
+    <button class="tab active" data-filter="all" data-label="전체">전체 (48)</button>
     <button class="tab" data-filter="base" data-label="숙소·역">숙소·역 (2)</button>
     <button class="tab" data-filter="d1" data-label="1일차">1일차 (5+숙소·KTX·간식1)</button>
-    <button class="tab" data-filter="d2" data-label="2일차">2일차 (6+숙소·첨성대·간식2)</button>
-    <button class="tab" data-filter="d3" data-label="3일차">3일차 (5+숙소·경주중앙시장·중앙분식·카페2)</button>
+    <button class="tab" data-filter="d2" data-label="2일차">2일차 (8+숙소·첨성대·간식2)</button>
+    <button class="tab" data-filter="d3" data-label="3일차">3일차 (5+숙소·경주중앙시장·중앙분식·경주대게닭강정·황남라면땅·카페2)</button>
     <button class="tab" data-filter="d4" data-label="4일차">4일차 (4+숙소·KTX·황남우엉김밥·소품샵2)</button>
-    <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (12)</button>
+    <button class="tab" data-filter="snack_cafe" data-label="☕ 간식·카페">☕ 간식·카페 (13)</button>
     <button class="tab" data-filter="shop" data-label="🧸 소품샵">🧸 소품샵 (4)</button>
-    <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (25)</button>
+    <button class="tab" data-filter="food" data-label="🍽️ 맛집">🍽️ 맛집 (26)</button>
     <button class="tab" data-filter="local" data-label="🏠 로컬 맛집">🏠 로컬 맛집 (7)</button>
     <button class="tab" data-filter="plan">🕒 시간표</button>
     <button class="tab" data-filter="routes">🗺️ 이동경로</button>
@@ -2144,6 +2148,41 @@ const PLACES = [
     gurl: "https://maps.google.com/?cid=7289541901570394605"
   },
   {
+    id: "daegae-dakgangjeong",
+    day: "d2",
+    extraDays: ["d3"],
+    isFood: true,
+    badge: "2·3일차 간식/야식",
+    badgeCls: "b-d2",
+    time: "월~목 09:30~22:00 / 금~일 09:30~23:00",
+    cat: "닭강정 · 황리단길",
+    name: "경주대게닭강정",
+    addr: "경북 경주시 포석로 1072 (황남동 302-1)",
+    lat: 35.836532, lng: 129.209770,
+    menu: "대게닭강정 컵 8,000 · 소 16,000 · 중 22,000 · 대 29,000원 / 통새우강정 컵 9,000원 / 선물세트 31,000원",
+    hours: "월~목 09:30~22:00 / 금~일 09:30~23:00 (2층 홀·포장 가능, 054-777-2616)",
+    note: "황남우엉김밥(포석로 1074) 바로 옆, 히피몬드 황리단길점 맞은편! 늦게까지 열어 2·3일차 숙소 포장 야식으로 좋아요.",
+    gurl: "https://maps.google.com/?cid=16338068572647300185"
+  },
+  {
+    id: "hwangnam-ramyeonttang",
+    day: "d2",
+    extraDays: ["d3"],
+    isFood: false,
+    isSnack: true,
+    badge: "2·3일차 간식",
+    badgeCls: "b-d2",
+    time: "평일 13:00~21:00 / 주말 12:30~21:00",
+    cat: "황리단길 신상 간식",
+    name: "황남라면땅",
+    addr: "경북 경주시 포석로 1079 (황남동 278-4)",
+    lat: 35.837533, lng: 129.209544,
+    menu: "달콤땅 · 매콤땅 · 치즈땅 6,000원 / 까만땅(김) 7,000원",
+    hours: "평일 13:00~21:00 / 토·일 12:30~21:00 (0507-1442-0429)",
+    note: "황남우엉김밥·대게닭강정 바로 같은 블록(포석로 1079)! 평일 나오는 시간 12:30 / 16:30(재고 소진 시 마감).",
+    gurl: "https://maps.google.com/?cid=18101897646224728201"
+  },
+  {
     id: "cafe-skunkworks",
     day: "cafe",
     isFood: false,
@@ -2435,6 +2474,8 @@ const AUTO_ORIGIN = {
   "jjondeugi": "lulu-store",
   "hwangnam-corn": "lulu-store",
   "hwangnam-ueong-gimbap": "hippimond",
+  "daegae-dakgangjeong": "hwangnam-ueong-gimbap",
+  "hwangnam-ramyeonttang": "daegae-dakgangjeong",
   // 3일차 — 오전 경주중앙시장 → 점심(중앙분식 등) → 오후 황리단길 자유 투어 → (비 대비 선택) HICO·박물관·동궁원·보문뜰·보문호 카페·APEC기념공원
   "jungang-bunsik": "jungang-market",
   "hico-xmas-fair": "jungang-market",
@@ -3349,8 +3390,8 @@ function isDayFilter(f) {
 // 일차별 탭 목록 순서 = 🕒 시간표 동선 순서 (extraDays로 함께 보이는 장소 포함)
 const DAY_ORDER = {
   d1: ["lotteria-ktx", "kimbapnara-terminal", "oppaya-bunsik", "cheomseongdae", "donggung", "sibwonbbang"],
-  d2: ["bulguksa", "cheomseongdae", "miffy-store", "hippimond", "hippimond-hokori", "lulu-store", "jjondeugi", "hwangnam-corn", "hwangnam-ueong-gimbap"],
-  d3: ["jungang-market", "jungang-bunsik", "hico-xmas-fair", "museum-main", "donggungwon", "bomuntteul", "cafe-aden", "cafe-llow", "gyeongju-expo"],
+  d2: ["bulguksa", "cheomseongdae", "miffy-store", "hippimond", "hippimond-hokori", "lulu-store", "jjondeugi", "hwangnam-corn", "hwangnam-ueong-gimbap", "daegae-dakgangjeong", "hwangnam-ramyeonttang"],
+  d3: ["jungang-market", "jungang-bunsik", "hico-xmas-fair", "museum-main", "donggungwon", "bomuntteul", "cafe-aden", "cafe-llow", "gyeongju-expo", "daegae-dakgangjeong", "hwangnam-ramyeonttang"],
   d4: ["cheonmachong", "jungang-market", "miffy-store", "hippimond", "hwangnambbang", "hwangnam-ueong-gimbap", "woljeonggyo"]
 };
 
@@ -3367,7 +3408,7 @@ function getFiltered() {
   if (currentFilter === "food") return PLACES.filter(p => p.isFood);
   if (currentFilter === "local") return PLACES.filter(p => p.isLocal);
   if (currentFilter === "shop") return PLACES.filter(p => p.isShop);
-  if (currentFilter === "snack_cafe") return PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight);
+  if (currentFilter === "snack_cafe") return PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight || p.isSnack);
   if (isDayFilter(currentFilter)) {
     // 일차별 탭에서도 숙소(공통 베이스캠프)를 함께 보여준다.
     // 1일차는 도착지인 신경주역(KTX)을 맨 위(도착 순서), 4일차는 출발지인 신경주역을 맨 아래(마지막 출발)에 둔다.
@@ -3471,7 +3512,7 @@ function renderTabCounts() {
     d2: PLACES.filter(p => p.day === "d2").length,
     d3: PLACES.filter(p => p.day === "d3").length,
     d4: PLACES.filter(p => p.day === "d4").length,
-    snack_cafe: PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight).length,
+    snack_cafe: PLACES.filter(p => p.day === "night" || p.day === "cafe" || p.isNight || p.isSnack).length,
     shop: PLACES.filter(p => p.isShop).length,
     food: PLACES.filter(p => p.isFood).length,
     local: PLACES.filter(p => p.isLocal).length
