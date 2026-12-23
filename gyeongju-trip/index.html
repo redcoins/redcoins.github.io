@@ -85,6 +85,30 @@
     color: var(--muted);
     margin-top: 2px;
   }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .web-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .web-map-link:active { background: var(--accent); color: #fff; }
   .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -752,6 +776,22 @@
     .route-sum { font-size: 11.5px; }
   }
   /* ── 🎒 준비물 ── */
+  .pack-save-note {
+    margin: 0 0 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11.8px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .pack-save-note.warn {
+    border-color: var(--dest);
+    background: var(--dest-soft);
+    color: var(--dest-ink);
+  }
   .pack-summary {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1160,7 +1200,7 @@
 <div class="wrap">
   <header>
     <h1>🍁 경주 가족여행 지도</h1>
-    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 12/22 2~4일차 일정 재배치(날씨 맞춤) · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요 · <b>📍 내 현위치</b>를 누르면 모든 장소 카드에 <b>현위치에서의 거리</b>가 같이 뜨고, <b>📍 현위치발</b>을 누르면 지금 있는 곳부터 다시 계산해요</p>
+    <p>2026.12.23(수)~26(토) · 12월 동절기 영업시간 반영(12/17 확인) · 🎄12/25 동궁원 무료입장 · 12/23 3일차 동선 변경(오전 HICO → 동궁원 → 오후 중앙시장 대축제) · 장소를 누르면 대표메뉴·운영시간·꿀팁이 떠요 · <b class="h-o">🚩 출발</b>(초록)에서 <b class="h-d">🏁 도착</b>(빨강)까지 걸리는 시간·택시비가 바로 계산돼요 · <b>📍 내 현위치</b>를 누르면 모든 장소 카드에 <b>현위치에서의 거리</b>가 같이 뜨고, <b>📍 현위치발</b>을 누르면 지금 있는 곳부터 다시 계산해요</p>
   </header>
 
   <div class="tabs" id="tabs">
@@ -1214,7 +1254,7 @@
   </section>
 
   <section id="planView" style="display:none; padding-bottom: 24px;">
-    <div class="plan-tip">🕒 12/22 날씨 예보에 맞춰 2·3·4일차를 다시 짰어요. 2일차(낮 강수 0%)는 불국사·첨성대 실외 코스 뒤 황리단길 점심·오후 투어, 3일차(성탄절·이슬비 낮 49%)는 오전 경주중앙시장(낮 상설시장) → 점심 → 오후 황리단길 투어, 비가 오면 HICO 크리스마스페어·국립경주박물관 본관·동궁원 식물원만(무료) 중 선택, 4일차(한파·강풍)는 체크아웃 후 짐을 맡기고 마지막 선물·기념품 쇼핑이에요. 이동·쉼 시간은 넉넉히 두고 마감 시간만 피했어요.</div>
+    <div class="plan-tip">🕒 12/23 날씨 예보에 맞춰 2·3·4일차를 정리했어요. 2일차(낮 강수 0%)는 불국사·첨성대 실외 코스 뒤 황리단길 점심·오후 투어, 3일차(성탄절·새벽 이슬비 후 강풍)는 오전 HICO 크리스마스페어 → 보문 점심·동궁원(동궁식물원 무료입장) → 오후 2시~ 경주중앙시장 성탄절 대축제(14:00~17:00) → 숙소 저녁, 4일차(한파·강풍)는 체크아웃 후 짐을 맡기고 마지막 선물·기념품 쇼핑이에요. 이동·쉼 시간은 넉넉히 두고 마감 시간만 피했어요.</div>
     <div style="display: grid; gap: 12px;">
 
       <div class="plan-card">
@@ -1246,14 +1286,18 @@
       </div>
 
       <div class="plan-card">
-        <div class="plan-head"><strong>3일차 · 12/25(금, 성탄절)</strong><span>오전 중앙시장(낮) · 오후 황리단길 · 비 대비 HICO/박물관 선택</span></div>
-        <div class="plan-weather-line"><span class="pwl-icon">🌦️</span><span><b>-4~6°C</b> 이슬비(낮 49%) 후 밤 강풍(20~25km/h) · 작은 우산 챙기기 · 일몰 17:15</span></div>
-        <div class="plan-row"><span class="plan-time">09:00~09:30</span><div class="plan-body"><b>아침 · 출발 준비</b><span class="plan-note">비·한파 대비 작은 우산·핫팩 · 오전엔 시장, 오후엔 황리단길로 가요</span></div></div>
-        <div class="plan-row"><span class="plan-time">10:00~12:30</span><div class="plan-body"><b>경주중앙시장</b> 낮 시장 투어<span class="plan-note">숙소 도보 약 12분 · ⚠️ 북편 아케이드 공사(26.11.23~)로 야시장 운영 중단 · 12/21 성탄절맞이 행복어울림마당 대축제(14:00~17:00·천마상 부근) 공지 참고 · 일반 상가 08:00~20:00</span></div></div>
-        <div class="plan-row"><span class="plan-time">12:40~13:50</span><div class="plan-body"><b>점심</b> — 중앙분식 등 중앙시장 로컬 먹거리 또는 황리단길<span class="plan-note">중앙분식(칼국수·잔치국수·수제비 6,000원~ · 🏠 로컬 맛집 탭) · 황리단길 식당은 🍽️ 맛집 탭 참고 · 중앙시장에서 황리단길 도보 약 18분/택시 5분</span></div></div>
-        <div class="plan-row"><span class="plan-time">14:00~17:30</span><div class="plan-body"><b>황리단길 오후 투어</b> — 아쉬웠던 곳 다시 가기 · 카페 · 소품샵<span class="plan-note">🧸 소품샵 탭(미피스토어·히피몬드·루루상점) · 🍽️ 맛집 탭 · ☕ 간식·카페 탭(스컹크웍스) 참고 · 추우면 카페에서 쉬어가기</span></div></div>
-        <div class="plan-row"><span class="plan-time">비 대비 선택</span><div class="plan-body"><b>HICO 크리스마스페어(실내)</b> / <b>국립경주박물관 본관</b> / <b>동궁원 식물원만(무료)</b> — 버드파크 제외<span class="plan-note">HICO 12/24~27 10:00~20:00(현장 5,000원·사전등록 무료) · 박물관 10:00~18:00(입장 마감 17:30)·무료·12/25 정상 개관 · 동궁원 12/25 동궁식물원만 무료입장 + 2관 공연 10:00~12:00 · 보문호 카페(아덴·엘로우)·APEC기념공원(천년빛트리)도 선택</span></div></div>
-        <div class="plan-row"><span class="plan-time">18:00~</span><div class="plan-body"><b>저녁 · 숙소 복귀</b><span class="plan-note">야시장 공사 중단으로 일반 식당·배달 이용 · 황리단길 식당(🍽️ 맛집 탭) 또는 숙소 근처 배달</span></div></div>
+        <div class="plan-head"><strong>3일차 · 12/25(금, 성탄절)</strong><span>오전 HICO 크리스마스페어 → 보문 점심·동궁원 → 오후 2시~ 중앙시장 대축제</span></div>
+        <div class="plan-weather-line"><span class="pwl-icon">🌦️</span><span><b>-4~6°C</b> 새벽 이슬비 후 강풍(20~25km/h) · 작은 우산 챙기기 · 일몰 17:15</span></div>
+        <div class="plan-row"><span class="plan-time">09:00~09:30</span><div class="plan-body"><b>아침 · 출발 준비</b><span class="plan-note">작은 우산·핫팩·장갑 — 오전은 보문단지 실내(HICO), 오후엔 중앙시장이에요</span></div></div>
+        <div class="plan-row"><span class="plan-time">09:30</span><div class="plan-body"><b>숙소 출발</b> → HICO<span class="plan-note">택시 약 27분(10.3km · 12,000~13,500원) · 10:00 개장에 맞춰 출발</span></div></div>
+        <div class="plan-row"><span class="plan-time">10:00~11:30</span><div class="plan-body"><b>HICO · 2026 경주 크리스마스페어</b><span class="plan-note">보문로 507 1층 제1전시장 · 12/24~27 10:00~20:00 · 현장 5,000원·사전등록 무료 · 수공예·소품·먹거리·포토존·아이 체험(1~1.5시간) · 실내라 비·바람 OK</span></div></div>
+        <div class="plan-row"><span class="plan-time">11:35~11:45</span><div class="plan-body"><b>HICO → 경주 동궁원</b><span class="plan-note">택시 약 10분(4.6km · 7,000~8,000원)</span></div></div>
+        <div class="plan-row"><span class="plan-time">11:45~12:30</span><div class="plan-body"><b>경주 동궁원</b> 🎄 동궁식물원 무료입장<span class="plan-note">12/25 당일 별도 증빙 없이 무료(라원은 유료) · 09:30~19:00(입장 마감 18:00) · 「음악도 꽃이 되나요?」 공연: 동궁원 2관 10:00~12:00(끝자락) / 라원 1관 13:00~15:00 · 실내 식물원 45분</span></div></div>
+        <div class="plan-row"><span class="plan-time">12:35~13:40</span><div class="plan-body"><b>보문 점심</b> — 보문뜰<span class="plan-note">동궁원에서 차 5분(2.0km · 기본요금 4,500원) · 10:20~20:30(브레이크 15:20~17:00) · 한우 떡갈비·갈비탕, 어린이 식기 완비 · 보문호 카페(아덴·엘로우)도 바로 근처</span></div></div>
+        <div class="plan-row"><span class="plan-time">13:45~14:05</span><div class="plan-body"><b>보문뜰 → 경주중앙시장</b><span class="plan-note">택시 약 18분(5.2km · 8,000~9,000원) · 14:00 대축제 시작에 맞춰 도착</span></div></div>
+        <div class="plan-row"><span class="plan-time">14:05~16:40</span><div class="plan-body"><b>경주중앙시장</b> — 성탄절맞이 고향시장 행복어울림마당 대축제<span class="plan-note">12/23~25 14:00~17:00 · 천마상 부근 · 대형 트리 전시 · 시장 내 5만 원 이상 구매 시 경품 뽑기(영수증 지참) · 일반 상가 08:00~20:00 · ⚠️ 북편 아케이드 공사(26.11.23~)로 야시장 운영 중단</span></div></div>
+        <div class="plan-row"><span class="plan-time">16:40~17:00</span><div class="plan-body"><b>중앙시장 → 숙소</b><span class="plan-note">도보 약 12분(0.8km) · 짐 풀고 잠깐 쉬어가기</span></div></div>
+        <div class="plan-row"><span class="plan-time">17:30~</span><div class="plan-body"><b>저녁 · 숙소 근처</b> — 충효닭집 / 중앙분식 / 황리단길 / 배달<span class="plan-note">밤 강풍(20~25km/h)이라 멀리 가지 말고 숙소 도보권 추천 · 포장은 경주대게닭강정·황남라면땅·황남우엉김밥(🍽️·☕ 탭) · 야시장 공사 중단으로 일반 식당·배달 이용</span></div></div>
       </div>
 
       <div class="plan-card">
@@ -1271,13 +1315,13 @@
         <div class="plan-row"><span class="plan-time">19:07</span><div class="plan-body"><b>KTX #064 출발</b> → 21:24 서울<span class="plan-note">18:45까지 신경주역에 도착하면 여유</span></div></div>
       </div>
     </div>
-    <p class="plan-weather-src">🌦️ 날씨 출처: <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather (developer.apple.com/weatherkit/data-source-attribution/)</a> · 미세먼지: <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단 (airkorea.or.kr)</a> · 12/22 11:17 KST 기준</p>
+    <p class="plan-weather-src">🌦️ 날씨 출처: <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather (developer.apple.com/weatherkit/data-source-attribution/)</a> · 미세먼지: <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단 (airkorea.or.kr)</a> · 12/23 KST 기준</p>
   </section>
 
   <section id="routeGallery" style="display:none; padding-bottom: 24px;">
     <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px;">
       <div style="font-size: 16px; font-weight: 800; margin-bottom: 4px;">🗺️ 일차별 예상 이동경로 지도 (4장)</div>
-      <div style="font-size: 13px; color: var(--muted);">지도를 누르면 크게 확대해서 볼 수 있어요. (빨강 1일차 · 파랑 2일차 · 보라 3일차 · 초록 4일차)<br>※ 경로 지도 4장은 12-16 제작 당시 일정 기준이라 12-22 재배치된 2~4일차 순서와 달라요 — 지금 동선은 🕒 시간표를 봐 주세요.</div>
+      <div style="font-size: 13px; color: var(--muted);">지도를 누르면 크게 확대해서 볼 수 있어요. (빨강 1일차 · 파랑 2일차 · 보라 3일차 · 초록 4일차)<br>※ 경로 지도 4장은 12-16 제작 당시 일정 기준이라 12-22~23 재배치된 2~4일차 순서와 달라요 — 지금 동선은 🕒 시간표를 봐 주세요.</div>
     </div>
     <div style="display: grid; gap: 12px;">
       <div class="route-card" onclick="openRouteModal('gyeongju_route_downtown.png', '시내권 이동경로 (1일차·4일차)')" style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer;">
@@ -1300,6 +1344,7 @@
   </section>
 
   <section id="packView" style="display:none; padding-bottom: 24px;">
+    <p class="pack-save-note" id="packSaveNote">💾 피클 미니앱에선 가족과 자동 저장·동기화 / 웹 브라우저에선 이 기기에만 저장 · 보기 전용 링크에선 저장되지 않아요</p>
     <div class="pack-summary">
       <div class="pack-sum-head">
         <strong id="packCount">준비물</strong>
@@ -1307,10 +1352,10 @@
       </div>
       <div class="pack-progress" id="packProgress" role="progressbar" aria-label="준비물 진행률" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="pack-progress-fill" id="packBar"></div></div>
       <div class="pack-weather">
-        <div class="pack-weather-title">🌦️ 경주 날씨 한눈 요약<span>12/22 11:17 기준 · Apple Weather</span></div>
+        <div class="pack-weather-title">🌦️ 경주 날씨 한눈 요약<span>12/23 기준 · Apple Weather</span></div>
         <div class="pw-row"><b>12/23(수)</b><span class="pw-temp">-1~8°C</span><span class="pw-desc">흐림 · 강수 16%(밤 0%) · 미세먼지 보통(경북) <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단</a></span></div>
         <div class="pw-row"><b>12/24(목)</b><span class="pw-temp">1~9°C</span><span class="pw-desc">구름 많음 · 낮 0% / 밤 이슬비 43%</span></div>
-        <div class="pw-row"><b>12/25(금)</b><span class="pw-temp">-4~6°C</span><span class="pw-desc">이슬비(낮 49%) 후 밤 강풍 · 작은 우산 챙기기</span></div>
+        <div class="pw-row"><b>12/25(금)</b><span class="pw-temp">-4~6°C</span><span class="pw-desc">새벽 이슬비 후 강풍(20~25km/h) · 작은 우산 챙기기</span></div>
         <div class="pw-row"><b>12/26(토)</b><span class="pw-temp">-9~-3°C</span><span class="pw-desc">강풍(27km/h) 한파 · 패딩·장갑·핫팩 필수</span></div>
         <div class="pw-src">출처: <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather (developer.apple.com/weatherkit/data-source-attribution/)</a> · 미세먼지: <a class="wx-link" href="https://www.airkorea.or.kr" target="_blank" rel="noopener">AirKorea · 한국환경공단 (airkorea.or.kr)</a></div>
       </div>
@@ -1417,8 +1462,8 @@
         <div class="dw-detail">낮 강수 0% / 밤 이슬비 43% · 일몰 17:14 · 출처 <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
       </div>
       <div class="day-weather" data-day="d3" hidden>
-        <div class="dw-main"><span class="dw-icon">🌦️</span><span class="dw-temp">-4~6°C</span><span class="dw-desc">이슬비(낮 49%) 후 밤 강풍</span><span class="dw-date">12/25(금) 예상 날씨</span></div>
-        <div class="dw-detail">밤 강풍(20~25km/h) · 작은 우산 챙기기 · 일몰 17:15 · 출처 <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
+        <div class="dw-main"><span class="dw-icon">🌦️</span><span class="dw-temp">-4~6°C</span><span class="dw-desc">새벽 이슬비 후 강풍</span><span class="dw-date">12/25(금) 예상 날씨</span></div>
+        <div class="dw-detail">강풍(20~25km/h) · 작은 우산 챙기기 · 일몰 17:15 · 출처 <a class="wx-link" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a></div>
       </div>
       <div class="day-weather" data-day="d4" hidden>
         <div class="dw-main"><span class="dw-icon">🥶</span><span class="dw-temp">-9~-3°C</span><span class="dw-desc">강풍 한파</span><span class="dw-date">12/26(토) 예상 날씨</span></div>
@@ -1686,64 +1731,64 @@ const PLACES = [
     id: "donggungwon",
     day: "d3",
     isFood: false,
-    badge: "3일차 🎄 비 대비 선택",
+    badge: "3일차 🎄 무료입장",
     badgeCls: "b-d3",
-    time: "3일차 비 대비 선택 — 12/25 식물원만 무료입장 + 2관 공연 10:00~12:00",
+    time: "3일차 11:45~12:30 — 12/25 동궁식물원 무료입장 · 2관 공연 10:00~12:00 / 라원 1관 13:00~15:00",
     cat: "실내 식물원 · 보문단지",
     name: "경주 동궁원 (12/25 동궁식물원 무료입장)",
     addr: "경북 경주시 보문로 74-14",
     lat: 35.849873, lng: 129.262870,
     menu: "사계절 온실 2개관(열대·지중해 식물), 야외 정원·연못 · 정상 입장료 어른 5,000·청소년 4,000·어린이 3,000 → 12/25 당일 4인 16,000원 무료",
     hours: "09:30~19:00 (매표·입장 마감 18:00) · 매주 월요일 휴원 · 12/25(금) 정상 개원",
-    note: "🎄 12/25(금) 크리스마스에는 동궁원 누적 방문객 500만 명 기념으로 동궁식물원이 무료입장이에요(12/25 당일 별도 증빙 없이 입장 · 버드파크는 제외(식물원만 무료) · 4인 16,000원 절약). 같은 날 「음악도 꽃이 되나요?」 공연은 동궁원 2관 10:00~12:00 / 라원 1관 13:00~15:00에 열려요(2026-12-21 경주시정뉴스 · 문의 054-779-8729). 3일차는 오전 중앙시장·오후 황리단길이 기본 흐름이고, 비가 와서 실내로 돌릴 때 고르는 선택 코스예요. 숙소에서 택시 약 19분(12,500~14,000원) · 100-1번 버스 46분(4인 5,800원). 12월엔 음악분수 동파방지로 중단.",
+    note: "🎄 12/25(금) 크리스마스에는 동궁원 누적 방문객 500만 명 기념으로 동궁식물원이 무료입장이에요(12/25 당일 별도 증빙 없이 입장 · 라원은 유료 · 4인 16,000원 절약). 같은 날 「음악도 꽃이 되나요?」 공연은 동궁원 2관 10:00~12:00 / 라원 1관 13:00~15:00에 열려요(2026-12-21 경주시정뉴스 · 문의 054-779-8729). 3일차(12/25) 동선은 오전 HICO 크리스마스페어 → 동궁원(11:45~12:35) → 보문뜰 점심이에요. HICO에서 택시 약 10분(4.6km · 7,000~8,000원) · 숙소에서 택시 약 19분(12,500~14,000원) · 100-1번 버스 46분(4인 5,800원). 12월엔 음악분수 동파방지로 중단.",
     gurl: "https://maps.google.com/?cid=8255046204905363488"
   },
   {
     id: "hico-xmas-fair",
     day: "d3",
     isFood: false,
-    badge: "3일차 🎄 비 대비 선택",
+    badge: "3일차 🎄 오전",
     badgeCls: "b-d3",
-    time: "3일차 비 대비 선택(실내) — 12/24(목)~12/27(일) 10:00~20:00",
+    time: "3일차 10:00~11:30 — 12/24(목)~12/27(일) 10:00~20:00",
     cat: "실내 마켓 · 포토존 · 아이 체험",
     name: "경주화백컨벤션센터(HICO) · 2026 경주 크리스마스페어",
     addr: "경북 경주시 보문로 507 (HICO 1층 제1전시장)",
     lat: 35.838386, lng: 129.287985,
     menu: "수공예·소품 부스, 먹거리, 크리스마스 포토존, 어린이 체험",
     hours: "12/24~12/27 10:00~20:00 (현장 5,000원, 사전등록 시 무료)",
-    note: "보문단지 실내 행사라 비·바람 와도 OK! 비 올 때 동궁원·국립경주박물관 본관과 함께 고르는 실내 선택 코스예요. 12/24~12/27 10:00~20:00(현장 5,000원, 사전등록 시 무료) · 동궁원·보문호 바로 옆. 사전등록 공지는 주최 측 인스타 확인.",
+    note: "3일차(12/25) 오전 메인 코스! 보문단지 실내 행사라 비·바람 와도 OK — 12/24~12/27 10:00~20:00(HICO 1층 제1전시장 · 현장 5,000원, 사전등록 시 무료) · 숙소에서 택시 약 27분(10.3km · 12,000~13,500원) · 동궁원까지 택시 약 10분(4.6km). 사전등록 공지는 주최 측 인스타 확인.",
     gurl: "https://map.kakao.com/link/map/HICO%20%EA%B2%BD%EC%A3%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%ED%8E%98%EC%96%B4,35.838386,129.287985"
   },
   {
     id: "bomuntteul",
     day: "d3",
     isFood: true,
-    badge: "3일차 보문단지 점심 대안",
+    badge: "3일차 보문단지 점심",
     badgeCls: "b-d3",
-    time: "3일차 보문단지 코스(비 대비) 선택 점심 — 10:20~20:30 (브레이크 15:20~17:00)",
+    time: "3일차 12:35~13:40 점심 — 10:20~20:30 (브레이크 15:20~17:00)",
     cat: "보문단지 · 떡갈비",
     name: "보문뜰",
     addr: "경북 경주시 경감로 142-3",
     lat: 35.842684, lng: 129.251706,
     menu: "한우 수제 떡갈비 정식, 갈비탕, 한우물회",
     hours: "10:20~20:30 (브레이크 15:20~17:00) · 연중무휴",
-    note: "어린이 식기 완비, 달콤 짭조름한 떡갈비라 아이들 밥도둑! 동궁원·HICO·보문호 카페와 가까워 비가 와서 보문단지 실내 코스로 돌릴 때 점심으로 좋아요. 10:20~20:30 · 브레이크 15:20~17:00 전에 여유롭게 들어가요.",
+    note: "어린이 식기 완비, 달콤 짭조름한 떡갈비라 아이들 밥도둑! 3일차(12/25) 점심 코스 — 동궁원에서 차 5분(2.0km · 기본요금 4,500원), 보문호 카페와도 가까워요. 10:20~20:30 · 브레이크 15:20~17:00 전에 여유롭게 들어가요. 여기서 경주중앙시장까지 택시 약 18분(5.2km · 8,000~9,000원).",
     gurl: "https://maps.google.com/?cid=7344273020391148547"
   },
   {
     id: "museum-main",
     day: "d3",
     isFood: false,
-    badge: "3일차 비 대비 선택",
+    badge: "3일차 여유 선택",
     badgeCls: "b-d3",
-    time: "3일차 비 대비 선택(실내) — 10:00~18:00 (입장 마감 17:30)",
+    time: "3일차 여유 선택(실내) — 10:00~18:00 (입장 마감 17:30)",
     cat: "실내 전시 · 무료",
     name: "국립경주박물관 본관 (어린이박물관 휴관 대체)",
     addr: "경북 경주시 일정로 186",
     lat: 35.829396, lng: 129.227906,
     menu: "신라역사관·신라미술관·월지관 상설전시 (금관·천마도·석굴암 모형)",
     hours: "매일 10:00~18:00 (입장 마감 17:30) · 무료 · 12/25(금) 성탄절 정상 개관 (휴관은 1/1·설·추석)",
-    note: "어린이박물관은 리모델링으로 임시휴관(2025.7.1~재개관 미정)이라 같은 자리 본관 상설전시로 대체했어요. 비 오는 날 오후에 고르는 무료 실내 코스 — 12/25(금) 성탄절 정상 개관. HICO에서 택시 약 17분(9,500원) · 숙소에서 오면 택시 약 9분(6,500~7,500원) · 버스 약 41분.",
+    note: "어린이박물관은 리모델링으로 임시휴관(2025.7.1~재개관 미정)이라 같은 자리 본관 상설전시로 대체했어요. 3일차에 시간이 남으면 고르는 무료 실내 코스 — 12/25(금) 성탄절 정상 개관. HICO에서 택시 약 17분(9,500원) · 숙소에서 오면 택시 약 9분(6,500~7,500원) · 버스 약 41분.",
     gurl: "https://maps.google.com/?cid=1053510864263503959"
   },
   {
@@ -1752,14 +1797,14 @@ const PLACES = [
     isFood: false,
     badge: "3일차 선택",
     badgeCls: "b-d3",
-    time: "3일차 비 대비 선택 (비 덜 올 때) — 보문단지에서",
+    time: "3일차 보문단지 자유 선택 — 천년빛트리·전망대",
     cat: "전망대 · 미디어아트",
     name: "경주APEC기념공원 (구 경주엑스포대공원)",
     addr: "경북 경주시 경감로 614",
     lat: 35.832000, lng: 129.289586,
     menu: "82m 경주타워 전망대, 빛의 미디어아트, 솔거미술관 연못 창문 포토존",
     hours: "10:00~18:00 (10~12월) · 연중무휴 · 통합권 필요",
-    note: "🎄 12/6 점등한 대형 트리 '천년빛트리'와 일루미네이션·겨울 포토존을 연말까지 운영해요(해 지면 조명, 12/25 일몰은 17:15). 18:00 폐장이라 트리는 17시대에 보고 나오세요. 야간 '루미나이트'는 별도(일몰 후~22시, 개인 6,000원). HICO에서 도보 약 12분 거리라 비가 덜 올 때 오후에 골라서 들르는 선택 코스예요.",
+    note: "🎄 12/6 점등한 대형 트리 '천년빛트리'와 일루미네이션·겨울 포토존을 연말까지 운영해요(해 지면 조명, 12/25 일몰은 17:15). 18:00 폐장이라 트리는 17시대에 보고 나오세요. 야간 '루미나이트'는 별도(일몰 후~22시, 개인 6,000원). HICO에서 도보 약 12분 거리라 3일차 보문단지 동선에서 여유 있으면 들르는 선택 코스예요.",
     gurl: "https://maps.google.com/?cid=15773598834460617579"
   },
   {
@@ -1785,14 +1830,14 @@ const PLACES = [
     isFood: true,
     badge: "3·4일차",
     badgeCls: "b-d3",
-    time: "3일차 10:00~12:30 낮 시장 투어 · 4일차 12:15~13:30 점심·먹거리·기념품",
+    time: "3일차 14:05~16:40 대축제·낮 시장 · 4일차 12:15~13:30 점심·먹거리·기념품",
     cat: "전통시장 · 낮 구경",
     name: "경주중앙시장",
     addr: "경북 경주시 금성로 295",
     lat: 35.844036, lng: 129.206390,
     menu: "낮 시장 먹거리·간식·기념품 구경",
     hours: "일반 상가 08:00~20:00 (점포별 상이) / 야시장은 북편 아케이드 공사(26.11.23~)로 중단",
-    note: "⚠️ 2026-11-23부터 북편 아케이드 막구조 교체공사로 야시장 운영 중단! 낮 상설시장(08:00~20:00)만 이용하세요. 3일차(12/25 성탄절) 오전 10:00~12:30 낮 시장 투어 — 숙소 도보 12분. 12/21 공지된 '2026 성탄절맞이 고향시장 행복어울림마당 대축제'(12/23~12/25 14:00~17:00 · 중앙시장 천마상 부근 · 대형트리 전시 · 시장 내 5만원 이상 구매 시 경품 뽑기, 중앙시장통합이용권 5천원 포함 · 영수증 지참)도 참고하세요. 4일차(12/26) 12:15~13:30에는 체크아웃 후 프런트에 캐리어를 맡기고 점심·기념품 쇼핑 코스로 다시 들러요.",
+    note: "⚠️ 2026-11-23부터 북편 아케이드 막구조 교체공사로 야시장 운영 중단! 낮 상설시장(08:00~20:00)만 이용하세요. 3일차(12/25 성탄절) 오후 14:05~16:40에는 '2026 성탄절맞이 고향시장 행복어울림마당 대축제'(12/23~12/25 14:00~17:00 · 중앙시장 천마상 부근 · 대형트리 전시 · 시장 내 5만원 이상 구매 시 경품 뽑기, 중앙시장통합이용권 5천원 포함 · 영수증 지참)에 맞춰 방문 — 보문뜰에서 택시 약 18분(5.2km) · 숙소 도보 12분. 4일차(12/26) 12:15~13:30에는 체크아웃 후 프런트에 캐리어를 맡기고 점심·기념품 쇼핑 코스로 다시 들러요.",
     gurl: "https://maps.google.com/?cid=9745084350571964320"
   },
   {
@@ -2012,14 +2057,14 @@ const PLACES = [
     isLocal: true,
     badge: "로컬 맛집",
     badgeCls: "b-food",
-    time: "3일차 12:40~13:50 점심 · 4일차 12:15~13:30",
+    time: "4일차 12:15~13:30 점심 · 3일차 저녁 대안",
     cat: "중앙시장 · 칼국수·잔치국수",
     name: "중앙분식 (백반기행)",
     addr: "경북 경주시 금성로 295 (경주중앙시장 내)",
     lat: 35.844035, lng: 129.206319,
     menu: "잔치국수·칼국수·칼제비·수제비 각 6,000원, 찹쌀수제비 7,000원",
     hours: "시장 일반 상가 08:00~20:00 (점포별 변동 · 방문 전 확인)",
-    note: "허영만의 백반기행 출연 로컬 노포! 숙소(노서동)에서 도보 12분(0.8km)이고 3일차(12/25) 중앙시장 낮 투어(10:00~12:30) 뒤 12:40~13:50 점심, 4일차(12/26) 12:15~13:30 점심 코스로 들르기 딱 좋아요. 아이들 잔치국수 + 어른 칼국수·칼제비 조합 추천.",
+    note: "허영만의 백반기행 출연 로컬 노포! 숙소(노서동)에서 도보 12분(0.8km)이고 3일차(12/25) 중앙시장 대축제(14:00~17:00) 뒤 이른 저녁 대안(일반 상가 20:00 마감), 4일차(12/26) 12:15~13:30 점심 코스로 들르기 딱 좋아요. 아이들 잔치국수 + 어른 칼국수·칼제비 조합 추천.",
     gurl: "http://place.map.kakao.com/10773097"
   },
   {
@@ -2205,14 +2250,14 @@ const PLACES = [
     isFood: false,
     badge: "보문호 뷰",
     badgeCls: "b-d3",
-    time: "3일차 비 대비 자유 선택 — 보문호 휴식(택1)",
+    time: "3일차 보문단지 자유 선택 — 보문호 휴식(택1)",
     cat: "호수뷰 · 대형 카페",
     name: "엘로우 (LLOW)",
     addr: "경북 경주시 경감로 375-16",
     lat: 35.845166, lng: 129.271752,
     menu: "시그니처 라떼·크로플·베이커리",
     hours: "매일 10:00~22:00",
-    note: "보문호 바로 앞 통유리 호수뷰! HICO·보문뜰에서 가까워 비 오는 날 보문단지 실내 코스로 돌릴 때 앉아 쉬기 좋아요.",
+    note: "보문호 바로 앞 통유리 호수뷰! HICO·보문뜰·동궁원에서 가까워 3일차 보문단지 동선에서 앉아 쉬기 좋아요.",
     gurl: "https://maps.google.com/?cid=16041204961426740384"
   },
   {
@@ -2222,14 +2267,14 @@ const PLACES = [
     isFood: false,
     badge: "보문호 한옥",
     badgeCls: "b-d3",
-    time: "3일차 비 대비 자유 선택 — 보문호 휴식(택1)",
+    time: "3일차 보문단지 자유 선택 — 보문호 휴식(택1)",
     cat: "한옥 · 베이커리 카페",
     name: "아덴 보문호수점",
     addr: "경북 경주시 한국관광1번로 34",
     lat: 35.843133, lng: 129.283677,
     menu: "경주빵·소금빵·커피·아이스크림",
     hours: "매일 10:00~22:00",
-    note: "한옥 지붕과 보문호 정원이 예뻐서 가족 사진 남기기 좋고 빵 종류도 많아요. HICO·보문뜰에서 가까워 비 오는 날 보문단지 실내 코스로 돌릴 때 쉬어가기 좋아요.",
+    note: "한옥 지붕과 보문호 정원이 예뻐서 가족 사진 남기기 좋고 빵 종류도 많아요. HICO·보문뜰에서 가까워 3일차 보문단지 동선에서 쉬어가기 좋아요.",
     gurl: "https://maps.google.com/?cid=13050571240838404045"
   },
   {
@@ -2338,6 +2383,11 @@ const ROUTE_OVERRIDES = {
     fare: "택시 약 12,000~13,500원 · 버스 4인 4,400원",
     short: "차 20분 · 택시 1.2~1.35만원"
   },
+  "hico-xmas-fair": {
+    dist: "10.3km (차량 약 27분 · 12/23 09:30 출발 TMAP 예측)",
+    fare: "택시 약 12,000~13,500원",
+    short: "차 27분 · 택시 1.2~1.35만원"
+  },
   "bomuntteul": {
     dist: "6.1km (차량 약 14분)",
     fare: "택시 약 8,000~9,500원 · 버스 4인 4,400원",
@@ -2436,6 +2486,31 @@ const SEGMENT_PAIRS = [
     dist: "택시 약 25분 (불국사권에서 시내로)",
     fare: "약 15,000~17,000원",
     short: "택시 25분 · 1.5~1.7만원"
+  }],
+  ["hico-xmas-fair", "donggungwon", {
+    dist: "차량 4.6km (약 10분)",
+    fare: "택시 약 7,000~8,000원",
+    short: "차 10분 · 택시 7~8천원"
+  }],
+  ["donggungwon", "bomuntteul", {
+    dist: "차량 2.0km (약 5분)",
+    fare: "택시 기본요금 4,500원",
+    short: "차 5분 · 택시 4,500원"
+  }],
+  ["bomuntteul", "jungang-market", {
+    dist: "차량 5.2km (약 18분)",
+    fare: "택시 약 8,000~9,000원",
+    short: "차 18분 · 택시 8~9천원"
+  }],
+  ["donggungwon", "jungang-market", {
+    dist: "차량 6.5km (약 21분)",
+    fare: "택시 약 9,000~10,000원",
+    short: "차 21분 · 택시 9~10천원"
+  }],
+  ["hico-xmas-fair", "jungang-market", {
+    dist: "차량 10.2km (약 29분)",
+    fare: "택시 약 13,000~14,500원",
+    short: "차 29분 · 택시 1.3~1.45만원"
   }]
 ];
 
@@ -2476,15 +2551,15 @@ const AUTO_ORIGIN = {
   "hwangnam-ueong-gimbap": "hippimond",
   "daegae-dakgangjeong": "hwangnam-ueong-gimbap",
   "hwangnam-ramyeonttang": "daegae-dakgangjeong",
-  // 3일차 — 오전 경주중앙시장 → 점심(중앙분식 등) → 오후 황리단길 자유 투어 → (비 대비 선택) HICO·박물관·동궁원·보문뜰·보문호 카페·APEC기념공원
+  // 3일차 — 오전 HICO → 동궁원 → 보문뜰 점심 → 오후 2시~ 경주중앙시장 대축제 → (여유 선택) 박물관·보문호 카페·APEC기념공원·간식
+  "hico-xmas-fair": HOTEL_ID,
+  "donggungwon": "hico-xmas-fair",
+  "bomuntteul": "donggungwon",
   "jungang-bunsik": "jungang-market",
-  "hico-xmas-fair": "jungang-market",
   "museum-main": "jungang-market",
-  "donggungwon": "jungang-market",
-  "bomuntteul": "jungang-market",
-  "cafe-aden": "jungang-market",
-  "cafe-llow": "jungang-market",
-  "gyeongju-expo": "jungang-market",
+  "cafe-aden": "hico-xmas-fair",
+  "cafe-llow": "donggungwon",
+  "gyeongju-expo": "hico-xmas-fair",
   // 4일차 — (선택) 천마총 → 중앙시장 → 황리단길 소품샵 → 황남빵 → (선택) 월정교
   "cheonmachong": HOTEL_ID,
   "jungang-market": "cheonmachong",
@@ -2584,7 +2659,7 @@ function originPin(id) {
 // 같은 장소가 이틀에 걸쳐 보일 때(첨성대 1일차 밤·2일차 낮, 4일차 소품샵·월정교) 그날 동선의 직전 코스.
 const AUTO_ORIGIN_BY_DAY = {
   d2: { "cheomseongdae": "bulguksa" },
-  d3: { "jungang-market": HOTEL_ID },
+  d3: { "jungang-market": "bomuntteul" },
   d4: { "miffy-store": "jungang-market", "hwangnambbang": "hippimond", "hwangnam-ueong-gimbap": "hwangnambbang", "woljeonggyo": "hwangnambbang" }
 };
 
@@ -3391,7 +3466,7 @@ function isDayFilter(f) {
 const DAY_ORDER = {
   d1: ["lotteria-ktx", "kimbapnara-terminal", "oppaya-bunsik", "cheomseongdae", "donggung", "sibwonbbang"],
   d2: ["bulguksa", "cheomseongdae", "miffy-store", "hippimond", "hippimond-hokori", "lulu-store", "jjondeugi", "hwangnam-corn", "hwangnam-ueong-gimbap", "daegae-dakgangjeong", "hwangnam-ramyeonttang"],
-  d3: ["jungang-market", "jungang-bunsik", "hico-xmas-fair", "museum-main", "donggungwon", "bomuntteul", "cafe-aden", "cafe-llow", "gyeongju-expo", "daegae-dakgangjeong", "hwangnam-ramyeonttang"],
+  d3: ["hico-xmas-fair", "donggungwon", "bomuntteul", "jungang-market", "jungang-bunsik", "cafe-aden", "cafe-llow", "museum-main", "gyeongju-expo", "daegae-dakgangjeong", "hwangnam-ramyeonttang"],
   d4: ["cheonmachong", "jungang-market", "miffy-store", "hippimond", "hwangnambbang", "hwangnam-ueong-gimbap", "woljeonggyo"]
 };
 
@@ -3557,11 +3632,11 @@ const PACK_CATS = [
 ];
 
 const PACK_ITEMS = [
-  { key: "pack_pad", cat: "weather", name: "두꺼운 패딩·롱패딩", note: "4명 — 26일 -9~-4°C 강풍 대비" },
+  { key: "pack_pad", cat: "weather", name: "두꺼운 패딩·롱패딩", note: "4명 — 26일 -9~-3°C 강풍(27km/h) 대비" },
   { key: "pack_scarf", cat: "weather", name: "목도리·장갑·비니/귀마개", note: "25~26일 바람 강함" },
   { key: "pack_hotpack", cat: "weather", name: "핫팩 넉넉히", note: "야간 첨성대·동궁과 월지 & 26일 한파용" },
   { key: "pack_inner", cat: "weather", name: "내복·히트텍 & 기모 양말", note: "" },
-  { key: "pack_umbrella", cat: "weather", name: "접이식 작은 우산 1~2개", note: "25일 이슬비(낮 49%) 대비" },
+  { key: "pack_umbrella", cat: "weather", name: "접이식 작은 우산 1~2개", note: "25일 새벽 이슬비·강풍(20~25km/h) 대비" },
   { key: "pack_shoes", cat: "weather", name: "편한 운동화", note: "많이 걷는 일정 · 발꿈치 쿠션 확인" },
   { key: "pack_clothes", cat: "weather", name: "여벌 옷·잠옷·속옷", note: "3박 4일치 + 아이들 여벌" },
 
@@ -3603,11 +3678,23 @@ const packProgressEl = document.getElementById("packProgress");
 const packAddInput = document.getElementById("packAddInput");
 const packAddBtn = document.getElementById("packAddBtn");
 
+const PACK_SAVE_NOTE_DEFAULT = "💾 피클 미니앱에선 가족과 자동 저장·동기화 / 웹 브라우저에선 이 기기에만 저장 · 보기 전용 링크에선 저장되지 않아요";
+const PACK_SAVE_NOTE_WARN = "⚠️ 이 화면에선 체크가 저장되지 않아요 — 피클 미니앱에서 체크해 주세요";
+const packSaveNoteEl = document.getElementById("packSaveNote");
+let packSaveFailed = false;
 function packGet(key) {
   try { return localStorage.getItem(key); } catch (e) { return null; }
 }
 function packSet(key, val) {
-  try { localStorage.setItem(key, val); } catch (e) {}
+  try {
+    localStorage.setItem(key, val);
+    packSaveFailed = localStorage.getItem(key) !== val;
+  } catch (e) { packSaveFailed = true; }
+  if (packSaveNoteEl) {
+    packSaveNoteEl.textContent = packSaveFailed ? PACK_SAVE_NOTE_WARN : PACK_SAVE_NOTE_DEFAULT;
+    packSaveNoteEl.classList.toggle("warn", packSaveFailed);
+  }
+  return !packSaveFailed;
 }
 function packRemove(key) {
   try { localStorage.removeItem(key); } catch (e) {}
@@ -3778,6 +3865,19 @@ packAddInput.addEventListener("keydown", (e) => {
 
 loadPackCustom();
 packRender();
+
+// 저장값이 페이지 첫 렌더 뒤에 들어오거나(앱 동기화 지연) 다른 기기·화면에서 바뀌면 다시 읽어 체크 표시를 맞춘다.
+// 읽기만 하고 쓰지 않는다.
+function packRefreshFromStorage() {
+  loadPackCustom();
+  packRender();
+}
+window.addEventListener("pageshow", packRefreshFromStorage);
+window.addEventListener("focus", packRefreshFromStorage);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) packRefreshFromStorage(); });
+window.addEventListener("storage", packRefreshFromStorage);
+setTimeout(packRefreshFromStorage, 300);
+setTimeout(packRefreshFromStorage, 1200);
 
 renderTabCounts();
 restoreMyLocCache();
