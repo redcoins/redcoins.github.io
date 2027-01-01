@@ -664,7 +664,7 @@
         title: p.name,
         alt: p.name,
         keyboard: true,
-        zIndexOffset: p.id === "base" ? 500 : 0
+        zIndexOffset: p.id === "base" ? -1000 : 0
       });
       m.bindPopup(popupHtml(p), { autoPan: false, closeButton: true, maxWidth: 250, offset: [0, -4], className: "hd-popup" });
       if (p.id !== "base") {
