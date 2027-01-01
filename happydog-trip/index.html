@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>행복하개 주변 지도</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F6;
+    --text: #111214;
+    --quiet: #5F656E;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #16794A;
+    --green-soft: #E6F4EC;
+    --amber: #A15C07;
+    --amber-soft: #FEF3E2;
+    --blue: #1D5FA7;
+    --blue-soft: #EAF2FC;
+    --rose: #B4234E;
+    --rose-soft: #FDECEF;
+    --purple: #6441A5;
+    --purple-soft: #F1ECF9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #5AD193;
+      --green-soft: rgba(90, 209, 147, 0.16);
+      --amber: #F5B85A;
+      --amber-soft: rgba(245, 184, 90, 0.16);
+      --blue: #6EA8FE;
+      --blue-soft: rgba(110, 168, 254, 0.16);
+      --rose: #F881A5;
+      --rose-soft: rgba(248, 129, 165, 0.16);
+      --purple: #B89EF2;
+      --purple-soft: rgba(184, 158, 242, 0.16);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header */
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .top h1 {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .top p {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 3px;
+  }
+  .gps-btn {
+    flex-shrink: 0;
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .gps-btn:active { transform: scale(0.96); }
+  .gps-btn.on {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Layout grid on wide screens */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 780px) {
+    .layout {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .map-col {
+      position: sticky;
+      top: 14px;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  /* Map panel */
+  .map-box {
+    width: 100%;
+    height: 230px;
+    background: var(--fill);
+  }
+  @media (min-width: 780px) {
+    .map-box { height: 320px; }
+  }
+  .map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .sel-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sel-name {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .sel-drive {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .tag.cat-food { background: var(--rose-soft); color: var(--rose); }
+  .tag.cat-cafe { background: var(--amber-soft); color: var(--amber); }
+  .tag.cat-mart { background: var(--blue-soft); color: var(--blue); }
+  .tag.cat-care { background: var(--purple-soft); color: var(--purple); }
+  .tag.cat-spot { background: var(--green-soft); color: var(--green); }
+  .tag.pet { background: var(--green-soft); color: var(--green); }
+  .sel-info {
+    font-size: 13.5px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  .sel-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .btn-main, .btn-sub {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn-main:active, .btn-sub:active { transform: scale(0.97); }
+  .btn-main {
+    flex: 1 1 auto;
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .btn-sub {
+    background: var(--fill);
+    color: var(--text);
+  }
+
+  /* Summary strip */
+  .summary {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .sum-row span:first-child { color: var(--quiet); }
+  .sum-row strong { font-weight: 700; text-align: right; }
+
+  /* Tabs & Filter */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .sub-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pet-toggle {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .pet-toggle:active { transform: scale(0.96); }
+  .pet-toggle.active {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .count-note {
+    font-size: 12.5px;
+    color: var(--quiet);
+  }
+
+  /* Place list */
+  .list-card {
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    min-height: 60px;
+    transition: background 120ms ease-out, transform 120ms ease-out;
+  }
+  .row:active { transform: scale(0.985); }
+  .row.selected {
+    background: var(--fill);
+  }
+  .row-check {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: -6px 0 -6px -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 120ms ease-out, border-color 120ms ease-out;
+  }
+  .row-check[aria-pressed="true"] .box {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .box svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--on-key);
+    stroke-width: 2.6;
+    fill: none;
+    opacity: 0;
+  }
+  .row-check[aria-pressed="true"] .box svg {
+    opacity: 1;
+  }
+  .row-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .row-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .dot.food { background: var(--rose); }
+  .dot.cafe { background: var(--amber); }
+  .dot.mart { background: var(--blue); }
+  .dot.care { background: var(--purple); }
+  .dot.spot { background: var(--green); }
+  .dot.base { background: var(--text); }
+  .row-name {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .row-sub {
+    font-size: 12.5px;
+    color: var(--quiet);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-right {
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .row-time {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .row-dist {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 1px;
+  }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--quiet);
+    padding: 0 4px;
+    line-height: 1.5;
+  }
+  .empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>행복하개 주변 지도</h1>
+      <p>연천 미산면 노아로 670-84 기준 · 2/11(목)~12(금)</p>
+    </div>
+    <button id="gpsBtn" class="gps-btn" type="button">내 위치</button>
+  </div>
+
+  <div class="layout">
+    <div class="map-col" style="display:flex;flex-direction:column;gap:12px;">
+      <section class="card">
+        <div class="map-box">
+          <iframe id="mapFrame" title="선택 장소 지도" src="https://maps.google.com/maps?q=38.018185,126.963119&z=14&output=embed"></iframe>
+        </div>
+        <div class="sel-body">
+          <div class="sel-head">
+            <div id="selName" class="sel-name">행복하개 애견 펜션 1호점</div>
+            <div id="selDrive" class="sel-drive">숙소 기준점</div>
+          </div>
+          <div id="selMeta" class="sel-meta"></div>
+          <div id="selInfo" class="sel-info"></div>
+          <div class="sel-actions">
+            <a id="selLink" class="btn-main" href="https://m.place.naver.com/accommodation/1438346533/home?businessCategory=pension" target="_blank" rel="noopener">지도·상세 열기</a>
+            <a id="selTel" class="btn-sub" style="display:none;">전화</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card summary">
+        <div class="sum-row"><span>2/11~12 예상 총액 (9명·반려견 1)</span><strong>364,000원</strong></div>
+        <div class="sum-row"><span>숙박 299,000 + 바베큐 55,000 + 견 10,000</span><strong>불멍 +20,000</strong></div>
+        <div class="sum-row"><span>장보기 추천</span><strong>임진농협 하나로마트 (16분)</strong></div>
+      </section>
+    </div>
+
+    <div class="list-col" style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+      <div class="controls">
+        <div id="tabs" class="tabs" role="tablist" aria-label="분류">
+          <button class="chip active" data-cat="all" type="button">전체</button>
+          <button class="chip" data-cat="food" type="button">식당</button>
+          <button class="chip" data-cat="cafe" type="button">카페</button>
+          <button class="chip" data-cat="mart" type="button">편의·마트</button>
+          <button class="chip" data-cat="care" type="button">주유·의료</button>
+          <button class="chip" data-cat="spot" type="button">가볼 곳</button>
+          <button class="chip" data-cat="saved" type="button">찜한 곳</button>
+        </div>
+        <div class="sub-filters">
+          <button id="petToggle" class="pet-toggle" type="button">애견동반 확인만</button>
+          <span id="countNote" class="count-note"></span>
+        </div>
+      </div>
+
+      <section id="listCard" class="card list-card" aria-live="polite"></section>
+
+      <p class="footnote">
+        차량 시간·거리는 TMAP 실시간 기준(2027-01-01 22:42 조회).<br>
+        체크박스로 가족이 들를 곳을 찜하면 기기에 자동 저장돼요. 애견동반 여부·영업시간은 방문 전 전화 확인을 권해요.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const BASE = {
+    id: "base",
+    cat: "base",
+    catLabel: "숙소",
+    name: "행복하개 애견 펜션 1호점",
+    addr: "경기 연천군 미산면 노아로 670-84",
+    lat: 38.018185,
+    lon: 126.963119,
+    zoom: 14,
+    min: 0,
+    km: 0,
+    pet: true,
+    petNote: "독채 · 침실 3 · 욕실 2",
+    rating: "4.98 (네이버 145)",
+    hours: "기준 2인 / 최대 10인",
+    note: "중곡역 약 77분 · 응암역 약 68분. 힐링위드독 바로 옆집이에요.",
+    tel: "",
+    url: "https://m.place.naver.com/accommodation/1438346533/home?businessCategory=pension"
+  };
+
+  const PLACES = [
+    { id: "amiwon", cat: "cafe", catLabel: "카페", name: "아미원", addr: "경기 연천군 미산면 숭의전로 337", lat: 38.023292, lon: 126.968492, zoom: 15, min: 3, km: 1.4, pet: true, petNote: "애견동반 가능(잔디마당)", rating: "구글 3.9 (49)", hours: "방문 전 확인", note: "한옥 감성 대형 베이커리 카페. 소금빵·디저트 언급이 많고 아이들과 가기 좋아요.", tel: "", url: "https://maps.google.com/?cid=6826480184404291278&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "cu-sung", cat: "mart", catLabel: "편의·마트", name: "CU 연천숭의전지점", addr: "경기 연천군 미산면 숭의전로 379", lat: 38.024606, lon: 126.972539, zoom: 15, min: 3, km: 1.8, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "숙소에서 가장 가까운 편의점. 급한 간식·얼음·생수 사기 딱 좋아요.", tel: "", url: "https://place.map.kakao.com/691248709" },
+    { id: "sunguijeon", cat: "spot", catLabel: "가볼 곳", name: "숭의전", addr: "경기 연천군 미산면 숭의전로 382-27", lat: 38.023717, lon: 126.973072, zoom: 15, min: 3, km: 1.9, pet: false, petNote: "", rating: "구글 4.2 (507)", hours: "방문 전 확인", note: "고려 왕조를 기리는 유적지. 숙소에서 차 3분이라 체크아웃 후 가볍게 산책하기 좋아요.", tel: "031-835-8428", url: "https://place.map.kakao.com/7963099" },
+    { id: "goryeo-garden", cat: "food", catLabel: "식당", name: "고려가든", addr: "경기 연천군 미산면 숭의전로 381", lat: 38.024679, lon: 126.972821, zoom: 15, min: 3, km: 1.9, pet: true, petNote: "야외공간 동반 가능(사전 문의)", rating: "구글 3.9 (9)", hours: "방문 전 확인", note: "숭의전 바로 앞 한식당. 리드줄 착용·실내/대형견 가능 여부는 방문 전 전화 문의.", tel: "031-835-5464", url: "https://place.map.kakao.com/10168350" },
+    { id: "contour373", cat: "cafe", catLabel: "카페", name: "컨투어373", addr: "경기 연천군 미산면 어삼로 373", lat: 38.016560, lon: 126.975251, zoom: 15, min: 7, km: 4.6, pet: false, petNote: "", rating: "구글 4.5 (11)", hours: "10:00~19:00 (화 휴무)", note: "조용한 분위기 카페. 숙소에서 동쪽으로 7분 거리.", tel: "010-2516-1545", url: "https://maps.google.com/?cid=17392920211208430110&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "dangposeong", cat: "spot", catLabel: "가볼 곳", name: "연천 당포성", addr: "경기 연천군 미산면 동이리 780", lat: 38.023056, lon: 126.985833, zoom: 15, min: 7, km: 4.1, pet: false, petNote: "", rating: "구글 4.3 (473)", hours: "24시간 개방", note: "임진강 절벽 위 고구려 성터. 탁 트인 풍경과 사진 명소.", tel: "031-839-2144", url: "https://maps.google.com/?cid=14550237673020681786&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "sejamae", cat: "food", catLabel: "식당", name: "세자매생선구이", addr: "경기 연천군 미산면 청정로 735-1", lat: 38.037932, lon: 126.934635, zoom: 15, min: 8, km: 4.4, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "아이들과 먹기 무난한 생선구이 백반집.", tel: "031-833-1237", url: "https://place.map.kakao.com/1732059092" },
+    { id: "amihanwoo", cat: "food", catLabel: "식당", name: "아미한우촌", addr: "경기 연천군 미산면 아미리", lat: 38.036373, lon: 126.933490, zoom: 15, min: 8, km: 4.5, pet: false, petNote: "", rating: "구글 3.9 (43)", hours: "11:00~20:30", note: "고기 메뉴·한식. 저녁 8시 반까지 영업.", tel: "031-835-2199", url: "https://maps.google.com/?cid=7359369745025928595&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "songrimwon", cat: "food", catLabel: "식당", name: "송림원", addr: "경기 연천군 미산면 청정로 1043", lat: 38.037962, lon: 126.964830, zoom: 15, min: 9, km: 6.0, pet: true, petNote: "반려견 동반 가능", rating: "구글 4.5 (62)", hours: "10:00~20:00", note: "오리모듬·오리훈제(약 6만 원/3~4인). 단체·예약·유아 놀이방·주차 가능!", tel: "031-835-8813", url: "https://maps.google.com/?cid=10856737083466935862&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "mihak", cat: "cafe", catLabel: "카페", name: "미학커피", addr: "경기 연천군 미산면 청정로755번길 104", lat: 38.043084, lon: 126.936156, zoom: 15, min: 9, km: 4.6, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "아미리 쪽 커피 전문점. 세자매생선구이·아미한우촌과 가까워요.", tel: "031-833-1778", url: "https://place.map.kakao.com/1988265604" },
+    { id: "emart24-misan", cat: "mart", catLabel: "편의·마트", name: "이마트24 연천미산점", addr: "경기 연천군 미산면 왕산로 2", lat: 38.047433, lon: 126.992913, zoom: 15, min: 12, km: 7.0, pet: false, petNote: "", rating: "구글 4.0 (1)", hours: "방문 전 확인", note: "미산면 북쪽 방향 편의점.", tel: "", url: "https://maps.google.com/?cid=5500835065804282685&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "komil", cat: "cafe", catLabel: "카페", name: "코밀카페", addr: "경기 연천군 미산면 청정로1707번길 2", lat: 38.051911, lon: 127.010527, zoom: 15, min: 12, km: 7.3, pet: false, petNote: "", rating: "구글 4.3 (76)", hours: "10:00~22:00 (일 휴무)", note: "밤 10시까지 열어 늦게까지 들르기 좋은 카페.", tel: "031-833-0527", url: "https://place.map.kakao.com/537649539" },
+    { id: "oil-baekhak", cat: "care", catLabel: "주유·의료", name: "전곡농협 백학주유소", addr: "경기 연천군 백학면 청정로 516-1", lat: 38.027871, lon: 126.916979, zoom: 15, min: 12, km: 6.6, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "서쪽 방향 가장 가까운 농협주유소.", tel: "031-832-5153", url: "https://place.map.kakao.com/631446832" },
+    { id: "7eleven-ujeong", cat: "mart", catLabel: "편의·마트", name: "세븐일레븐 연천우정리점", addr: "경기 연천군 미산면 우정리 401-5", lat: 38.054763, lon: 127.011921, zoom: 15, min: 13, km: 7.7, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "우정리 삼거리 방향 편의점.", tel: "", url: "https://maps.google.com/?cid=277979665732497905&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "basalt8", cat: "cafe", catLabel: "카페", name: "바잘트8카페", addr: "경기 연천군 미산면 마동로196번길 226-23", lat: 38.019027, lon: 127.014201, zoom: 15, min: 14, km: 6.8, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "동이리 주상절리 바로 옆 디저트카페.", tel: "", url: "https://place.map.kakao.com/614616722" },
+    { id: "gangmaeul", cat: "food", catLabel: "식당", name: "강마을매운탕", addr: "경기 연천군 미산면 우정리 390-1", lat: 38.056864, lon: 127.013896, zoom: 15, min: 14, km: 8.0, pet: false, petNote: "", rating: "구글 4.3 (82)", hours: "10:30~21:00", note: "임진강 인근 민물매운탕 전문점. 어른들 취향 저격.", tel: "031-833-7228", url: "https://place.map.kakao.com/1645519502" },
+    { id: "jusang", cat: "spot", catLabel: "가볼 곳", name: "동이리 임진강 주상절리", addr: "경기 연천군 미산면 동이리", lat: 38.019176, lon: 127.015776, zoom: 15, min: 15, km: 6.9, pet: false, petNote: "", rating: "구글 4.0 (262)", hours: "상시 관람", note: "바잘트8카페 바로 옆. 겨울 강변 주상절리 뷰가 멋져요.", tel: "031-839-2289", url: "https://maps.google.com/?cid=10472565158527280168&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "hanaro", cat: "mart", catLabel: "편의·마트", name: "임진농협 하나로마트", addr: "경기 연천군 군남면 군남로 98", lat: 38.058316, lon: 127.021193, zoom: 15, min: 16, km: 8.8, pet: false, petNote: "", rating: "구글 3.9 (141)", hours: "방문 전 확인", note: "가장 가까운 대형 장보기 마트. 바베큐 고기·채소·생필품 한 번에 해결.", tel: "031-833-6500", url: "https://maps.google.com/?cid=11890081284786296031&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "oil-jinsang", cat: "care", catLabel: "주유·의료", name: "임진농협 진상지점주유소", addr: "경기 연천군 군남면 군남로 128", lat: 38.059331, lon: 127.018652, zoom: 15, min: 16, km: 8.7, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "S-OIL. 하나로마트 바로 옆이라 장보며 주유하기 좋아요.", tel: "031-833-8333", url: "https://place.map.kakao.com/8537425" },
+    { id: "nogok", cat: "food", catLabel: "식당", name: "노곡손두부마을", addr: "경기 연천군 백학면 청정로 38", lat: 37.989937, lon: 126.920110, zoom: 15, min: 20, km: 11.2, pet: false, petNote: "", rating: "구글 4.1 (68)", hours: "방문 전 확인", note: "담백한 손두부·전골. 서울 올라가는 길이나 점심 코스로 무난.", tel: "", url: "https://maps.google.com/?cid=17832834216162755024&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "pureumi", cat: "mart", catLabel: "편의·마트", name: "전곡푸르미마트", addr: "경기 연천군 전곡읍 은대리 649-9", lat: 38.031104, lon: 127.061194, zoom: 15, min: 20, km: 11.7, pet: false, petNote: "", rating: "구글 4.3 (63)", hours: "방문 전 확인", note: "전곡읍 큰 식자재 마트. 9명 바베큐 장을 넉넉히 볼 때 좋아요.", tel: "070-4251-4067", url: "https://maps.google.com/?cid=7710748302864595578&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "hana-pharm", cat: "care", catLabel: "주유·의료", name: "전곡하나약국", addr: "경기 연천군 전곡읍 은대리", lat: 38.030167, lon: 127.065668, zoom: 15, min: 21, km: 11.7, pet: false, petNote: "", rating: "", hours: "방문 전 확인", note: "전곡푸르미마트 인근 약국. 상비약·멀미약 구매.", tel: "031-833-8321", url: "https://maps.google.com/?cid=6433311905190513131&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "woori-pharm", cat: "care", catLabel: "주유·의료", name: "우리약국", addr: "경기 연천군 전곡읍 전곡리 304-6", lat: 38.024203, lon: 127.068531, zoom: 15, min: 22, km: 12.4, pet: false, petNote: "", rating: "구글 5.0 (1)", hours: "평일 09:00~18:30 · 토 ~13:00 (일 휴무)", note: "전곡 시내 약국. 영업시간 확인됨.", tel: "031-832-1972", url: "https://maps.google.com/?cid=8480333051352822204&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "sungsim-vet", cat: "care", catLabel: "주유·의료", name: "성심동물병원", addr: "경기 연천군 전곡읍 전곡역로 47", lat: 38.023591, lon: 127.068170, zoom: 15, min: 22, km: 12.3, pet: true, petNote: "강아지 응급 대비", rating: "구글 4.4 (26)", hours: "방문 전 전화 확인", note: "가장 가까운 동물병원 중 평점이 좋아요.", tel: "031-835-0815", url: "https://place.map.kakao.com/9858354" },
+    { id: "museum", cat: "spot", catLabel: "가볼 곳", name: "전곡선사박물관", addr: "경기 연천군 전곡읍 평화로443번길 2", lat: 38.011587, lon: 127.063899, zoom: 15, min: 25, km: 13.9, pet: false, petNote: "", rating: "구글 4.5 (1558)", hours: "10:00~18:00 (월 휴무)", note: "2월 한겨울 실내 코스 1순위! 아이들과 보기 좋아요.", tel: "031-830-5605", url: "https://place.map.kakao.com/1596322017" },
+    { id: "horogoru", cat: "spot", catLabel: "가볼 곳", name: "연천 호로고루", addr: "경기 연천군 장남면 원당리 1259", lat: 37.985676, lon: 126.859802, zoom: 15, min: 25, km: 14.8, pet: false, petNote: "", rating: "구글 4.3 (2049)", hours: "24시간 개방", note: "고구려 성벽과 임진강 뷰. 바람 강할 땐 따뜻하게 입으세요.", tel: "031-839-2144", url: "https://maps.google.com/?cid=8595719140425189204&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "manghyang", cat: "food", catLabel: "식당", name: "망향비빔국수 본점", addr: "경기 연천군 청산면 궁평리 231-16", lat: 38.023897, lon: 127.109363, zoom: 15, min: 26, km: 18.2, pet: false, petNote: "", rating: "구글 4.1 (4097)", hours: "10:00~20:00", note: "연천 대표 전국구 맛집. 체크아웃 후 점심 코스로 인기.", tel: "031-531-2507", url: "https://maps.google.com/?cid=17605367817864292202&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" },
+    { id: "jaein", cat: "spot", catLabel: "가볼 곳", name: "재인폭포", addr: "경기 연천군 연천읍 부곡리 220", lat: 38.077409, lon: 127.143278, zoom: 14, min: 38, km: 24.2, pet: false, petNote: "", rating: "구글 4.5 (813)", hours: "방문 전 확인", note: "겨울엔 빙벽 풍경이 장관이지만 거리가 38분이라 멀미 주의.", tel: "031-839-2289", url: "https://maps.google.com/?cid=9283904759167245807&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" }
+  ];
+
+  const KEY_PREFIX = "hd_save_";
+  let activeCat = "all";
+  let petOnly = false;
+  let selectedId = "base";
+  let userPos = null;
+
+  let $mapFrame = document.getElementById("mapFrame");
+  const $mapBox = $mapFrame.parentElement;
+  const $selName = document.getElementById("selName");
+  const $selDrive = document.getElementById("selDrive");
+  const $selMeta = document.getElementById("selMeta");
+  const $selInfo = document.getElementById("selInfo");
+  const $selLink = document.getElementById("selLink");
+  const $selTel = document.getElementById("selTel");
+  const $listCard = document.getElementById("listCard");
+  const $countNote = document.getElementById("countNote");
+  const $petToggle = document.getElementById("petToggle");
+  const $gpsBtn = document.getElementById("gpsBtn");
+
+  function isSaved(id) {
+    try { return localStorage.getItem(KEY_PREFIX + id) === "1"; } catch (e) { return false; }
+  }
+  function setSaved(id, val) {
+    try {
+      if (val) localStorage.setItem(KEY_PREFIX + id, "1");
+      else localStorage.removeItem(KEY_PREFIX + id);
+    } catch (e) {}
+  }
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function updateMapFrame(p) {
+    const nextSrc = `https://maps.google.com/maps?q=${Number(p.lat).toFixed(6)},${Number(p.lon).toFixed(6)}&z=${Math.round(p.zoom || 15)}&output=embed`;
+    if ($mapFrame.getAttribute("src") === nextSrc) return;
+    const nextFrame = document.createElement("iframe");
+    nextFrame.id = "mapFrame";
+    nextFrame.title = `${p.name} 지도`;
+    nextFrame.setAttribute("src", nextSrc);
+    nextFrame.style.cssText = "width:100%;height:100%;border:0;display:block;";
+    $mapBox.replaceChild(nextFrame, $mapFrame);
+    $mapFrame = nextFrame;
+  }
+
+  function renderSelected(p) {
+    selectedId = p.id;
+    updateMapFrame(p);
+    $selName.textContent = p.name;
+    $selDrive.textContent = p.id === "base" ? "숙소 기준점" : `차 ${p.min}분 · ${p.km.toFixed(1)}km`;
+
+    $selMeta.innerHTML = "";
+    const catTag = document.createElement("span");
+    catTag.className = "tag" + (p.cat !== "base" ? ` cat-${p.cat}` : "");
+    catTag.textContent = p.catLabel;
+    $selMeta.appendChild(catTag);
+
+    if (p.pet && p.petNote) {
+      const petTag = document.createElement("span");
+      petTag.className = "tag pet";
+      petTag.textContent = p.petNote;
+      $selMeta.appendChild(petTag);
+    }
+    if (p.rating) {
+      const rTag = document.createElement("span");
+      rTag.className = "tag";
+      rTag.textContent = p.rating;
+      $selMeta.appendChild(rTag);
+    }
+    if (userPos) {
+      const d = haversineKm(userPos.lat, userPos.lon, p.lat, p.lon);
+      const uTag = document.createElement("span");
+      uTag.className = "tag";
+      uTag.textContent = `내 위치 직선 ${d < 1 ? Math.round(d * 1000) + "m" : d.toFixed(1) + "km"}`;
+      $selMeta.appendChild(uTag);
+    }
+
+    const lines = [p.addr];
+    if (p.hours && p.hours !== "방문 전 확인") lines.push(`영업 ${p.hours}`);
+    if (p.note) lines.push(p.note);
+    $selInfo.textContent = lines.join(" · ");
+
+    $selLink.setAttribute("href", p.url);
+    $selLink.textContent = p.url.includes("kakao.com") ? "카카오맵 열기" : (p.url.includes("naver.com") ? "네이버 상세 열기" : "지도 열기");
+
+    if (p.tel) {
+      $selTel.style.display = "inline-flex";
+      $selTel.setAttribute("href", `tel:${p.tel.replace(/[^0-9+]/g, "")}`);
+      $selTel.textContent = `전화 ${p.tel}`;
+    } else {
+      $selTel.style.display = "none";
+    }
+
+    // Highlight active row without rebuilding map
+    const rows = $listCard.querySelectorAll(".row");
+    rows.forEach(el => {
+      el.classList.toggle("selected", el.dataset.id === selectedId);
+    });
+  }
+
+  function getFiltered() {
+    let items = PLACES.slice();
+    if (activeCat === "saved") items = items.filter(p => isSaved(p.id));
+    else if (activeCat !== "all") items = items.filter(p => p.cat === activeCat);
+    if (petOnly) items = items.filter(p => p.pet);
+    items.sort((a, b) => a.min - b.min || a.km - b.km);
+    return items;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    $countNote.textContent = `${items.length}곳 · 가까운 순`;
+    $listCard.innerHTML = "";
+
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = activeCat === "saved" ? "아직 찜한 곳이 없어요. 왼쪽 네모를 눌러 담아 보세요." : "조건에 맞는 곳이 없어요.";
+      $listCard.appendChild(empty);
+      return;
+    }
+
+    items.forEach(p => {
+      const row = document.createElement("div");
+      row.className = "row" + (p.id === selectedId ? " selected" : "");
+      row.dataset.id = p.id;
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "row-check";
+      const saved = isSaved(p.id);
+      checkBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+      checkBtn.setAttribute("aria-label", `${p.name} 찜하기`);
+      checkBtn.innerHTML = `<span class="box"><svg viewBox="0 0 16 16"><path d="M3.2 8.5l3 3 6.6-6.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+      checkBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const next = !isSaved(p.id);
+        setSaved(p.id, next);
+        checkBtn.setAttribute("aria-pressed", next ? "true" : "false");
+        if (activeCat === "saved") renderList();
+      });
+
+      const main = document.createElement("div");
+      main.className = "row-main";
+
+      const top = document.createElement("div");
+      top.className = "row-top";
+      const dot = document.createElement("span");
+      dot.className = `dot ${p.cat}`;
+      const nm = document.createElement("span");
+      nm.className = "row-name";
+      nm.textContent = p.name;
+      top.appendChild(dot);
+      top.appendChild(nm);
+      if (p.pet && p.cat !== "care") {
+        const b = document.createElement("span");
+        b.className = "row-badge";
+        b.textContent = "애견";
+        top.appendChild(b);
+      }
+
+      const sub = document.createElement("div");
+      sub.className = "row-sub";
+      const subParts = [p.catLabel];
+      if (p.rating) subParts.push(p.rating.replace("구글 ", "★"));
+      if (p.hours && p.hours !== "방문 전 확인") subParts.push(p.hours);
+      else subParts.push(p.note.split(".")[0]);
+      sub.textContent = subParts.join(" · ");
+
+      main.appendChild(top);
+      main.appendChild(sub);
+
+      const right = document.createElement("div");
+      right.className = "row-right";
+      const tm = document.createElement("div");
+      tm.className = "row-time";
+      tm.textContent = `차 ${p.min}분`;
+      const ds = document.createElement("div");
+      ds.className = "row-dist";
+      if (userPos) {
+        const ud = haversineKm(userPos.lat, userPos.lon, p.lat, p.lon);
+        ds.textContent = `나 ${ud < 1 ? Math.round(ud * 1000) + "m" : ud.toFixed(1) + "km"}`;
+      } else {
+        ds.textContent = `${p.km.toFixed(1)}km`;
+      }
+      right.appendChild(tm);
+      right.appendChild(ds);
+
+      row.appendChild(checkBtn);
+      row.appendChild(main);
+      row.appendChild(right);
+
+      row.addEventListener("click", () => {
+        renderSelected(p);
+        if (window.innerWidth < 780) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      $listCard.appendChild(row);
+    });
+  }
+
+  document.getElementById("tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll("#tabs .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderList();
+  });
+
+  $petToggle.addEventListener("click", () => {
+    petOnly = !petOnly;
+    $petToggle.classList.toggle("active", petOnly);
+    renderList();
+  });
+
+  $gpsBtn.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      $gpsBtn.textContent = "위치 불가";
+      return;
+    }
+    $gpsBtn.textContent = "확인 중";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        $gpsBtn.textContent = "위치 켜짐";
+        $gpsBtn.classList.add("on");
+        const cur = selectedId === "base" ? BASE : (PLACES.find(x => x.id === selectedId) || BASE);
+        renderSelected(cur);
+        renderList();
+      },
+      () => {
+        $gpsBtn.textContent = "내 위치";
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  });
+
+  renderSelected(BASE);
+  renderList();
+})();
+</script>
+</body>
+</html>
