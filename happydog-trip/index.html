@@ -187,12 +187,6 @@
     transition: width 160ms ease-out, height 160ms ease-out, box-shadow 160ms ease-out;
   }
   .hd-dot svg { width: 54%; height: 54%; display: block; pointer-events: none; }
-  .hd-dot.hd-base {
-    width: 42px;
-    height: 42px;
-    border-width: 3px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  }
   .hd-dot.hd-food { --c: #B4234E; }
   .hd-dot.hd-cafe { --c: #A15C07; }
   .hd-dot.hd-mart { --c: #1D5FA7; }
@@ -206,7 +200,26 @@
     border-width: 3px;
     box-shadow: 0 0 0 4px var(--pin-ring), 0 3px 10px rgba(0, 0, 0, 0.45);
   }
-  .hd-icon.sel .hd-dot.hd-base { width: 54px; height: 54px; }
+  /* 숙소: 집 모양 핀 (항상 맨 위 · 필터와 무관하게 고정 표시) */
+  .hd-icon.hd-base-pin { z-index: 5000 !important; }
+  .hd-home-pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 56px;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+    transition: transform 160ms ease-out;
+  }
+  .hd-home-pin svg { width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; }
+  .hd-base-pin .pin-body { fill: var(--pin-base); stroke: var(--pin-stroke); }
+  .hd-base-pin .pin-house { fill: var(--pin-base-fg); }
+  .hd-base-pin:hover .hd-home-pin { transform: scale(1.08); }
+  .hd-base-pin.sel .hd-home-pin {
+    transform: scale(1.16);
+    filter: drop-shadow(0 0 3px var(--pin-ring)) drop-shadow(0 0 3px var(--pin-ring)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+  }
   .hd-icon.hd-me { pointer-events: none; }
   .hd-me-dot {
     position: absolute;
@@ -609,7 +622,7 @@
 
   // ---- 멀티핀 Leaflet 지도 ----
   const ALL = [BASE].concat(PLACES);
-  const HOUSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l7.6 6.4v10a1 1 0 0 1-1 1h-4.2v-6.4H9.6v6.4H5.4a1 1 0 0 1-1-1v-10L12 3.2z" fill="currentColor"/></svg>';
+  const HOME_PIN_SVG = '<svg viewBox="0 0 44 56" aria-hidden="true"><path class="pin-body" d="M22 1.5C10.7 1.5 1.5 10.7 1.5 22c0 13.8 16.3 28.6 19.4 31.3.6.5 1.6.5 2.2 0C26.2 50.6 42.5 35.8 42.5 22 42.5 10.7 33.3 1.5 22 1.5z" stroke-width="2.5" stroke-linejoin="round"/><path class="pin-house" d="M22 11.2l9.2 7.7v10.4a1 1 0 0 1-1 1h-5v-6.8h-6.4v6.8h-5a1 1 0 0 1-1-1V18.9L22 11.2z"/></svg>';
   const hasLeaflet = typeof L !== "undefined";
   let map = null;
   const markers = new Map();
@@ -631,8 +644,8 @@
     if (p.id === "base") {
       return L.divIcon({
         className: "hd-icon hd-base-pin",
-        html: `<span class="hd-dot hd-base">${HOUSE_SVG}</span>`,
-        iconSize: [46, 46], iconAnchor: [23, 23], popupAnchor: [0, -24]
+        html: `<span class="hd-home-pin">${HOME_PIN_SVG}</span>`,
+        iconSize: [44, 56], iconAnchor: [22, 56], popupAnchor: [0, -54]
       });
     }
     return L.divIcon({
@@ -664,7 +677,7 @@
         title: p.name,
         alt: p.name,
         keyboard: true,
-        zIndexOffset: p.id === "base" ? -1000 : 0
+        zIndexOffset: p.id === "base" ? 10000 : 0
       });
       m.bindPopup(popupHtml(p), { autoPan: false, closeButton: true, maxWidth: 250, offset: [0, -4], className: "hd-popup" });
       if (p.id !== "base") {
