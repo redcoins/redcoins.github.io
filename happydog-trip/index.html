@@ -186,7 +186,7 @@
     justify-content: center;
     transition: width 160ms ease-out, height 160ms ease-out, box-shadow 160ms ease-out;
   }
-  .hd-dot svg { width: 54%; height: 54%; display: block; }
+  .hd-dot svg { width: 54%; height: 54%; display: block; pointer-events: none; }
   .hd-dot.hd-base {
     width: 42px;
     height: 42px;
@@ -199,7 +199,7 @@
   .hd-dot.hd-care { --c: #6441A5; }
   .hd-dot.hd-spot { --c: #16794A; }
   .hd-icon:hover .hd-dot { transform: translate(-50%, -50%) scale(1.14); }
-  .hd-icon.sel { z-index: 1000 !important; }
+  .hd-icon.sel:not(.hd-base-pin) { z-index: 1000 !important; }
   .hd-icon.sel .hd-dot {
     width: 34px;
     height: 34px;
@@ -630,7 +630,7 @@
   function pinIcon(p) {
     if (p.id === "base") {
       return L.divIcon({
-        className: "hd-icon",
+        className: "hd-icon hd-base-pin",
         html: `<span class="hd-dot hd-base">${HOUSE_SVG}</span>`,
         iconSize: [46, 46], iconAnchor: [23, 23], popupAnchor: [0, -24]
       });
